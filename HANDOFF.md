@@ -1,5 +1,51 @@
 # Handoff
 
+## Audit follow-up and the practice (QCM) programme (28 November 2026)
+
+**Audit of the repository, checked against `main` (54172bb).** Confirmed and fixed here: commit identities (see below),
+deploy not gated by the checks (`pages.yml` now calls `checks.yml` and the deploy job `needs` it), CI ran only part of
+`make check` (CI now runs `python -m mxbuild check --fast`; steps that need xelatex skip themselves), `make check`
+itself called the removed `scripts/build-fourier.py` (entry removed), `run_browser.py` omitted scripts the index said it
+ran (index and runner now agree, `tests/test_browser_runner.py` keeps them so; `basics_browser`, `room_browser`,
+`device_scale_browser`, `future_work_browser` added), `PROJECT_BRIEF.md` sizes and `[VERIFY]` items (programme NORs
+re-found on 28 November). Not done, by choice:
+- **Owner action, GitHub setting**: the squash commits on `main` carry the merging account's personal university address
+  (every one of the last 37). Turn on "Keep my email addresses private" and "Block command line pushes that expose my
+  email" (Settings > Emails) for that account, then remove `--warn` in `build/mxbuild/pipeline.py` and `checks.yml` so
+  `main` is strict too. History before 54172bb is not rewritten (needs the owner's approval; the repository is public,
+  so a rewrite does not recall copies already made, and `.mailmap` does not hide it on GitHub).
+- **Browser scripts not run, stale**: `browser.py` (expects the Malagasy greeting), `lab_browser.py` and `sets_browser.py`
+  (the theme-toggle wait times out), `history_browser.py` (`.century.loud`). Repair or drop; each is a small task.
+- **Size**: 762 MB with history, `dist/` 314 MB. Largest: `sources.zip` (41 MB, a published download, three versions in
+  history), slide exports (20 MB each, 13 versions each in history). Shrinking the working tree means changing the
+  exports (share MathJax and lab code instead of inlining), not deleting a download; shrinking history needs approval.
+- Matematika has the same workflow shape: port the gate, the identity check and the runner guard there in its own pull request.
+- Unchecked: the IB claim in the brief (complex numbers leaving AI HL), the STMG hours, `slides_smoke.py` is not in CI.
+
+**Practice programme (owner, 28 November 2026).** Students must be able to practise on the site, with answers checked on
+the page: choose, type a number or an expression, order boxes, match, build a construction. Start from the QCM begun in
+Matematika (`site/js/algebra1-qbank.js`: seeded `rng`, `single`, `finalize`, `checkAnswer`, `FORMATS`) and the exercise
+engine here (`site/js/exercises/engine.js`, `mcq`, `ok()`). Rules:
+- **Every item states itself fully in text** (data, question, expected form of the answer, unit or rounding). A figure,
+  animation or handle helps to explore and never carries information the text lacks. Test: a rubric check that the
+  statement names every quantity it uses, and a reader-only review of the text without the figure.
+- One item schema and one pure grader per kind (`choice`, `multi`, `number`, `expression`, `order`, `match`, `construct`),
+  every expected answer recomputed by a second method in the tests, feedback with the reason, progress through Réviser.
+- A French or general change here is ported to Matematika in the same round; other curricula stay there.
+
+Batches of about 5 hours, one pull request each (model: Opus for design, grading rules and anything where a wrong
+"correct" answer would teach an error; Sonnet for implementation and content; Haiku for menial passes such as wording,
+dash and jargon lists, link checks):
+1. Foundation: schema, graders, renderer, accessibility (keyboard, 44 px, doubled text), Réviser link, tests. Opus designs
+   and reviews the graders; Sonnet builds; Haiku lints the clarity rubric. Port to Matematika.
+2. Exercise bank: answer entry and instant check on the existing generators (numeric tolerance, equivalent forms such as
+   fractions and intervals). Sonnet; Opus reviews the grading of equivalent answers.
+3. Errors and Défis: "find the error, choose the repair", answers already checked in the challenges. Sonnet; Haiku wording.
+4. Laboratory and gallery missions: ordering, matching, geometric constructions with a checker (tolerance, degenerate
+   cases). Opus writes the construction checkers; Sonnet the interface.
+5 to 9. Content by level, one batch each: Seconde, Première, Terminale, STMG, expertes (Sonnet writes, Opus audits a
+   sample of every batch, Haiku passes on wording). Then Foundations and the Matematika-only curricula there.
+
 ## Fractal rendering quality (20 November 2026)
 
 The 3D fractals are ray marched on the graphics card by one shared progressive renderer (`site/js/gallery/gl-progressive.js`:

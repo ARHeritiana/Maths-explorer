@@ -1,7 +1,10 @@
 name: Website checks
 on:
   push:
+    # main is checked by the deploy workflow (pages.yml calls this one and deploys only if it passes).
+    branches-ignore: [main]
   pull_request:
+  workflow_call:
 permissions:
   contents: read
 jobs:
@@ -9,6 +12,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # tests/git_identity.py reads the commits added since its baseline
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
@@ -16,23 +21,13 @@ jobs:
         with:
           python-version: "3.12"
       - run: python -m pip install pymupdf==1.26.6 fonttools==4.62.1
-      - run: PYTHONPATH=build python -m mxbuild.refresh --check
-      - run: npm run check
       - run: npm ci --ignore-scripts
-      - run: npm test
-      - name: Generate internal prerequisite diagnostics (advisory)
-        run: npm run check:prerequisites
-      - run: npm run test:dom
-      - name: Check publication anonymity and PDF metadata
-        run: |
-          python tests/banned.py
-          python tests/test_privacy_scan.py
-          python tests/privacy_scan.py
-      - name: Independently verify mathematical claims
-        run: |
-          python tests/count_claims.py
-          python tests/verify-arithmetic.py
-          python tests/verify-quadratic.py
+      # The same list as `make check` (build/mxbuild/pipeline.py CHECKS), so CI and the local pre-push suite cannot
+      # drift apart: refresh, syntax, node tests, DOM smoke, privacy, commit identities, counts, independent maths,
+      # editions, twins, TeX lint, slides. Steps that need xelatex skip themselves; the browser job below runs the
+      # browser suites. Commit identities are strict on pull requests and a warning on main (see tests/git_identity.py).
+      - run: PYTHONPATH=build python -m mxbuild check --fast
+
   browser:
     # Pinned: Playwright 1.51 cannot install its system dependencies on ubuntu-latest (26.04).
     runs-on: ubuntu-24.04

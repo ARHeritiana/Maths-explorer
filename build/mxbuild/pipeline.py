@@ -3,7 +3,7 @@
 `tex`: run a course builder (cached on a hash of its inputs), regenerate the catalogue
 and republish the sources. `check`: every pre-push check from the brief, in one command.
 """
-import os, re, subprocess, sys, time
+import os, re, shutil, subprocess, sys, time
 from pathlib import Path
 from . import ROOT, tex
 from . import catalog
@@ -88,7 +88,6 @@ CHECKS = [
     ('self-hosted annales structure and sources', [PY, 'scripts/build-annals.py', '--check']),
     ('native annales books and sources', [PY, 'scripts/build-annals-pdf.py', '--check']),
     ('prerequisite report generation (advisory)', ['node', 'scripts/check-prerequisites.mjs']),
-    ('Fourier sources and editions', [PY, 'scripts/build-fourier.py', '--check']),
     ('content dependencies and linked views', [PY, '-m', 'mxbuild.refresh', '--check']),
     ('content propagation tests', [PY, 'tests/test_content_dependencies.py']),
     ('npm test', ['npm', 'test']),
@@ -98,11 +97,16 @@ CHECKS = [
     ('banned content', [PY, 'tests/banned.py']),
     ('publication privacy surfaces', [PY, 'tests/privacy_scan.py']),
     ('publication privacy fixtures', [PY, 'tests/test_privacy_scan.py']),
+    ('commit identities (no personal address in new commits)', [PY, 'tests/test_git_identity.py']),
+    ('commit identities of this branch', [PY, 'tests/git_identity.py'] + ([] if os.environ.get('GITHUB_EVENT_NAME', 'pull_request') == 'pull_request' else ['--warn'])),
+    ('browser runner and its index agree', [PY, 'tests/test_browser_runner.py']),
     ('independent language editions', [PY, 'tests/test_resource_editions.py']),
     ('independent slide editions', [PY, 'tests/test_slide_editions.py']),
     ('FR/EN twin parity (maths and figures)', [PY, 'tests/twin_parity.py']),
     ('PDF editions: language policy, parity and safe links', [PY, 'tests/pdf_parity.py']),
     ('stated counts match the content', [PY, 'tests/count_claims.py']),
+    ('independent check of the arithmetic course', [PY, 'tests/verify-arithmetic.py']),
+    ('independent check of the quadratic course', [PY, 'tests/verify-quadratic.py']),
     ('twin tool unit tests', [PY, 'tests/test_twin.py']),
     ('English units up to date', [PY, '-m', 'mxbuild', 'twin', 'check']),
     ('TeX unit lint', [PY, 'tests/tex_lint.py']),
@@ -118,6 +122,10 @@ CHECKS = [
     ('slides smoke', [PY, 'tests/slides_smoke.py']),
 ]
 
+# Steps that compile TeX: skipped (and said so) where no TeX engine is installed; CI has none and the owner's
+# machine has one, so `make check` there runs them.
+NEEDS_TEX = ('notation: class and web agree, rewrite', 'lecture Beamer sources and PDFs')
+
 
 def check(fast=False):
     import os
@@ -125,6 +133,8 @@ def check(fast=False):
     failed = []
     for name, cmd in CHECKS:
         if fast and name in ('browser', 'slides smoke'): continue
+        if name in NEEDS_TEX and not shutil.which('xelatex'):
+            print(f'skip {name} (no xelatex installed)', flush=True); continue
         t0 = time.time()
         r = subprocess.run(cmd, cwd=ROOT, env=env, capture_output=True, text=True)
         ok = r.returncode == 0

@@ -1,4 +1,5 @@
 # Publishes dist/ to GitHub Pages on every push to main (https://<owner>.github.io/<repository>/).
+# The deploy job waits for the "Website checks" workflow (called below); a red check means nothing is published.
 # One-time setup by the owner: repository Settings > Pages > Build and deployment > Source: "GitHub Actions".
 # All site URLs are relative, so the site works under the /<repository>/ sub-path.
 name: Deploy to GitHub Pages
@@ -14,7 +15,13 @@ concurrency:
   group: pages
   cancel-in-progress: true
 jobs:
+  # Deployment safety (28 November 2026): the same checks as a pull request must pass on this commit first.
+  checks:
+    uses: ./.github/workflows/checks.yml
+    permissions:
+      contents: read
   deploy:
+    needs: checks
     runs-on: ubuntu-latest
     environment:
       name: github-pages
