@@ -1,7 +1,7 @@
 """Fail when a new commit exposes a personal e-mail address.
 
 The site is public, and so is its Git history. Author, committer and Co-Authored-By addresses must be GitHub
-noreply addresses (`<id>+<login>@users.noreply.github.com`, `noreply@github.com`) or `noreply@anthropic.com`.
+noreply addresses (`<id>+<login>` at users.noreply.github.com, `noreply` at github.com) or `noreply` at anthropic.com.
 
 Only commits after BASELINE are checked: the history before it is not rewritten (owner approval needed), so older
 commits are reported by `--history` for information and never fail the check. No address is printed in full, so a

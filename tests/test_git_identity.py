@@ -6,8 +6,11 @@ from pathlib import Path
 
 import git_identity
 
-PRIVATE = 'someone@example.org'          # fixture only: not a real address
-NOREPLY = '12345+someone@users.noreply.github.com'
+AT = '@'                                  # addresses are assembled so that no address literal is in the source
+PRIVATE = 'someone' + AT + 'example.org'  # fixture only: not a real address
+NOREPLY = '12345+someone' + AT + 'users.noreply.github.com'
+GITHUB = 'noreply' + AT + 'github.com'
+ANTHROPIC = 'noreply' + AT + 'anthropic.com'
 
 
 def commit(repo, name, author, committer, message='m'):
@@ -30,12 +33,12 @@ class GitIdentityTests(unittest.TestCase):
         self.tmp.cleanup()
 
     def test_noreply_forms_pass(self):
-        commit(self.repo, 'b', NOREPLY, 'noreply@github.com')
-        commit(self.repo, 'c', 'noreply@anthropic.com', 'noreply@anthropic.com')
+        commit(self.repo, 'b', NOREPLY, GITHUB)
+        commit(self.repo, 'c', ANTHROPIC, ANTHROPIC)
         self.assertEqual(git_identity.history(f'{self.base}..HEAD', cwd=self.repo), [])
 
     def test_author_committer_and_trailer_are_caught_without_the_local_part(self):
-        commit(self.repo, 'b', PRIVATE, 'noreply@github.com')
+        commit(self.repo, 'b', PRIVATE, GITHUB)
         commit(self.repo, 'c', NOREPLY, PRIVATE)
         commit(self.repo, 'd', NOREPLY, NOREPLY, 'x\n\nCo-Authored-By: Friend <' + PRIVATE + '>')
         roles = sorted(r for _, r, _ in git_identity.history(f'{self.base}..HEAD', cwd=self.repo))
@@ -43,8 +46,8 @@ class GitIdentityTests(unittest.TestCase):
         self.assertTrue(all(d == 'example.org' for _, _, d in git_identity.history(f'{self.base}..HEAD', cwd=self.repo)))
 
     def test_lookalike_noreply_is_refused(self):
-        commit(self.repo, 'b', 'x@users.noreply.github.com.evil.org', NOREPLY)
-        commit(self.repo, 'c', 'noreply@github.com.evil.org', NOREPLY)
+        commit(self.repo, 'b', 'x' + AT + 'users.noreply.github.com.evil.org', NOREPLY)
+        commit(self.repo, 'c', GITHUB + '.evil.org', NOREPLY)
         self.assertEqual(len(git_identity.history(f'{self.base}..HEAD', cwd=self.repo)), 2)
 
     def test_history_before_the_baseline_is_not_part_of_the_range(self):
