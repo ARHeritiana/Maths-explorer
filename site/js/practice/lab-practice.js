@@ -10,7 +10,7 @@
 // model where there is one) and are recomputed by a second method in tests/practice-lab.test.mjs. Every item passes
 // `clarityIssues` with an empty list (same test). A reading with a tolerance tells it in the statement ("à 0,01 près").
 import * as FW from '../lab/models/ferris-wheel.js';
-import { secretaryProbability, birthdayProbability, montyExact, benfordProbability } from '../lab/models/inference.js';
+import { secretaryProbability, montyExact, benfordProbability } from '../lab/models/inference.js';
 import * as ST from '../lab/models/statistics.js';
 import { constructItems } from './lab-construct.js';
 
@@ -139,8 +139,8 @@ num('lab-circle-regions-7', { lab: 'circle-regions', mission: 'seven' }, {
   expl: P('\\(1+21+35=57\\) régions.', '\\(1+21+35=57\\) regions.'),
 });
 num('lab-buffon-theory', { lab: 'buffon', mission: 'theory' }, {
-  stem: P('Dans l’expérience de Buffon, une aiguille de longueur \\(L=0{,}5\\) tombe sur un parquet dont les lames sont séparées par une distance \\(d=1\\). La probabilité qu’elle coupe une ligne est \\(\\dfrac{2L}{\\pi d}\\). Calcule cette probabilité.',
-    'In Buffon’s experiment a needle of length \\(L=0.5\\) falls on a floor whose lines are a distance \\(d=1\\) apart. The probability that it crosses a line is \\(\\dfrac{2L}{\\pi d}\\). Compute this probability.'),
+  stem: P('Dans l’expérience de Buffon, une aiguille de longueur \\(L=0{,}5\\) tombe sur un parquet dont les lames sont séparées par une distance \\(d=1\\). Comme \\(L\\le d\\), la probabilité qu’elle coupe une ligne est \\(\\dfrac{2L}{\\pi d}\\). Calcule cette probabilité.',
+    'In Buffon’s experiment a needle of length \\(L=0.5\\) falls on a floor whose lines are a distance \\(d=1\\) apart. Since \\(L\\le d\\), the probability that it crosses a line is \\(\\dfrac{2L}{\\pi d}\\). Compute this probability.'),
   format: near('0,001', ''), answer: D(2 * 0.5 / (Math.PI * 1)), tol: '0.001',
   expl: P('\\(\\dfrac{2\\times0{,}5}{\\pi}=\\dfrac1\\pi\\approx0{,}3183\\).', '\\(\\dfrac{2\\times0.5}{\\pi}=\\dfrac1\\pi\\approx0.3183\\).'),
 });
@@ -178,7 +178,7 @@ num('lab-baker-se', { lab: 'baker', mission: 'read' }, {
 num('lab-birthdays-2', { lab: 'birthdays', mission: 'read' }, {
   stem: P('Deux personnes ont chacune leur anniversaire un jour choisi au hasard parmi \\(365\\) jours équiprobables. Quelle est la probabilité qu’elles aient le même jour ?',
     'Two people each have a birthday on a day chosen at random from \\(365\\) equally likely days. What is the probability that they share the same day?'),
-  format: near('0,0001', ''), answer: D(birthdayProbability(2), 6), tol: '0.0001',
+  format: near('0,0001', ''), answer: '1/365', tol: '0.0001',
   expl: P('\\(\\dfrac1{365}\\approx0{,}00274\\).', '\\(\\dfrac1{365}\\approx0.00274\\).'),
 });
 num('lab-monty-switch', { lab: 'monty', mission: 'read' }, {
@@ -308,8 +308,8 @@ function order(id, source, { stem, format, expl, steps, constraints }) {
   add(item, source);
 }
 order('lab-order-eratosthenes', { lab: 'eratosthenes' }, {
-  stem: P('Pour estimer le tour de la Terre à la manière d’Ératosthène, on dispose de quatre étapes : mesurer la distance entre les deux villes (5 000 stades), mesurer l’angle au centre (7,2°), calculer quelle fraction du cercle cet angle représente, puis déduire le tour de la Terre. Remets-les dans un ordre possible : les deux mesures sont indépendantes, mais un calcul ne peut venir qu’après les données qu’il utilise.',
-    'To estimate the Earth’s circumference as Eratosthenes did, there are four steps: measure the distance between the two cities (5,000 stadia), measure the angle at the centre (7.2°), work out what fraction of the circle that angle is, then deduce the Earth’s circumference. Put them in a possible order: the two measurements are independent, but a calculation can only come after the data it uses.'),
+  stem: P('Pour estimer le tour de la Terre à la manière d’Ératosthène, on dispose de quatre étapes, proposées dans le désordre : deux mesures (la distance entre les deux villes et l’angle au centre de la Terre entre elles) et deux calculs. Remets-les dans un ordre possible : les deux mesures sont indépendantes, mais un calcul ne peut venir qu’après les données qu’il utilise.',
+    'To estimate the Earth’s circumference as Eratosthenes did, there are four steps, given in a mixed order: two measurements (the distance between the two cities and the angle at the centre of the Earth between them) and two calculations. Put them in a possible order: the two measurements are independent, but a calculation can only come after the data it uses.'),
   format: P('Place la première étape en haut avec les boutons Monter et Descendre ; plusieurs ordres sont acceptés quand deux étapes sont indépendantes.', 'Put the first step at the top using the Move up and Move down buttons; several orders are accepted when two steps are independent.'),
   steps: [step('d', P('Mesurer la distance entre les villes : 5 000 stades', 'Measure the distance between the cities: 5,000 stadia')), step('a', P('Mesurer l’angle au centre : 7,2°', 'Measure the angle at the centre: 7.2°')),
     step('f', P('Calculer la fraction du cercle : 7,2/360 = 1/50', 'Work out the fraction of the circle: 7.2/360 = 1/50')), step('c', P('En déduire le tour : 50 × 5 000 = 250 000 stades', 'Deduce the circumference: 50 × 5,000 = 250,000 stadia'))],
@@ -330,8 +330,8 @@ order('lab-order-ferris', { lab: 'ferris-wheel', mission: 'first' }, {
   expl: P('On isole le cosinus (soustraire \\(75\\), diviser par \\(-60\\)), puis on applique \\(\\arccos\\) et on isole \\(t\\).', 'Isolate the cosine (subtract \\(75\\), divide by \\(-60\\)), then apply \\(\\arccos\\) and isolate \\(t\\).'),
 });
 order('lab-order-monte-carlo-pi', { lab: 'monte-carlo-pi' }, {
-  stem: P('Pour estimer \\(\\pi\\) par la méthode de Monte-Carlo, on enchaîne cinq étapes : choisir le nombre \\(N\\) de points, tracer le carré de côté \\(1\\) et le quart de disque de rayon \\(1\\), tirer \\(N\\) points au hasard dans le carré, compter les points \\(H\\) tombés dans le quart de disque, calculer \\(4H/N\\). Remets-les dans un ordre possible : les deux premières étapes sont indépendantes.',
-    'To estimate \\(\\pi\\) by the Monte Carlo method, five steps follow one another: choose the number \\(N\\) of points, draw the square of side \\(1\\) and the quarter disc of radius \\(1\\), draw \\(N\\) random points in the square, count the points \\(H\\) that fall in the quarter disc, compute \\(4H/N\\). Put them in a possible order: the first two steps are independent.'),
+  stem: P('Pour estimer \\(\\pi\\) par la méthode de Monte-Carlo, on tire \\(N\\) points au hasard dans un carré de côté \\(1\\), on compte les points \\(H\\) tombés dans le quart de disque de rayon \\(1\\) et on calcule \\(4H/N\\). Les cinq étapes de la méthode sont proposées dans le désordre. Remets-les dans un ordre possible : choisir \\(N\\) et tracer le carré avec le quart de disque sont deux étapes indépendantes, qui peuvent venir dans n’importe quel ordre.',
+    'To estimate \\(\\pi\\) by the Monte Carlo method, \\(N\\) random points are drawn in a square of side \\(1\\), the points \\(H\\) that fall in the quarter disc of radius \\(1\\) are counted and \\(4H/N\\) is computed. The five steps of the method are given in a mixed order. Put them in a possible order: choosing \\(N\\) and drawing the square with the quarter disc are two independent steps, which may come in either order.'),
   format: P('Place la première étape en haut avec les boutons Monter et Descendre ; deux ordres sont possibles pour les deux étapes indépendantes.', 'Put the first step at the top using the Move up and Move down buttons; two orders are possible for the two independent steps.'),
   steps: [step('n', P('Choisir le nombre de points N', 'Choose the number of points N')), step('fig', P('Tracer le carré de côté 1 et le quart de disque de rayon 1', 'Draw the square of side 1 and the quarter disc of radius 1')),
     step('draw', P('Tirer N points au hasard dans le carré', 'Draw N random points in the square')), step('count', P('Compter les points H dans le quart de disque', 'Count the points H in the quarter disc')), step('est', P('Calculer l’estimation 4H/N', 'Compute the estimate 4H/N'))],
@@ -345,11 +345,11 @@ order('lab-order-derivative', { lab: 'derivative', mission: 'slope' }, {
   expl: P('On écrit le taux, on développe, on simplifie par \\(h\\) (non nul), puis on fait tendre \\(h\\) vers \\(0\\).', 'Write the rate, expand, divide by \\(h\\) (non-zero), then let \\(h\\) tend to \\(0\\).'),
 });
 order('gal-order-cavalieri', { gallery: 'cavalieri' }, {
-  stem: P('Pour obtenir le volume d’une demi-sphère de rayon \\(R\\) par le principe de Cavalieri, on suit quatre étapes : comparer à la hauteur \\(z\\) l’aire de la tranche de la demi-sphère, \\(\\pi(R^2-z^2)\\), et celle de la couronne du cylindre privé du cône, \\(\\pi R^2-\\pi z^2\\) ; constater qu’elles sont égales pour chaque \\(z\\) ; conclure que les volumes sont égaux ; calculer le volume du cylindre moins celui du cône. Remets les étapes dans l’ordre.',
-    'To get the volume of a hemisphere of radius \\(R\\) by Cavalieri’s principle, four steps are followed: compare, at height \\(z\\), the area of the hemisphere’s slice, \\(\\pi(R^2-z^2)\\), with that of the ring of the cylinder minus the cone, \\(\\pi R^2-\\pi z^2\\); notice they are equal for every \\(z\\); conclude that the volumes are equal; compute the volume of the cylinder minus that of the cone. Put the steps in order.'),
+  stem: P('Pour obtenir le volume d’une demi-sphère de rayon \\(R\\) par le principe de Cavalieri, on la compare au cylindre de rayon \\(R\\) et de hauteur \\(R\\) privé d’un cône de même base et de même hauteur. À la hauteur \\(z\\), la tranche de la demi-sphère a pour aire \\(\\pi(R^2-z^2)\\) et la couronne du cylindre privé du cône a pour aire \\(\\pi R^2-\\pi z^2\\). Les quatre étapes du raisonnement sont proposées dans le désordre : remets-les dans l’ordre.',
+    'To get the volume of a hemisphere of radius \\(R\\) by Cavalieri’s principle, it is compared with the cylinder of radius \\(R\\) and height \\(R\\) with a cone of the same base and height removed. At height \\(z\\), the hemisphere’s slice has area \\(\\pi(R^2-z^2)\\) and the ring of the cylinder minus the cone has area \\(\\pi R^2-\\pi z^2\\). The four steps of the reasoning are given in a mixed order: put them in order.'),
   format: P('Place la première étape en haut, avec les boutons Monter et Descendre.', 'Put the first step at the top, using the Move up and Move down buttons.'),
   steps: [step('c1', P('Écrire les deux aires de tranche à la hauteur z', 'Write the two slice areas at height z')), step('c2', P('Constater qu’elles sont égales pour chaque z', 'Notice they are equal for every z')),
-    step('c3', P('Conclure que les deux volumes sont égaux', 'Conclude that the two volumes are equal')), step('c4', P('Calculer \\(\\pi R^3-\\tfrac13\\pi R^3=\\tfrac23\\pi R^3\\)', 'Compute \\(\\pi R^3-\\tfrac13\\pi R^3=\\tfrac23\\pi R^3\\)'))],
+    step('c3', P('Conclure que les deux volumes sont égaux', 'Conclude that the two volumes are equal')), step('c4', P('En déduire le volume de la demi-sphère : \\(\\pi R^3-\\tfrac13\\pi R^3=\\tfrac23\\pi R^3\\)', 'Deduce the volume of the hemisphere: \\(\\pi R^3-\\tfrac13\\pi R^3=\\tfrac23\\pi R^3\\)'))],
   expl: P('Le principe de Cavalieri passe de l’égalité des tranches à l’égalité des volumes ; le calcul vient ensuite.', 'Cavalieri’s principle goes from equal slices to equal volumes; the calculation comes last.'),
 });
 

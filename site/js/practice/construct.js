@@ -13,6 +13,9 @@
 //   degenerate(given, params)          null, or { fr, en }: missing or huge data, coincident or too close points, flat
 //                                      triangles (an angle under 10 degrees), a point on the line or inside the circle, answers
 //                                      too close to each other or too far away (|x|, |y| > 200) for the tolerance to decide.
+//   traps(given, params)               typical wrong answers [{ k, p }] (the centroid for the incentre, the ratio 1/k, the
+//                                      other sense of rotation, a given point...): validateItem refuses an item where one of them lies within
+//                                      2 tol of a valid answer while being a different point, so a wrong method never passes.
 //   open: several valid answers, any one accepted; unordered: the asked points may be given in any order.
 // constructItem(construct, given, opts) writes the whole item (statement, data list, format, explanation) from the
 // checker and the data, so the wording is generated, never copied by hand.
@@ -57,9 +60,8 @@ export function num(v) {
 }
 /** The given points as numbers: { A: [x, y] } (null for a point that is not a pair). */
 export function pointsOf(given) {
-  const out = {};
-  for (const [k, v] of Object.entries(given || {})) out[k] = Array.isArray(v) && v.length === 2 ? [num(v[0]), num(v[1])] : null;
-  return out;
+  // fromEntries, never out[k] = ...: an own key "__proto__" (JSON.parse makes one) must stay a plain key, not a prototype
+  return Object.fromEntries(Object.entries(given || {}).map(([k, v]) => [k, Array.isArray(v) && v.length === 2 ? [num(v[0]), num(v[1])] : null]));
 }
 const paramsOf = (params) => Object.fromEntries(Object.entries(params || {}).map(([k, v]) => [k, num(v)]));
 /** A computed coordinate for the correction: rounded to 4 decimals, with whether that is exact. */
@@ -110,6 +112,7 @@ const W = {
 };
 
 // ------------------------------------------------------------------ the constructions
+const centroidOf = (g) => mul(add(add(g.A, g.B), g.C), 1 / 3);
 const DEFS = {
   midpoint: {
     title: P('Milieu d’un segment', 'Midpoint of a segment'), given: ['A', 'B'], asks: ['M'],
@@ -141,6 +144,7 @@ const DEFS = {
       return out;
     },
     degen: (g) => triangle(g, 'A', 'B', 'C'),
+    traps: (g) => [{ k: 'D', p: add(sub(g.A, g.C), g.B) }, { k: 'D', p: add(sub(g.C, g.A), g.B) }],
     task: () => P('Construis le point D tel que ABCD soit un parallélogramme (sommets dans cet ordre).', 'Construct the point D such that ABCD is a parallelogram (vertices in this order).'),
     explain: (g, p, s) => L((l) => (l === 'fr'
       ? `ABCD est un parallélogramme exactement quand ses diagonales [AC] et [BD] ont le même milieu, ce qui donne D = A + C - B, coordonnée par coordonnée : ${pointText('D', s.D, l)}.`
@@ -180,6 +184,7 @@ const DEFS = {
       return out;
     },
     degen: (g) => DEFS.foot.degen(g),
+    traps: (g) => [{ k: 'B', p: DEFS.foot.solve(g).H }],
     task: () => P('Construis le symétrique B du point A par rapport à la droite (PQ).', 'Construct the reflection B of the point A in the line (PQ).'),
     explain: (g, p, s) => L((l) => (l === 'fr'
       ? `(PQ) est la médiatrice de [AB] : on calcule le projeté orthogonal H de A sur (PQ), qui est le milieu de [AB], puis B = 2H - A, d'où ${pointText('B', s.B, l)}.`
@@ -205,6 +210,7 @@ const DEFS = {
       return out;
     },
     degen: (g) => triangle(g, 'A', 'B', 'C'),
+    traps: (g) => [centroidOf(g), DEFS['centroid-orthocentre'].solve(g).H, DEFS.incentre.solve(g).I].map((p) => ({ k: 'O', p })),
     task: () => P('Construis le centre O du cercle circonscrit au triangle ABC.', 'Construct the centre O of the circumcircle of the triangle ABC.'),
     explain: (g, p, s) => L((l) => (l === 'fr'
       ? `Le centre du cercle circonscrit est à égale distance des trois sommets : c'est l'intersection des médiatrices de [AB] et de [BC], solution du système OA² = OB² et OB² = OC², d'où ${pointText('O', s.O, l)}.`
@@ -242,6 +248,10 @@ const DEFS = {
       if (dist(s.G, s.H) < MIN) return P('Le triangle est presque équilatéral : G, H et le centre du cercle circonscrit sont presque confondus.', 'The triangle is nearly equilateral: G, H and the circumcentre almost coincide.');
       if (['A', 'B', 'C'].some((k) => dist(s.H, g[k]) < MIN)) return P('Le triangle est presque rectangle : l’orthocentre est presque un sommet.', 'The triangle is nearly right angled: the orthocentre is almost a vertex.');
       return null;
+    },
+    traps: (g) => {
+      const s = DEFS['centroid-orthocentre'].solve(g), O = DEFS.circumcentre.solve(g).O, I = DEFS.incentre.solve(g).I;
+      return [{ k: 'G', p: s.H }, { k: 'G', p: O }, { k: 'G', p: I }, { k: 'H', p: s.G }, { k: 'H', p: O }, { k: 'H', p: I }];
     },
     task: (p, ask) => {
       const fr = { G: 'le centre de gravité G', H: 'l’orthocentre H' }, en = { G: 'the centroid G', H: 'the orthocentre H' };
@@ -309,6 +319,7 @@ const DEFS = {
     alt: (g) => [{ B: rotCS(g.O, g.A, Math.cos(Math.PI / 2), Math.sin(Math.PI / 2)) }],
     props: (g, p, a, tol) => rotationReasons(g, a.B, 90, tol),
     degen: (g) => (dist(g.O, g.A) < MIN ? R.close('O', 'A') : null),
+    traps: (g) => [{ k: 'B', p: rotCS(g.O, g.A, 0, -1) }],
     task: () => P('Construis l’image B du point A par la rotation de centre O et d’angle 90° dans le sens direct (sens inverse des aiguilles d’une montre).',
       'Construct the image B of the point A under the rotation with centre O through 90° counterclockwise.'),
     explain: (g, p, s) => L((l) => (l === 'fr'
@@ -326,6 +337,7 @@ const DEFS = {
       return [{ B: rotCS(g.O, g.A, z[0], z[1]) }];
     },
     props: (g, p, a, tol) => rotationReasons(g, a.B, p.angle, tol),
+    traps: (g, p) => [{ k: 'B', p: rotCS(g.O, g.A, Math.cos(-p.angle * Math.PI / 180), Math.sin(-p.angle * Math.PI / 180)) }],
     degen: (g, p) => {
       if (!Number.isInteger(p.angle) || p.angle % 15 !== 0 || p.angle % 360 === 0 || Math.abs(p.angle) > 360) return R.param('angle');
       if (dist(g.O, g.A) < MIN) return R.close('O', 'A');
@@ -363,6 +375,7 @@ const DEFS = {
       if (Math.abs(p.k - 1) * D < MIN) return R.close('A', 'B');
       return null;
     },
+    traps: (g, p) => [1 / p.k, -p.k].map((k) => ({ k: 'B', p: add(g.O, mul(sub(g.A, g.O), k)) })),
     task: (p, ask, raw) => L((l) => (l === 'fr'
       ? `Construis l'image B du point A par l'homothétie de centre O et de rapport ${dataText(raw.k, l)}.`
       : `Construct the image B of the point A under the homothety (enlargement) with centre O and ratio ${dataText(raw.k, l)}.`)),
@@ -389,6 +402,7 @@ const DEFS = {
       return out;
     },
     degen: (g) => triangle(g, 'A', 'B', 'C'),
+    traps: (g) => [centroidOf(g), DEFS.circumcentre.solve(g).O, DEFS['centroid-orthocentre'].solve(g).H].map((p) => ({ k: 'I', p })),
     task: () => P('Construis le centre I du cercle inscrit dans le triangle ABC.', 'Construct the centre I of the incircle of the triangle ABC.'),
     explain: (g, p, s) => L((l) => (l === 'fr'
       ? `Le centre du cercle inscrit est à égale distance des trois côtés : c'est l'intersection des bissectrices. Avec a = BC, b = CA et c = AB, I = (aA + bB + cC)/(a + b + c), d'où ${pointText('I', s.I, l)}.`
@@ -445,6 +459,13 @@ function makeChecker(id, d) {
       if (!reasons.length) for (const k of keys) reasons.push(W.far(k, tol));
       return { ok: false, reasons };
     },
+    /** Typical wrong answers that differ from every valid answer: [{ k, p }]. */
+    traps(given, params) {
+      const g = pointsOf(given), p = paramsOf(params), all = solveAll(given, params);
+      // a given point is a trap too: an answer that nearly is a given point (without being it) passes by a mere guess
+      const own = d.traps ? d.traps(g, p) : [], guesses = d.asks.flatMap((k) => d.given.map((x) => ({ k, p: g[x] })));
+      return [...own, ...guesses].filter((t) => finite(t.p) && all.every((s) => !s[t.k] || dist(s[t.k], t.p) > 1e-6));
+    },
     task: (params, ask) => d.task(paramsOf(params), ask || d.asks, params || {}),
     intro: d.intro ? (params) => d.intro(params || {}) : null,
     explain: (given, params, ask) => {
@@ -478,8 +499,13 @@ export function constructItem(construct, given, opts = {}) {
     l === 'fr' ? `Donne les coordonnées de ${askText(l)}.` : `Give the coordinates of ${askText(l)}.`,
     l === 'fr' ? `Écris les coordonnées sous la forme x ; y, à ${tolText(tol, l)} près.` : `Write the coordinates as x ; y, within ${tolText(tol, l)}.`,
   ].filter(Boolean).join(' '));
-  const format = P(`Écris chaque point sous la forme x ; y, par exemple 2,5 ; -1, à ${tolText(tol, 'fr')} près (virgule ou point décimal, fractions a/b acceptées).`,
-    `Write each point as x ; y, for example 2.5 ; -1, within ${tolText(tol, 'en')} (decimal point or comma, fractions a/b allowed).`);
+  // the tolerance is a distance between points: rounding each coordinate to `places` decimals always stays within it
+  const tolValue = num(tol);
+  let places = 0;
+  while (places < 8 && 0.5 * 10 ** -places * Math.SQRT2 > tolValue) places++;
+  const placesText = (l) => (l === 'fr' ? (places === 1 ? '1 décimale' : `${places} décimales`) : (places === 1 ? '1 decimal place' : `${places} decimal places`));
+  const format = P(`Écris chaque point sous la forme x ; y, par exemple 2,5 ; -1, à ${tolText(tol, 'fr')} près : ton point est accepté si sa distance au point exact est au plus ${tolText(tol, 'fr')}, et arrondir chaque coordonnée à ${placesText('fr')} suffit (virgule ou point décimal, fractions a/b acceptées).`,
+    `Write each point as x ; y, for example 2.5 ; -1, within ${tolText(tol, 'en')}: your point is accepted when its distance to the exact point is at most ${tolText(tol, 'en')}, and rounding each coordinate to ${placesText('en')} is enough (decimal point or comma, fractions a/b allowed).`);
   const data = [...C.given.map((k) => P(pt(k, 'fr'), pt(k, 'en'))), ...C.params.map((k) => P(`${PARAM_LABEL[k].fr} : ${dataText(params[k], 'fr')}`, `${PARAM_LABEL[k].en}: ${dataText(params[k], 'en')}`))];
   const id = opts.id || `construct-${construct}-${hash(JSON.stringify([given, params, ask, tol]))}`;
   let expl;

@@ -550,14 +550,16 @@ const exactDec = (v) => exactOf(typeof v === 'number' ? String(v) : v);
 /** One typed point "x ; y", "(x ; y)", "M = (x ; y)" or "M(x ; y)": [x, y] as numbers; throws a message key. */
 function readPoint(raw, label, lang) {
   let s = normText(raw).replace(/\{,\}/g, ',');
-  s = s.replace(new RegExp(`^${escRe(label)}\\s*(?:=\\s*)?(?=\\()|^${escRe(label)}\\s*=\\s*`), '');
+  s = s.replace(new RegExp(`^${escRe(label)}\\s*(?:[=:]\\s*)?(?=\\()|^${escRe(label)}\\s*[=:]\\s*`), '');
   const m = s.match(/^\(\s*(.*?)\s*\)$/);
   if (m) s = m[1];
   const parts = s.split(';');
   if (parts.length !== 2 || /[()]/.test(s)) throw new Error('badPoint');
   return parts.map((x) => {
     let v;
-    try { v = ratFloat(parseBody(x.trim(), lang).value); } catch (e) { throw new Error(e.message === 'zeroDen' ? 'zeroDen' : 'badPoint'); }
+    // read as in French whatever the language: "0,125" is the decimal 0.125 (the format line allows a decimal comma), never
+    // the English thousands grouping 125
+    try { v = ratFloat(parseBody(x.trim(), 'fr').value); } catch (e) { throw new Error(e.message === 'zeroDen' ? 'zeroDen' : 'badPoint'); }
     if (!Number.isFinite(v) || Math.abs(v) > 1e6) throw new Error('farPoint');
     return v;
   });
@@ -591,12 +593,14 @@ function validateConstruct(item, e) {
   const C = CONSTRUCTIONS[item.construct];
   if (!C) { e.push('unknown construction'); return; }
   const g = item.given;
-  if (!g || typeof g !== 'object') { e.push('no given points'); return; }
+  if (!g || typeof g !== 'object' || Array.isArray(g)) { e.push('no given points'); return; }
   for (const k of C.given) {
     const p = g[k];
-    if (!Array.isArray(p) || p.length !== 2 || !p.every(isDecimal3)) e.push(`given ${k}: two decimals with at most 3 places`);
+    if (!Object.prototype.hasOwnProperty.call(g, k) || !Array.isArray(p) || p.length !== 2 || !p.every(isDecimal3)) e.push(`given ${k}: two decimals with at most 3 places`);
   }
-  for (const k of C.params) { if (!item.params || item.params[k] == null) e.push(`param ${k} missing`); else exactDec(item.params[k]); }
+  for (const k of Object.keys(g)) if (!C.given.includes(k)) e.push(`given ${k}: not a point of this construction`);
+  for (const k of C.params) { if (!item.params || !Object.prototype.hasOwnProperty.call(item.params, k) || item.params[k] == null) e.push(`param ${k} missing`); else exactDec(item.params[k]); }
+  if (item.params != null && (typeof item.params !== 'object' || Array.isArray(item.params) || Object.keys(item.params).some((k) => !C.params.includes(k)))) e.push('params: only ' + (C.params.join(', ') || 'none'));
   const ask = item.ask;
   if (!Array.isArray(ask) || !ask.length || new Set(ask).size !== ask.length || ask.some((k) => !C.asks.includes(k))) e.push('ask: a subset of ' + C.asks.join(', '));
   else if (C.unordered && ask.length !== C.asks.length) e.push('ask: an unordered construction asks every point');
@@ -608,6 +612,11 @@ function validateConstruct(item, e) {
   if (bad) { e.push('degenerate: ' + bad.en); return; }
   const sol = C.solve(pts, item.params), answer = Object.fromEntries(ask.map((k) => [k, sol[k]]));
   if (!C.verify(pts, item.params, answer, t / 10).ok) e.push('the solved answer fails its own verification');
+  // a typical wrong answer (the centroid for the incentre, the ratio 1/k...) must not pass: farther than 2 tol from the answer
+  for (const trap of C.traps(pts, item.params)) {
+    if (!ask.includes(trap.k)) continue;
+    if (C.solveAll(pts, item.params).some((s) => Math.hypot(s[trap.k][0] - trap.p[0], s[trap.k][1] - trap.p[1]) <= 2 * t)) { e.push(`ill-conditioned: a typical wrong answer for ${trap.k} is within 2 tol of the answer`); return; }
+  }
   for (const k of ask) for (let i = 0; i < 8; i++) {
     const a = i * Math.PI / 4, moved = { ...answer, [k]: [sol[k][0] + 3 * t * Math.cos(a), sol[k][1] + 3 * t * Math.sin(a)] };
     if (C.verify(pts, item.params, moved, t).ok) { e.push(`ill-conditioned: ${k} moved by 3 tol is accepted`); return; }
@@ -628,7 +637,10 @@ function constructClarity(item, out) {
   const langs = typeof item.stem === 'object' ? ['fr', 'en'] : ['fr'];
   for (const l of langs) {
     const stem = tx(item.stem, l), data = (Array.isArray(item.data) ? item.data : []).map((d) => tx(d, l)).join(' ');
-    if (!TOL_WORDS.test(`${stem} ${tx(item.format, l)}`)) out.push('tolerance-not-told');
+    const told = `${stem} ${tx(item.format, l)}`;
+    let tolValueTold = false;
+    try { tolValueTold = coordinateTold(item.tol, told) || normText(told).includes(normText(String(item.tol))); } catch { tolValueTold = false; }
+    if (!TOL_WORDS.test(told) || !tolValueTold) out.push('tolerance-not-told');
     if (!FRAME_WORDS[l].test(stem) && !(langs.length === 1 && FRAME_WORDS.en.test(stem))) out.push('frame-not-named');
     const where = `${stem} ${data}`;
     try {
