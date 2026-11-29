@@ -37,7 +37,7 @@ with sync_playwright() as p:
         assert frame.locator('h1').text_content() == title, (lang, frame.locator('h1').text_content())
         assert frame.locator('html').get_attribute('lang') == lang
         # neighbour links and the index card
-        assert page.locator('a[href="#basics/division"]').count() >= 1
+        assert page.locator('a[href="#basics/fractions"]').count() >= 1 and page.locator('a[href="#basics/logic-propositions"]').count() >= 1
         for theme in ('jour', 'nuit'):
             wanted = 'dark' if theme == 'nuit' else 'light'
             if (frame.locator('html').get_attribute('data-theme') or 'light') != wanted:
