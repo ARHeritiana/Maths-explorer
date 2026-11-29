@@ -269,6 +269,7 @@ function render() {
     if (page === "resources" || (page === "bank" && r.id !== "annales" && !r.tab)) mountContextStrip($("#main"), contextStripHtml({ page, t, course: r.id || currentCourse() }));
   }
   if (page === "gallery" && r.id) bindGallery();
+  if ((page === "gallery" && r.id) || experiment) stopViews.push(mountPracticeSlot($("#main"), experiment ? { lab: experiment.id } : { gallery: r.id }));
   if (page === "chapter" || (page === "gallery" && r.id) || experiment) stopViews.push(mountRelated($("#main"), page === "chapter" ? "#chapter/" + r.id : page === "gallery" ? "#gallery/" + r.id : "#lab/" + experiment.id));
   if (page === "lab" && !experiment) bindLabIndex($("#main"), pair);
   if (page === "challenges") stopChapter = bindChallenges();
@@ -329,6 +330,22 @@ function mountMode(main, kind) {
   return () => { gone = true; stop(); };
 }
 const searchLoading = () => `<main id="main" class="page teacher-page rs-page" tabindex="-1"><h1>${pair("Rechercher", "Search")}</h1><p role="status">${pair("Chargement…", "Loading…")}</p></main>`;
+// The "S'entraîner" section of an experiment or an exhibit (practice/page-practice.js): a placeholder before the related box,
+// filled by a dynamic import only when it nears the viewport; no item, no section.
+function mountPracticeSlot(main, key) {
+  if (!main) return () => {};
+  const slot = document.createElement("div");
+  slot.className = "practice-slot"; slot.dataset.practiceSlot = "";
+  main.appendChild(slot);
+  let gone = false, observer = null;
+  const load = () => {
+    observer?.disconnect(); observer = null;
+    import("./practice/page-practice.js").then((m) => { if (!gone && slot.isConnected) m.fillPracticeSlot(slot, { key, lang }); }).catch(() => { slot.remove(); });
+  };
+  if (typeof IntersectionObserver !== "function") setTimeout(load, 1500);
+  else { observer = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) load(); }, { rootMargin: "600px" }); observer.observe(slot); }
+  return () => { gone = true; observer?.disconnect(); };
+}
 // The "related resources" box: a placeholder at the end of the page, filled by related-box.js (which carries the whole index)
 // only when it comes near the viewport. A chapter waits for its content first, so the page is not short when the box decides.
 function mountRelated(main, hash) {

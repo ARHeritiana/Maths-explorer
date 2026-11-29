@@ -129,10 +129,39 @@ corrections below).
   Distractors that repeat the claim remain (the stem no longer says the claim is false).
 - Tests: `practice-errors.test.mjs`, `practice-challenges.test.mjs`.
 
-**Batch 4 needs:** laboratory and gallery missions with ordering (`order`), matching (`match`), numeric readings (`number` with a
-tolerance told in the text) and geometric constructions with checkers (kind `construct`, not yet in `grade.js`: tolerance,
-degenerate cases, a checker that recomputes the construction another way). Start from `site/js/lab/` missions (`missions` in each
-experiment file) and `docs/LAB_DESIGN.md`; each reading must be told in the statement (unit, rounding) and the figure only helps.
+**Batch 4 outcome (29 November 2026).** Laboratory and gallery missions are answered and checked on the page; ported to Matematika in the same round
+(its pull request, own `app.js` hook, its own list of experiments: 68 items there too, run its sources test).
+- `site/js/practice/construct.js` and kind `construct` in `grade.js`: 12 checkers (midpoint, fourth vertex of a parallelogram, foot of the
+  perpendicular, reflection, circumcentre, centroid and orthocentre, a point of a perpendicular bisector at a distance d (open: two answers),
+  the two tangent points (unordered), rotations, homothety, incentre). Each has `solve` (formula), `verify` (a second, independent method that
+  accepts every valid answer), `degenerate` (collinear, coincident, ill-conditioned, answer too far) and `traps` (typical wrong answers: another
+  centre, the foot for the reflection, the other sense of rotation, the ratio 1/k or -k, a given point); `validateItem` refuses an item whose trap
+  lies within 2 tol of a right answer. The tolerance is a distance to the exact point; the format line says so and how many decimals are always
+  enough. Answers are typed `x ; y` (one labelled field per point in `render.js`).
+- `lab-practice.js`: 43 numeric readings (`number`, unit and tolerance told), 6 orderings (3 with independent steps, so several orders pass),
+  6 matchings, 13 constructions (`lab-construct.js`), each tied to an experiment or an exhibit in `SOURCES`. The answers come from the maths of the
+  experiment or the exhibit and are recomputed another way in `tests/practice-lab.test.mjs`. `page-practice.js` adds "S'entraîner" under
+  `#lab/<id>` and `#gallery/<id>` (an exhibit that mounts an experiment, `<id>-gallery`, shows that experiment's items), by dynamic import near the end of the page.
+- **Opus review**: 12 bugs fixed, each with a regression test in `tests/practice-adversarial-b4.test.mjs` (decimal comma with three decimals read as
+  thousands in English, label with a colon, tolerance wording, centroid accepted for the incentre or circumcentre on near-equilateral triangles, ratio
+  1/k close to k, an answer near a given point, `__proto__` keys, clarity rule on the tolerance value, three ordering stems that listed the steps in
+  the right order, a Cavalieri step that could come first, Buffon condition L <= d, an inexact answer).
+- Left doubtful on purpose: 1/366 is accepted for two birthdays (tol 0.0001 keeps 0.0027); `lab-integral-area` says "exacte" and accepts a decimal
+  within 0.005 (its format line says so); a lowercase label (`m = (3 ; 4)`) is not an attempt; fraction coordinates in a given point are flagged by
+  the rubric; no item has a Réviser `objective` yet (no generator practises these skills).
+- Not covered: the missions of the experiments are not converted one by one (their prompts lean on the figure); items are authored with full text.
+  Missions with a seeded simulation (probability read, bertrand runs) have no item because the data would have to be listed in the text.
+- Matematika-only experiments (shuffles, rubik, similitude, groups, logic, function symmetry) have no item yet.
+
+**Batch 5 needs:** content by level, Seconde first (then Première, Terminale, STMG, expertes in batches 6 to 9). Per level: items over the chapters of
+`content/data/manifest.json` that the converter of batch 2 skips (several answers in one correction, equations of lines, circles and planes,
+vectors and coordinates, complex numbers, matrices, probabilities written as trees; the `SKIP_REASONS` list in `convert.js` and the section "What cannot be converted yet"
+above). Kinds still missing in `grade.js`: `vector` or a point-valued `number` (coordinates are only graded inside `construct`), `complex`, an `expression`
+with a free parameter (equation of a line). Use `construct` for coordinate geometry (it already grades points to a told tolerance), `order` for
+proof steps, `match` for definition pairs, and give each item a Réviser `objective` where the generator practises the same skill. Seconde first: the 15
+chapters, at least 8 items each, every item through `clarityIssues`, a second-method recomputation per item, an Opus audit of a sample (as in
+batches 2 to 4) and a Haiku pass on wording and dashes. Port to Matematika in the same round (it also has the Malagasy T10 to T12 and the
+international curricula, which wait for later batches).
 
 Batches of about 5 hours, one pull request each (model: Opus for design, grading rules and anything where a wrong
 "correct" answer would teach an error; Sonnet for implementation and content; Haiku for menial passes such as wording,
