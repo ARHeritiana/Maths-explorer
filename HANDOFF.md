@@ -47,6 +47,71 @@ schema with a `format` line for each answer type, the page wiring in `bank-page.
 Open for the owner: the four scheduled batches fire without push access (see above); recreate them in the
 claude.ai routines page with both repositories attached, or keep running batches in an interactive session.
 
+**Decision of 29 November 2026: batch 2 ran on Maths-explorer only.** The session could not attach Matematika with push
+access (the permission check refused `add_repo`), so, by the owner's instruction, the change was made here alone.
+**Next agent: port batch 2 to Matematika first** (the repository named in the private handoff, own branch and pull request, `make site`
+there, its checks). Files to carry over: `site/js/practice/convert.js`, `bank-practice.js`, the changes to `grade.js` and
+`render.js`, the wiring in `bank-page.js`, `automatismes.js`, `worksheets.js`, the part fields added in `exercises/bank.js`
+`buildSheet`, the three `s-factor` fixes in `templates-seconde.js`, the rules in `site/styles/practice.css`, the tests
+`practice-convert`, `practice-bank-pages`, `practice-adversarial-b2` (+ rows in `site/CLAUDE.md` and `tests/CLAUDE.md`).
+Apply the diff where it fits (Matematika has more generators and other curricula: run the rubric test there and list what
+it skips). Until it is ported, "Matematika never lacks anything this site has" is broken for practice.
+
+**Batch 2 outcome (29 November 2026).** Students answer on the page in `#bank` (quick series), `#automatismes` (folded
+"Répondre en ligne" under each item) and `#sheets` (folded section under the preview). The existing printed, LaTeX and
+projected outputs are unchanged (checked against `45f080c` on 1,000 documents: identical except the three Factoriser
+corrections below).
+- `site/js/practice/convert.js`: bank instance to practice item. Converted: four-choice questions (`choice`, each wrong
+  option keeps the error it comes from), `Vrai ou faux` (`choice`), `trouve l'erreur` (choice of the line), numbers
+  (`number`: exact value, or a value rounded to the place the statement names, with `€ % cm m kg ...` as optional unit),
+  solution sets of `Résoudre` (`numbers`, new `interval`), `Développer` (expanded and reduced), `Factoriser` (fully
+  factored), derivatives. Every item has `format` (how to write the answer, FR and EN), `expl`, no dash, and a complete
+  statement. The answer of a plain item is the last value of the chain printed in the correction, cross-checked against the
+  other sides of the chain; anything doubtful is skipped.
+- Grader additions (`grade.js`): kind `interval` (union of intervals compared as a set, brackets and infinity checked),
+  expression options `reduced` (no like terms left apart) and `full` (no factor that can still be factored), `evaluate`,
+  euro and dollar units, rubric: a table written inside the statement is data, "la courbe de f" is not a figure.
+- Wiring: `bank-practice.js` (`practicable`, `mountBankPractice`); "Nouvelles valeurs" draws the same generator at the same
+  level with another seed (`renew` option of `mountPractice`); only the first item of a series records into Réviser
+  (objective = generator id, only when enrolled).
+- Generator fix found by the converter: `s-factor` printed partly factored answers when the coefficients had a common
+  factor (`-8x+12` answered `2(-4x+6)`); the three levels now print the full factorisation, same statement.
+- Rubric test: every generator, level and 8 seeds, `clarityIssues` empty for every converted item; the right answer is
+  accepted and changed ones are not; number answers re-read from the correction by a second method.
+- **Opus review** (independent, adversarial): 13 bugs fixed, each with a regression test in
+  `tests/practice-adversarial-b2.test.mjs`. Converter: questions asking for an equation (cartésienne, cercle, plan,
+  réduite, tangente, affine, "sous la forme e^k") were graded as the number after the last "=" (now skipped); negative
+  counts; intervals never converted (the `\,;\,` read as two answers); printed solution sets are now re-checked against the
+  statement (each value solves it, every sign change is listed, interval ends and brackets agree on a grid), as are
+  Développer, Factoriser and derivative answers against the statement's expression. Graders: `reduced` accepted uncomputed
+  quotients (-12x/2, 8/2, x^0, x^1); `full` accepted 4(16x²-9), 9(x²+2x+1); `2^3x` message; `e^(x)e^2` was refused;
+  "- 3/2" unreadable; ℝ for ]-∞;+∞[; `S={2;-3}` and "x=2 ou x=-3" now read. New exports: `compile`, `evaluateAt`,
+  `inIntervalSet`, `intervalEnds`.
+- Left doubtful (on purpose): "2;2" for one root is a wrong attempt; in French "1,000" is read as one; for a rounded item
+  the exact fraction is wrong (the format line says rounded); `4(2,5x-3)` accepted as fully factored (decimal
+  coefficients skip the content check); double roots (no sign change) and roots outside [-12, 12] are not detected in
+  the solution-set cross-check; sets on other domains are skipped; a unit typed where none is expected is "not an attempt".
+- **Bank errors found by the converter, not fixed here** (generators, to repair in their own change, both repositories):
+  `m-inverse` level 2 prints a solution outside its stated domain (-1/x = 1 on ]0;+∞[ gives S={-1}); `s-step-model` can
+  give a negative member count; `t-prob-qcm` shows rounded choices (0,4667) with no rounding instruction; `t-comb-context`
+  can draw C(4,5)=0.
+- **What cannot be converted yet** (skipped, with the reason; 235 of 464 generators have a convertible instance; the other half have none
+  instance at all): several answers in one correction (the largest group: `;`, `et`, several lines), proofs, "justifier",
+  "expliquer", "compléter", "tracer" (not a value), statements that mention a figure or ask for a graph, equations of
+  lines, circles, planes and tangents (an `expression` kind with a free parameter and the equation form is needed),
+  vectors and coordinates (no `vector` kind), complex numbers in algebraic or exponential form (no `complex` kind),
+  matrices, probabilities written as a tree, percent items whose statement also contains a percentage, rounding
+  to significant figures or tronqué, units outside the safe list, trigonometric solution sets on an interval, the
+  authored and seeded problems of `AUTHORED` (multi-part with hints: not yet wired), the visual starters (a figure needs
+  its `data` list), and anything in English (the bank text is French).
+
+**Batch 3 (Errors and Défis) needs:** the choice kind for "find the error, choose the repair" is ready
+(`convertSpot` and `choice` with `why`): build items from `site/js/errors-data.js` records (`ERRORS`, `DERIVATIONS`) with
+the false claim and the repairs in the statement and `why` for each wrong repair; Défis checkers already return a value,
+use `number` and `numbers`; reuse `mountPractice` with `renew` only where the record has a generator; link each item to
+its chapter `objective` only when a Réviser objective exists; run `clarityIssues` on every item and keep the figure
+information in `data`. Port batches 2 and 3 to Matematika together if it is still not attached.
+
 Batches of about 5 hours, one pull request each (model: Opus for design, grading rules and anything where a wrong
 "correct" answer would teach an error; Sonnet for implementation and content; Haiku for menial passes such as wording,
 dash and jargon lists, link checks):
