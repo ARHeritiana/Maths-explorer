@@ -72,3 +72,20 @@ test('printed and projected outputs ignore the fields added for practice (four-c
   assert.equal(sheetHtml(sheet, { teacher: true }), sheetHtml(stripped, { teacher: true }));
   assert.ok(starterHtml(buildStarter({ cls: 'seconde', seed: 'pb2', count: 8 }), {}).length > 100);
 });
+
+test('every kind the converter produces mounts, answers and renews in the real renderer', () => {
+  const seen = new Set();
+  for (const t of TEMPLATES) {
+    const inst = instance(t, (t.levels || [1])[0], 'mk1'), item = practicable(inst);
+    if (!item || seen.has(item.kind)) continue;
+    seen.add(item.kind);
+    const p = page(inst);
+    assert.ok(p.q('form'), item.kind);
+    const field = p.q('input[type=text]');
+    if (field) { field.value = String(item.kind === 'numbers' ? item.answer.join(' ; ') : item.answer || 'vide'); }
+    else p.root.querySelector(`input[value="${item.choices.find((c) => c.ok).id}"]`).checked = true;
+    p.submit();
+    assert.equal(p.q('.pq-result').dataset.state, 'ok', item.kind);
+  }
+  for (const k of ['choice', 'number', 'numbers', 'interval', 'expression']) assert.ok(seen.has(k), `no ${k} item found`);
+});

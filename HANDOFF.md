@@ -49,7 +49,7 @@ claude.ai routines page with both repositories attached, or keep running batches
 
 **Decision of 29 November 2026: batch 2 ran on Maths-explorer only.** The session could not attach Matematika with push
 access (the permission check refused `add_repo`), so, by the owner's instruction, the change was made here alone.
-**Next agent: port batch 2 to Matematika first** (`Heritiana-Ankatso/Matematika`, own branch and pull request, `make site`
+**Next agent: port batch 2 to Matematika first** (the repository named in the private handoff, own branch and pull request, `make site`
 there, its checks). Files to carry over: `site/js/practice/convert.js`, `bank-practice.js`, the changes to `grade.js` and
 `render.js`, the wiring in `bank-page.js`, `automatismes.js`, `worksheets.js`, the part fields added in `exercises/bank.js`
 `buildSheet`, the three `s-factor` fixes in `templates-seconde.js`, the rules in `site/styles/practice.css`, the tests

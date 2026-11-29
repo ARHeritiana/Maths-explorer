@@ -54,7 +54,7 @@ export function mountPractice(root, item, opts = {}) {
       return { node: box, read: () => { const v = inputs.filter((x) => x.checked).map((x) => x.value); return k === 'choice' ? v[0] : v; },
         lock: (on) => inputs.forEach((x) => { x.disabled = on; }), focus: () => inputs[0] && inputs[0].focus(), clear: () => inputs.forEach((x) => { x.checked = false; }) };
     }
-    if (k === 'number' || k === 'numbers' || k === 'expression') {
+    if (k === 'number' || k === 'numbers' || k === 'interval' || k === 'expression') {
       const wrap = el(doc, 'div', 'pq-field'), inp = doc.createElement('input');
       inp.type = 'text'; inp.id = `${uid}-in`; inp.autocomplete = 'off'; inp.spellcheck = false; inp.setAttribute('autocapitalize', 'none');
       inp.setAttribute('aria-label', L('Ta réponse', 'Your answer'));
