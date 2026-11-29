@@ -33,6 +33,20 @@ engine here (`site/js/exercises/engine.js`, `mcq`, `ok()`). Rules:
   every expected answer recomputed by a second method in the tests, feedback with the reason, progress through Réviser.
 - A French or general change here is ported to Matematika in the same round; other curricula stay there.
 
+**Batch 1 outcome (29 November 2026, run in an interactive session: the scheduled sessions had no push access).**
+Done: `site/js/practice/` (`grade.js` graders and schema, `render.js`, `review-link.js`, `samples.js`),
+`styles/practice.css`, tests `practice-grade.test.mjs` and `practice-dom.test.mjs`, ported unchanged to Matematika in
+the same round. The graders were reviewed by an independent strong-model pass; its findings (domain loophole,
+`x2`, padding in factored forms, weak sample points, unit and message details) are fixed with a regression test each.
+Known limits, on purpose: a removable discontinuity is not detected (`(x^2-1)/(x-1)` is accepted for `x+1`), a
+`unsimplified` spelling must be listed, `1/2x` is refused as ambiguous (parentheses required), constructions come in
+batch 4. Nothing is wired into a page yet: `mountPractice(root, item, {lang, typeset, store, onResult})` is the entry.
+Batch 2 needs: a converter from the bank's generators (`bank.js` `instance`, `mcq`, `tf`, `spot`) to items of this
+schema with a `format` line for each answer type, the page wiring in `bank-page.js` and `automatismes.js` with
+`typeset` from `exercises/ui-kit.js` and `store` from `review-state.js`, and the rubric test on every generated item.
+Open for the owner: the four scheduled batches fire without push access (see above); recreate them in the
+claude.ai routines page with both repositories attached, or keep running batches in an interactive session.
+
 Batches of about 5 hours, one pull request each (model: Opus for design, grading rules and anything where a wrong
 "correct" answer would teach an error; Sonnet for implementation and content; Haiku for menial passes such as wording,
 dash and jargon lists, link checks):
