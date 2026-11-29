@@ -1,7 +1,7 @@
 /* Practice items (site/js/practice/render.js): every control is at least 44 px, feedback is words first, tokens only. */
 .pq { margin: 1.25rem 0; }
 .pq-set { border: 2px solid var(--line-strong); background: var(--surface); padding: 14px 16px; margin: 0; min-width: 0; border-radius: var(--r-panel, 4px); }
-.pq-stem { font-weight: 700; font-size: 1.05rem; padding: 0 6px; max-width: 100%; }
+.pq-stem { white-space: pre-line; font-weight: 700; font-size: 1.05rem; padding: 0 6px; max-width: 100%; }
 .pq-format { margin: 6px 0 10px; color: var(--muted); font-size: 0.95rem; }
 .pq-data { margin: 0 0 10px; padding-left: 1.2em; }
 .pq-choices { display: grid; gap: 8px; }
