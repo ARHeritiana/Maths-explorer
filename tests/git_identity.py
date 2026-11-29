@@ -4,7 +4,9 @@ The site is public, and so is its Git history. Author, committer and Co-Authored
 noreply addresses (`<id>+<login>` at users.noreply.github.com, `noreply` at github.com) or `noreply` at anthropic.com.
 
 Only commits after BASELINE are checked: the history before it is not rewritten (owner approval needed), so older
-commits are reported by `--history` for information and never fail the check. No address is printed in full, so a
+commits are reported by `--history` for information and never fail the check. A pull request branch is checked on its own
+commits, and a commit dated before the baseline commit was made before this check existed: it is not judged either (a
+branch started earlier keeps passing; every commit made after the baseline is strict). No address is printed in full, so a
 CI log does not repeat what the check protects: only the commit, the role and the domain are shown.
 
 Usage:  python tests/git_identity.py            check BASELINE..HEAD (CI, pull requests: strict)
@@ -29,16 +31,19 @@ def git(*args, cwd=ROOT):
     return subprocess.run(['git', *args], cwd=cwd, capture_output=True, text=True)
 
 
-def exposed(log_text):
+def exposed(log_text, since=None):
     """Return (sha, role, domain) for every address in `log_text` that is not an allowed noreply address.
 
-    `log_text` is the output of: git log --format=%H%x1f%ae%x1f%ce%x1f%B%x1e
+    `log_text` is the output of: git log --format=%H%x1f%ae%x1f%ce%x1f%ct%x1f%B%x1e
+    `since`: a Unix time; commits made at or before it are not judged.
     """
     found = []
     for record in log_text.split(SEP):
         if not record.strip():
             continue
-        sha, author, committer, body = (record.strip('\n').split('\x1f', 3) + [''])[:4]
+        sha, author, committer, when, body = (record.strip('\n').split('\x1f', 4) + [''])[:5]
+        if since is not None and when.isdigit() and int(when) <= since:
+            continue
         roles = [('author', author), ('committer', committer)]
         for line in body.splitlines():
             if re.match(r'\s*(co-authored-by|signed-off-by)\s*:', line, re.I):
@@ -49,11 +54,11 @@ def exposed(log_text):
     return found
 
 
-def history(rev_range, cwd=ROOT):
-    out = git('log', '--format=%H%x1f%ae%x1f%ce%x1f%B%x1e', rev_range, cwd=cwd)
+def history(rev_range, cwd=ROOT, since=None):
+    out = git('log', '--format=%H%x1f%ae%x1f%ce%x1f%ct%x1f%B%x1e', rev_range, cwd=cwd)
     if out.returncode:
         raise RuntimeError(out.stderr.strip())
-    return exposed(out.stdout)
+    return exposed(out.stdout, since)
 
 
 def main(argv):
@@ -71,7 +76,8 @@ def main(argv):
     parents = git('rev-list', '--parents', '-n', '1', 'HEAD').stdout.split()
     if len(parents) == 3 and os.environ.get('GITHUB_EVENT_NAME') == 'pull_request':
         rng = f'{parents[1]}..{parents[2]}'
-    bad = history(rng)
+    stamp = git('show', '-s', '--format=%ct', BASELINE).stdout.strip()
+    bad = history(rng, since=int(stamp) if stamp.isdigit() else None)
     for sha, role, domain in bad:
         print(f'FAIL commit {sha}: {role} address at {domain} is not a GitHub noreply address')
     if bad:
