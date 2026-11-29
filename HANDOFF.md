@@ -105,12 +105,34 @@ corrections below).
   authored and seeded problems of `AUTHORED` (multi-part with hints: not yet wired), the visual starters (a figure needs
   its `data` list), and anything in English (the bank text is French).
 
-**Batch 3 (Errors and Défis) needs:** the choice kind for "find the error, choose the repair" is ready
-(`convertSpot` and `choice` with `why`): build items from `site/js/errors-data.js` records (`ERRORS`, `DERIVATIONS`) with
-the false claim and the repairs in the statement and `why` for each wrong repair; Défis checkers already return a value,
-use `number` and `numbers`; reuse `mountPractice` with `renew` only where the record has a generator; link each item to
-its chapter `objective` only when a Réviser objective exists; run `clarityIssues` on every item and keep the figure
-information in `data`. Port batches 2 and 3 to Matematika together if it is still not attached.
+**Batch 3 outcome (29 November 2026).** Erreurs and Défis use the shared graders.
+- `site/js/practice/errors-practice.js`: from the records, never by hand. "Choose the repair" (`choice`, `multi` if several hold):
+  the right repair is the one that holds on the whole integer grid of the claim (`checkRepair`), each wrong repair says why with its
+  counterexample (numbers without "≈" when exact); the stem gives the claim, the letters with their integer ranges, degrees where
+  they are degrees, the hypothesis, and `EXTRA` sentences for data the claim text lacks. Derivation `division-by-zero`: "first
+  false line" (`choice`, line 5, same for every a = b) and "put the lines in order" (`order`, consecutive constraints; the derivation
+  is a chain, so no independent steps exist yet). 39 items for 38 records; `mountPracticeItems` in `errors.js` adds a section
+  "S'entraîner" under each record (existing sections unchanged). `OBJECTIVE` links 10 records to a Réviser generator in a chapter the
+  record links to; none otherwise.
+- `site/js/practice/challenge-practice.js`: the 29 Défis with a checked answer go through `number` (exact integer; a non-whole
+  answer is a fraction with `tol` 0.000001, as `isAnswer` accepted before); `app.js` `check` uses it, with `isAnswer` as fallback
+  if an answer has no exact form. Unreadable input now gets the grader's hint after "Pas encore.". Open challenges untouched.
+- **Opus review** (two passes): Erreurs, 9 records are NOT converted (`NO_ITEM`, reasons in the file: the only true repair was a
+  tautology or the same lambda on both sides, or notation outside the lycée); fixed: "≈" printed on exact values, two sides that
+  printed equal, "this claim is false" giving away options that restate the claim, hypothesis not reaching repairs without "Si",
+  undefined letters (36 outcomes, non-zero x and y, m), objectives that practised another skill (removed). Défis: false reject on
+  `fly` with custom values (6 decimals accepted before; fixed with `tol`, regression test), near-whole floats, ambiguous prompts
+  (`eggs`: critical floor may be 0; `nim`: answer 0 when no winning move; `merge`: wording).
+- Not done, on purpose: `fly` solution text gives only "environ"; `lighteggs` solution text with 23/23/0 and `star` printing
+  49.0909… (wording of solutions, not graders); trig records have the wrong discovery topic `analysis/integration`; expl wording of
+  `double-angle` ("cos x < 1"), `integral-of-product`, `sine-of-sum`, `divides-product` (Gauss/Euclid) to repair in the records.
+  Distractors that repeat the claim remain (the stem no longer says the claim is false).
+- Tests: `practice-errors.test.mjs`, `practice-challenges.test.mjs`.
+
+**Batch 4 needs:** laboratory and gallery missions with ordering (`order`), matching (`match`), numeric readings (`number` with a
+tolerance told in the text) and geometric constructions with checkers (kind `construct`, not yet in `grade.js`: tolerance,
+degenerate cases, a checker that recomputes the construction another way). Start from `site/js/lab/` missions (`missions` in each
+experiment file) and `docs/LAB_DESIGN.md`; each reading must be told in the statement (unit, rounding) and the figure only helps.
 
 Batches of about 5 hours, one pull request each (model: Opus for design, grading rules and anything where a wrong
 "correct" answer would teach an error; Sonnet for implementation and content; Haiku for menial passes such as wording,
