@@ -39,7 +39,6 @@ import { mountExperiment } from "./lab/mount.js";
 import { resolveRef, labRef } from "./lab/registry.js";
 import { indexPage as labIndexPage, experimentPage, bindLabIndex } from "./lab/page.js";
 import { isAnswer, formatNumber } from "./math.js";
-import { challengeItem, checkChallenge } from "./practice/challenge-practice.js";
 import { cartoonPress } from "./challenges/common/cartoon.js";
 import {discoveryIndex,discoveryPage,bindDiscovery,discoveryContext,isTopicRoute} from './discovery.js';
 import {historyPage,bindHistory,isHistoryRoute,mathematiciansTimelineUrl} from './history.js';
@@ -627,11 +626,11 @@ function bindChallenges() {
     }),
   );
   // `raw` is what the learner typed, or "0" for the neutral Impossible button (only offered when the answer can be impossible).
-  const check = (raw) => {
-    // the shared grader (practice/grade.js, kind number): exact fractions and decimals, the answer computed by the challenge's maths.js
+  const check = async (raw) => {
+    // the shared grader (loaded on the first answer, so the home page does not carry it) (practice/grade.js, kind number): exact fractions and decimals, the answer computed by the challenge's maths.js
     const c = challenges.find((x) => x.id === cid), vt = variantText(c, paramsOf(c.id));
     let graded;
-    try { graded = checkChallenge(challengeItem({ id: c.id, prompt: vt.prompt, answer: vt.answer, solution: vt.solution }), raw, lang); }
+    try { const { challengeItem, checkChallenge } = await import("./practice/challenge-practice.js"); graded = checkChallenge(challengeItem({ id: c.id, prompt: vt.prompt, answer: vt.answer, solution: vt.solution }), raw, lang); }
     catch { const ok = isAnswer(raw, vt.answer); graded = { ok, counts: true }; }   // an answer with no exact fraction keeps the earlier check
     const correct = graded.ok;
     if (correct) {
