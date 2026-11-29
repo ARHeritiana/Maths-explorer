@@ -51,7 +51,7 @@ the courses.
 5. International (English): the pathway is labelled "International" and holds the IB and, since 13 October 2026, the SAT (Math section, four College Board domains). IB: Decided: AA first (SL and HL on a shared core, HL extensions clearly marked), then AI (SL and HL). Verify every item against the current IB subject guides before writing [VERIFY]. The earlier repo audit says complex numbers leave AI HL for first assessment in 2029 [VERIFY].
 6. University basics: calculus, analysis, algebra, narrow and basics only. Decided: last in rank; start only once each of items 1 to 4 has at least one audited pilot chapter.
 
-Programme references (French), checked on 12 October 2026 on the Eduscol page "Programmes et ressources en mathématiques - voie GT" and the BO index. [VERIFY] before relying on a detail.
+Programme references (French), checked on 12 October 2026 on the Eduscol page "Programmes et ressources en mathématiques - voie GT" and the BO index; the seven NORs below were found again on education.gouv.fr (`/bo/2026/Hebdo14/<NOR>`) on 28 November 2026, MENE2902920A included (it is the NOR as published, not a typo). [VERIFY] before relying on a detail not listed as re-checked.
 - New programmes: BO n° 14 du 2 avril 2026, arrêtés du 26 février 2026 (https://www.education.gouv.fr/bo/2026/Hebdo14). Applies from rentrée 2026-2027 to Seconde and Première; from rentrée 2027-2028 to Terminale (Eduscol).
   - Seconde GT: MENE2602914A.
   - Première, spécialité mathématiques: MENE2602917A.
@@ -60,8 +60,8 @@ Programme references (French), checked on 12 October 2026 on the Eduscol page "P
   - Terminale, spécialité mathématiques: MENE2602919A.
   - Terminale, option mathématiques complémentaires: MENE2902920A.
   - Terminale technologique (STMG): MENE2602921A.
-- Programmes in force this school year for Terminale: spécialité mathématiques and option mathématiques expertes, BO spécial n° 8 du 25 juillet 2019 (Eduscol, "programmes en vigueur"). No new maths expertes programme is listed; whether or when it changes is unknown [VERIFY].
-- The programme in force this year for Terminale STMG was not found in this check [OPEN: look it up on Eduscol before writing STMG material].
+- Programmes in force this school year for Terminale: spécialité mathématiques and option mathématiques expertes, BO spécial n° 8 du 25 juillet 2019 (Eduscol, "programmes en vigueur"). No new maths expertes programme was found on 28 November 2026 (the June 2019 text is the one still published); whether or when it changes is unknown [VERIFY].
+- Terminale technologique (STMG included), in force until the 2027-2028 programme (MENE2602921A) applies: BO spécial n° 8 du 25 juillet 2019, NOR MENE1921242A, common programme of the technological Terminale (found on 28 November 2026; Eduscol STMG page: https://eduscol.education.gouv.fr/5862/programmes-et-ressources-en-serie-stmg). [VERIFY] the STMG-specific hours and options before writing STMG material.
 - Cite the relevant NOR or BO reference in each chapter's private metadata. Flag out-of-programme content: [HORS PROGRAMME].
 - Malagasy programmes: published on the ministry website, and the owner holds copies. Series order S, then OSE, then L. The owner will supply the documents for each chapter; do not guess their content [OPEN: obtain].
 
@@ -131,7 +131,7 @@ Update, 13 October 2026: the web source is `site/` and `dist/` is assembled from
 - Static site, no accounts, relative paths, hash routes (existing design), deploy folder `dist/`. Source of truth is this GitHub repository; review records (ledger, audits, verification) live in the private repository ARHeritiana/Maths-explorer-backup (see its README; ledger schema there), and `private/` is git-ignored here; launched on 20 October 2026 on GitHub Pages (https://arheritiana.github.io/Maths-explorer/), deployed from `dist/` by `.github/workflows/pages.yml` on every push to `main`; static hosting on the ChatGPT sites platform (see `.openai/hosting.json`) remains optional.
 - Keep from the current repo: the `[French, English]` content model, route scheme, tests and CI, the 98 LaTeX workshop sources, curriculum research notes (re-verify).
 - Rebuild: the interactive layer around the slide engine; the TeX-less PDFs.
-- Size and load time still need attention (the current `dist/` is about 156 MB, mostly PDFs).
+- Size and load time still need attention (measured on 28 November 2026: `dist/` is 314 MB in 6,764 files: `resources/` 212 MB, of which `resources/annals/books/sources.zip` 41 MB; `slides/` 79 MB, the self-contained exports being 20 MB each; GitHub reports the repository, history included, at about 762 MB). Rewriting history to shrink it needs the owner's approval.
 - Pending clean-up tasks from the decisions above: remove the visible AI footer notice from the site and the matching README text; scan all PDFs and web editions for identifying metadata; update the language handling so French-only and English-only resources are allowed; keep tests and CI passing after each change.
 
 ## 8. Production workflow and quality gates
