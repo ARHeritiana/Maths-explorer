@@ -10,11 +10,13 @@
 //   choice      choices [{id, text, ok, why?}]  exactly one ok
 //   multi       choices                          at least one ok and at least one not ok; exact set required
 //   number      answer, tol?, unit?, reduced?    exact rational arithmetic (BigInt); decimal comma or point, a/b, 1 234
-//   numbers     answer [..], tol?                several numbers, written separated by ; (or "et" / "and"), any order
+//   numbers     answer [..], tol?                several numbers, written separated by ; (or "et", "ou", "and", "or"), any order;
+//                                                S = {..} and x = .. are read as the bare list
 //   expression  answer, vars?, form?, unsimplified?   equal as functions at fixed points, never a text comparison;
 //               form 'expanded' | 'factored' also checks the shape of what was typed; reduced: true also refuses like terms
-//               left apart (x+x, 2x+3x, 2*3x); full: true refuses a factor that can still be factored (2(3x+6), x(x+x^2)); unsimplified lists refused spellings
-//   interval    answer written ]-inf;-9/2[ or [1;3]U]5;+inf[ (or vide): a union of intervals, compared as a set of reals
+//               left apart (x+x, 2x+3x, 2*3x), a quotient left uncomputed (6x/2, 14/4) and x^0, x^1; full: true refuses a factor that
+//               can still be factored (2(3x+6), x(x+x^2), 4(16x^2-9): a factor of degree 2 with real roots or of degree 3); unsimplified lists refused spellings
+//   interval    answer written ]-inf;-9/2[ or [1;3]U]5;+inf[ (or vide, or R): a union of intervals, compared as a set of reals
 //   order       items [{id, text}] in the right order, constraints? [[before, after]]
 //   match       pairs [{id, left, right}]        one right-hand text per left-hand text
 // RESULT  { ok, counts, error?, note?, answerText }

@@ -134,12 +134,15 @@ test('regression: R and the usual set writings are read (interval ℝ, numbers S
 
 // ------------------------------------------------------------------ adversarial: families that were already right
 test('number items from the bank: equivalent writings accepted, sign, reciprocal and rounding slips refused', () => {
-  const p = items('p-proba-cond', { levels: [2], seeds: 60 }).map((r) => r.item).find((i) => i && i.answer === '1/6');
-  assert.ok(p, 'a P_A(B) = 1/6 item');
-  for (const g of ['1/6', ' 1 / 6 ']) assert.ok(ok(p, g), g);
-  for (const g of ['2/12', '3/18']) assert.ok(notAttempt(p, g), g);
-  for (const g of ['0,17', '0,1667', '6', '-1/6', '1/5']) assert.ok(refused(p, g), g);
-  assert.match(grade(p, '6').note, /inverse/); assert.match(grade(p, '-1/6').note, /signe/);
+  const fr = items('p-proba-cond', { levels: [2], seeds: 120 }).map((r) => r.item).filter((i) => i && /^\d+\/\d+$/.test(i.answer) && !/^1\//.test(i.answer));
+  assert.ok(fr.length > 10, 'fractions P_A(B)');
+  for (const p of fr) {
+    const [n, d] = p.answer.split('/').map(Number);
+    for (const g of [`${n}/${d}`, ` ${n} / ${d} `]) assert.ok(ok(p, g), g);
+    assert.ok(notAttempt(p, `${2 * n}/${2 * d}`), 'not reduced');
+    for (const g of [`${d}/${n}`, `-${n}/${d}`, `${n + 1}/${d}`, (n / d).toFixed(2).replace('.', ',')]) if (Number(g.replace(',', '.')) !== n / d) assert.ok(refused(p, g), `${g} for ${p.answer}`);
+    assert.match(grade(p, `${d}/${n}`).note, /inverse/); assert.match(grade(p, `-${n}/${d}`).note, /signe/);
+  }
   const round = items('s-mean-update', { levels: [1], seeds: 40 }).map((r) => r.item).find((i) => i && /arrondi/.test(i.format.fr));
   const [w, f] = round.answer.split(',');
   for (const g of [round.answer, round.answer.replace(',', '.'), `${round.answer}0`]) assert.ok(ok(round, g), g);

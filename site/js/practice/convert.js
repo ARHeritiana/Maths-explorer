@@ -13,7 +13,10 @@
 //   plain answers                number (exact, rounded to a stated place, with a unit), numbers and interval (solution sets of
 //                                "Résoudre"), expression (Développer, Factoriser, derivative)
 // The answer of a plain item is read from the LAST value of the chain printed in `a` (\(A=B=C\)); every other side of the chain
-// that can be evaluated is checked against it (`chainConsistent`), so a misread answer is skipped, never taught.
+// that can be evaluated is checked against it (`chainConsistent`), so a misread answer is skipped, never taught. A question that
+// asks for an equation, a function or a written form is skipped (its last value is not the answer). Solution sets ("Résoudre
+// dans R") are checked against the relation of the statement (every value solves it, no sign change is missed, an interval
+// agrees on a grid and at its endpoints); Développer, Factoriser and derivative answers against the expression of the statement.
 import { hashSeed } from '../exercises/engine.js';
 import { evaluate, compile, samplePoints, inIntervalSet, intervalEnds } from './grade.js';
 import { validId } from '../review-model.js';
