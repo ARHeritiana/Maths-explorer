@@ -15,7 +15,7 @@
 // The answer of a plain item is read from the LAST value of the chain printed in `a` (\(A=B=C\)); every other side of the chain
 // that can be evaluated is checked against it (`chainConsistent`), so a misread answer is skipped, never taught.
 import { hashSeed } from '../exercises/engine.js';
-import { evaluate } from './grade.js';
+import { evaluate, compile, samplePoints, inIntervalSet, intervalEnds } from './grade.js';
 import { validId } from '../review-model.js';
 
 export const SKIP_REASONS = ['figure', 'several-answers', 'several-asks', 'proof-or-explain', 'answer-not-a-value', 'rounding-unclear', 'percent-unclear', 'unit-unknown', 'unreadable-tex', 'inconsistent-chain', 'not-a-choice', 'duplicate-choices', 'other'];
@@ -76,6 +76,7 @@ export function texToPlain(tex) {
   s = s.replace(/\\left|\\right/g, '').replace(/\\[ ,;:!]|~/g, '').replace(/\{,\}/g, '.');
   for (let k = 0; k < 6; k++) s = s.replace(/\\d?frac\{([^{}]*)\}\{([^{}]*)\}/g, '(($1)/($2))');
   for (let k = 0; k < 6; k++) s = s.replace(/\\sqrt\{([^{}]*)\}/g, 'sqrt($1)').replace(/\^\{([^{}]*)\}/g, '^($1)').replace(/_\{[^{}]*\}/g, '');
+  s = s.replace(/\|([^|]*)\|/g, 'abs($1)');   // |x| (not nested)
   s = s.replace(/\\times|\\cdot/g, '*').replace(/\\mathrm\{e\}/g, 'e').replace(/\\(ln|exp|sin|cos|tan)\b/g, '$1').replace(/\\pi\b/g, 'pi');
   if (/[\\{}_]/.test(s)) return null;
   return s;
@@ -105,6 +106,9 @@ function placeOf(q) {
 // ------------------------------------------------------------------ statement guards
 const PROOF = /justifi|démontr|montrer|vérifi|expliqu|prouv|interpr|commente|trac(?:er|e)\b|construi|compl[ée]t|dress|pourquoi|en déduire|déduire|puis\b|ensuite|écrire sous forme|représent|conjectur|argument/i;
 const ASKS = /(?:calculer|déterminer|donner|trouver|exprimer|résoudre|écrire)[^.?]*\bet\b[^.?]*(?:calculer|déterminer|donner|trouver|exprimer|résoudre|écrire)|(?:moyenne|médiane|variance|étendue|écart)[^.?]*\bet\b|\\\([^)]*\\\)\s*,\s*\\\(|[?].*[?]/i;
+// the question asks for an equation, a function or a written form: its last printed value is not the answer (4x+3y+18=0
+// read as 0, e^8 x e^-8 = e^k read as 1, the affine function f(x)=-7 read as -7)
+const ASKS_NOT_A_VALUE = /(?:une|l[’']|d[’'])\s*équations?\s+(?:cartésienne|réduite|paramétrique|du|de|d[’'])|\b(?:déterminer|donner|trouver|exprimer)\s+(?:la|une)\s+(?:fonction|expression)|sous\s+la\s+forme|sous\s+forme\s+(?:canonique|factorisée|développée|exponentielle|trigonométrique)/i;
 const OUTER_OK = /^\s*(?:(?:par linéarité|réponse|résultat|on trouve|donc|d’où|soit|ainsi|alors)\s*:?\s*)?§\s*\.?\s*$/i;
 
 // ------------------------------------------------------------------ text helpers
@@ -156,6 +160,8 @@ const withUnit = (f, unit) => (unit ? P(`${f.fr} L’unité ${unit} est facultat
 function convertNumber(inst, final, chain, q) {
   const place = placeOf(q), asksRounding = ROUND_WORDS.test(q), approx = chain.ops.includes('≈');
   if (final.unitUnknown) return skip('unit-unknown');
+  if (ASKS_NOT_A_VALUE.test(q)) return skip('answer-not-a-value');
+  if (/\bcombien\b/i.test(q) && final.answer.startsWith('-')) return skip('other');   // a count is never negative: the generator went wrong
   if (/%|pourcent/i.test(q) !== (final.unit === '%') && (final.unit === '%' || /pourcent|en\s*\\?%/i.test(q))) return skip('percent-unclear');
   let format;
   if (asksRounding) {
@@ -169,23 +175,96 @@ function convertNumber(inst, final, chain, q) {
   return { item };
 }
 function convertSolutionSet(inst, rhs, q) {
+  // only "Résoudre dans R" with one relation in x that can be read: every set is checked against the statement
+  const rel = /^Résoudre dans \\\(\\mathbb\{R\}\\\)/.test(q) ? relationOf(q) : null;
+  if (!rel) return skip('other');
   let m;
-  if ((m = /^\\\{\s*([^{}]*?)\s*\\\}$/.exec(rhs))) {
+  if ((m = /^\\\{\s*(.*?)\s*\\\}$/s.exec(rhs))) {   // the elements may hold braces: \{-3 ; \dfrac{7}{2}\}
     const els = m[1].split(/\\[ ,;:!]*;\\[ ,;:!]*|\s*;\s*/).map((x) => readValue(x.trim()));
     if (!els.length || els.some((e) => !e || e.unit)) return skip('answer-not-a-value');
     const exact = els.map((e) => e.answer);
     if (new Set(exact).size !== exact.length) return skip('other');
     const rounded = els.some((e) => !e.fraction && e.decimals > 0) && ROUND_WORDS.test(q);
     if (rounded || ROUND_WORDS.test(q)) return skip('rounding-unclear');
+    if (rel.op !== '=' || !solvesEquation(rel, exact)) return skip('inconsistent-chain');
     return { item: { id: idOf(inst, 'numbers'), kind: 'numbers', stem: noDash(q), format: P('Écris les solutions réelles, dans n’importe quel ordre, séparées par un point-virgule (par exemple 4 ; -1), sous forme entière, décimale ou de fraction irréductible ; une seule solution : écris-la seule.', 'Write the real solutions, in any order, separated by a semicolon (for example 4 ; -1), as whole numbers, decimals or fractions in lowest terms; a single solution: write it alone.'), expl: explOf(inst), answer: exact } };
   }
+  if (/^\\(?:varnothing|emptyset)$/.test(rhs) && !(rel.op === '=' ? solvesEquation(rel, []) : solvesInequality(rel, 'vide'))) return skip('inconsistent-chain');
   if (/^\\(?:varnothing|emptyset)$/.test(rhs)) return { item: { id: idOf(inst, 'numbers'), kind: 'numbers', stem: noDash(q), format: P('Écris les solutions séparées par un point-virgule ; s’il n’y en a aucune, écris « aucune ».', 'Write the solutions separated by a semicolon; if there are none, write “none”.'), expl: explOf(inst), answer: [] } };
-  if (/^[[\]]/.test(rhs)) {
-    const plain = intervalPlain(rhs);
+  if (/^[[\]]|^\\mathbb\{R\}$/.test(rhs)) {
+    const plain = /^\\mathbb/.test(rhs) ? ']-inf;+inf[' : intervalPlain(rhs);
     if (!plain) return skip('answer-not-a-value');
+    if (rel.op === '=' || !solvesInequality(rel, plain)) return skip('inconsistent-chain');
     return { item: { id: idOf(inst, 'interval'), kind: 'interval', stem: noDash(q), format: P('Écris l’ensemble solution comme un intervalle (ou une réunion d’intervalles avec ∪), avec des crochets et ∞ pour l’infini, par exemple ]-∞ ; 3] ; bornes entières, décimales ou fractions a/b.', 'Write the solution set as an interval (or a union of intervals with ∪), with square brackets and ∞ for infinity, for example ]-∞ ; 3]; whole, decimal or a/b fraction endpoints.'), expl: explOf(inst), answer: plain } };
   }
   return skip('answer-not-a-value');
+}
+// ------------------------------------------------------------------ checks against the statement
+const numOf = (v) => { const [n, d] = String(v).replace(',', '.').split('/'); return d ? Number(n) / Number(d) : Number(n); };
+const RELS = [['\\leqslant', '<='], ['\\geqslant', '>='], ['\\leq', '<='], ['\\geq', '>='], ['<', '<'], ['>', '>'], ['=', '=']];
+/** The relation written in the last formula of a "Résoudre" statement: { f: x -> lhs - rhs, op } or null. */
+function relationOf(q) {
+  const segs = segmentsOf(q);
+  if (segs.length !== 2) return null;
+  const tex = segs[1];
+  const found = RELS.map(([t, op]) => ({ op, i: tex.indexOf(t), t })).filter((r) => r.i >= 0);
+  // exactly one relation sign (\leqslant also contains no other one; '<' and '>' are not in the LaTeX names)
+  const signs = (tex.match(/\\leqslant|\\geqslant|\\leq|\\geq|<|>|=|\\neq|\\ne\b/g) || []);
+  if (signs.length !== 1 || !found.length) return null;
+  const r = found.sort((a, b) => b.t.length - a.t.length)[0];
+  const lhs = texToPlain(tex.slice(0, r.i)), rhs = texToPlain(tex.slice(r.i + r.t.length));
+  const L = lhs && compile(lhs), R = rhs && compile(rhs);
+  if (!L || !R) return null;
+  const f = (x) => L({ x }) - R({ x });
+  // zero at x: small against the values of lhs - rhs a little to each side (both sides of e^-3x >= e^-2x-4 are tiny near 12,
+  // their difference is not zero there)
+  const zero = (x) => { const v = f(x), near = Math.max(...[f(x - 0.01), f(x + 0.01)].filter(Number.isFinite).map(Math.abs), 0); return Number.isFinite(v) && Math.abs(v) <= 1e-9 * near; };
+  return { op: r.op, f, zero };
+}
+const GRID = Array.from({ length: 8001 }, (_, k) => -12 + k * 0.003 + 0.00013);   // off the round numbers; a wider range would meet e^-40, read as 0
+/** Every listed value solves the equation, and every sign change of lhs - rhs on [-12, 12] is near a listed value. */
+function solvesEquation(rel, values) {
+  const xs = values.map(numOf);
+  if (xs.some((x) => !rel.zero(x))) return false;
+  let prev = NaN;
+  for (const t of GRID) {
+    const v = rel.f(t);
+    if (Number.isFinite(v) && Number.isFinite(prev) && (v === 0 || v * prev < 0) && !xs.some((x) => Math.abs(x - t) < 0.01)) return false;
+    prev = v;
+  }
+  return true;
+}
+const holds = (rel, x) => { const v = rel.f(x); if (!Number.isFinite(v)) return false; if (rel.zero(x)) return rel.op.endsWith('='); return rel.op[0] === '<' ? v < 0 : v > 0; };
+/** The interval answer agrees with the inequality on a grid of [-12, 12] and at every finite endpoint. */
+function solvesInequality(rel, plain) {
+  const ends = intervalEnds(plain);
+  if (!ends) return false;
+  for (const e of ends) if (inIntervalSet(plain, e) !== holds(rel, numOf(e))) return false;
+  return GRID.every((t) => ends.some((e) => Math.abs(numOf(e) - t) < 1e-5) || inIntervalSet(plain, t) === holds(rel, t));
+}
+/** Développer / Factoriser: the answer equals the expression of the statement; derivative: the answer is f' (central differences). */
+function agreesWithStatement(q, plain, kind) {
+  const seg = segmentsOf(q).find((x) => (kind === 'derivative' ? /^f\(x\)=/.test(x) : true));
+  if (!seg) return false;
+  const src = texToPlain(seg.replace(/^[A-Za-z]\(x\)\s*=/, '')), A = compile(plain);
+  const F = src && compile(src);
+  if (!F || !A) return false;
+  let compared = 0;
+  for (const env of samplePoints(['x'])) {
+    const x = env.x, a = A(env);
+    let ref;
+    if (kind === 'derivative') {
+      const d = (h) => (F({ x: x + h }) - F({ x: x - h })) / (2 * h), d1 = d(1e-4), d2 = d(5e-5);
+      if (!Number.isFinite(F(env)) || !Number.isFinite(d1) || !Number.isFinite(d2) || Math.abs(d1 - d2) > 1e-6 * Math.max(1, Math.abs(d2))) continue;   // too close to an edge of the domain
+      ref = d2;
+    } else ref = F(env);
+    if (!Number.isFinite(ref)) continue;
+    if (!Number.isFinite(a)) return false;
+    const tol = kind === 'derivative' ? 1e-4 * Math.max(1, Math.abs(ref)) : 1e-9 * Math.max(1, Math.abs(ref));
+    if (Math.abs(a - ref) > tol) return false;
+    compared++;
+  }
+  return compared >= 8;
 }
 function intervalPlain(tex) {
   const parts = tex.split(/\\cup/).map((p) => p.trim());
@@ -209,6 +288,7 @@ function convertExpression(inst, rhs, q, kind) {
   if (kind === 'expand') item = { form: 'expanded', reduced: true, format: P('Écris la forme développée et réduite : une somme de termes sans parenthèses, sans termes semblables séparés. ' + syntax.fr, 'Write the expanded and reduced form: a sum of terms with no parentheses and no like terms left apart. ' + syntax.en) };
   else if (kind === 'factor') item = { form: 'factored', full: true, format: P('Écris la forme factorisée : un produit de facteurs, aucun facteur ne devant encore se factoriser. ' + syntax.fr, 'Write the factored form: a product of factors, none of which can be factored further. ' + syntax.en) };
   else item = { format: P('Écris l’expression de la dérivée (toute forme équivalente est acceptée). ' + syntax.fr, 'Write the expression of the derivative (any equivalent form is accepted). ' + syntax.en) };
+  if (!agreesWithStatement(q, plain, kind)) return skip('inconsistent-chain');
   return { item: { id: idOf(inst, 'expression'), kind: 'expression', stem: noDash(q), expl: explOf(inst), answer: plain, ...item } };
 }
 
@@ -221,11 +301,12 @@ function convertPlain(inst) {
   if (!OUTER_OK.test(outerOf(a))) return skip('answer-not-a-value');
   if (ASKS.test(q)) return skip('several-asks');
   const tex = segs[0];
+  const set = /^Résoudre/.test(q) && /^\s*S\s*=([^=]*)$/s.exec(tex);
+  if (set) return convertSolutionSet(inst, set[1].replace(/\\left|\\right/g, '').trim(), q);
   if (hasSeveral(tex)) return skip('several-answers');
   const chain = chainOf(tex);
   if (!chain) return skip('answer-not-a-value');
   const rhs = chain.parts[chain.parts.length - 1];
-  if (/^Résoudre/.test(q) && chain.parts.length === 2 && /^S$/.test(chain.parts[0])) return convertSolutionSet(inst, rhs, q);
   if (/^Développer/.test(q) && !/\\(?:mathbb|begin)/.test(q)) return convertExpression(inst, rhs, q, 'expand');
   if (/^Factoriser/.test(q)) return convertExpression(inst, rhs, q, 'factor');
   if (/^Calculer la dérivée de \\\(f\(x\)=/.test(q) && /^f'\(x\)$/.test(chain.parts[0]) && !/sur l’intervalle|\\mathbb|\\\(I\\\)/.test(q.replace(/sur l’intervalle où elle est définie\.?/, ''))) return convertExpression(inst, rhs, q, 'derivative');

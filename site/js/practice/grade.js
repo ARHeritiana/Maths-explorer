@@ -41,6 +41,7 @@ const MSG = {
   once: { fr: 'Écris chaque valeur une seule fois.', en: 'Write each value once.' },
   badExpr: { fr: 'Expression illisible : ', en: 'Unreadable expression: ' },
   ambiguous: { fr: 'Ajoute des parenthèses : cette écriture avec « / » est ambiguë.', en: 'Add parentheses: this writing with “/” is ambiguous.' },
+  ambiguousPow: { fr: 'Ajoute des parenthèses autour de l’exposant : cette écriture avec « ^ » est ambiguë, par exemple 2^(3x) ou (2^3)x.', en: 'Add parentheses around the exponent: this writing with “^” is ambiguous, for example 2^(3x) or (2^3)x.' },
   unknownSymbol: { fr: 'Symbole inconnu : ', en: 'Unknown symbol: ' },
   needParen: { fr: 'Des parenthèses sont attendues après ', en: 'Parentheses are expected after ' },
   wrongForm: { fr: 'C’est équivalent, mais pas dans la forme demandée : ', en: 'That is equivalent, but not in the requested form: ' },
@@ -78,7 +79,7 @@ const normText = (s) => String(s).replace(SPACES, ' ').replace(/[−–—]/g, '
 
 /** Parse one number: integer, decimal (comma or point), fraction a/b, thousands in groups of three. Throws a message key. */
 function parseBody(raw, lang = 'fr') {
-  let s = normText(raw);
+  let s = normText(raw).replace(/^([+-])\s+(?=\d|[.,]\d)/, '$1');   // "- 3/2" is -3/2
   if (lang === 'en' && /^[+-]?\d{1,3}(,\d{3})+(\.\d+)?$/.test(s)) s = s.replace(/,/g, '');   // 1,234.5 in English
   if (!s) throw new Error('empty');
   let m = s.match(/^([+-]?\d+)\s*\/\s*([+-]?\d+)$/);
@@ -155,14 +156,16 @@ function gradeNumber(item, given, lang) {
   return res;
 }
 
-const SEP = /\s*;\s*|\s+(?:et|and)\s+/i;
+const SEP = /\s*;\s*|\s+(?:et|and|ou|or)\s+/i;
 function gradeNumbers(item, given, lang) {
   const exp = item.answer.map(exactOf), answerText = exp.length ? exp.map((r) => ratText(r, lang, item.unit || '')).join(' ; ') : msg('none', lang);
   const text = normText(given ?? '');
   if (!text) return { ...fail(lang, 'empty'), answerText };
   if (/^(?:s\s*=\s*)?(?:aucune?(?:\s+solution)?|no\s+solution|none|vide|∅|\{\s*\})$/i.test(text)) return { ok: exp.length === 0, counts: true, answerText };
+  // S = {2 ; 3}, x = 2 ou x = 3: the usual ways of writing a solution set are read as the bare list
+  const list = text.replace(/^s\s*=\s*/i, '').replace(/^\{\s*(.*?)\s*\}$/, '$1');
   let got;
-  try { got = text.split(SEP).filter((x) => x.trim() !== '').map((x) => readNumber(item, x, lang).value); } catch (e) {
+  try { got = list.split(SEP).filter((x) => x.trim() !== '').map((x) => readNumber(item, x.trim().replace(/^x\s*=\s*/i, ''), lang).value); } catch (e) {
     const key = MSG[e.message] ? e.message : 'unreadableNumber';
     return { ...fail(lang, key, key === 'wrongUnit' ? item.unit : ''), answerText };
   }
@@ -196,6 +199,7 @@ function readBound(txt) {
 function parseIntervals(raw) {
   const s = normText(raw).replace(/\\cup/g, '∪').replace(/\s+/g, ' ');
   if (/^(?:vide|aucune?|∅|\\varnothing|\\emptyset|empty|none)$/i.test(s)) return [];
+  if (/^(?:ℝ|R|\\mathbb\{R\}|\\R)$/.test(s)) return [{ lo: { inf: -1 }, hi: { inf: 1 }, lc: false, hc: false }];   // the whole line
   const re = /([[\]])\s*([^;[\]]+?)\s*;\s*([^;[\]]+?)\s*([[\]])/g;
   const parts = []; let m, last = 0, glue = true;
   while ((m = re.exec(s))) {
@@ -310,9 +314,10 @@ function parseExpr(src, vars) {
   function power() {
     const first = peek(), base = atom();
     if (peek() && peek().t === '^') {
-      eat(); const node = { t: 'bin', op: '^', a: base, b: expo() };
-      // 2^3x, e^2x: the reader may mean 2^(3x): ask for parentheses (x^2y is the usual product and stays allowed)
-      if (first && first.t === 'num' && startsAtom(peek())) throw new ExprError('ambiguous');
+      eat(); const braced = peek() && peek().t === '(', node = { t: 'bin', op: '^', a: base, b: expo() };
+      // 2^3x, e^2x: the reader may mean 2^(3x): ask for parentheses (x^2y is the usual product and stays allowed;
+      // e^(x)e^2 has its exponent in parentheses and is read as a product)
+      if (first && first.t === 'num' && !braced && startsAtom(peek())) throw new ExprError('ambiguousPow');
       return node;
     }
     return base;
@@ -375,6 +380,22 @@ export function samplePoints(vars) {
 }
 /** Value of a constant expression written in the plain syntax (NaN when unreadable): used to cross-check printed answers. */
 export function evaluate(src, vars = []) { try { return evalTree(parseExpr(src, vars), {}); } catch { return NaN; } }
+/** Value of an expression in the plain syntax at one point (NaN when unreadable or undefined there): used by the converter
+ *  to check a printed answer against the statement. */
+export function evaluateAt(src, vars, env) { const f = compile(src, vars); return f ? f(env) : NaN; }
+/** The plain-syntax expression as a function of an environment {x: ...}, or null when it cannot be read. */
+export function compile(src, vars = ['x']) { let tree; try { tree = parseExpr(src, vars); } catch { return null; } return (env) => { try { return evalTree(tree, env); } catch { return NaN; } }; }
+/** Whether t (a float, rounded to 1e-6, or an exact number written as a string such as "-1/6") lies in a union of intervals
+ *  written as an `interval` answer; null when either is unreadable. */
+export function inIntervalSet(text, t) {
+  let set, x;
+  try { set = parseIntervals(text); x = typeof t === 'string' ? parseBody(t).value : rat(big(Math.round(t * 1e6)), 1000000n); } catch { return null; }
+  return set.some((p) => { const l = bcmp(p.lo, x), h = bcmp(x, p.hi); return (l < 0 || (l === 0 && p.lc)) && (h < 0 || (h === 0 && p.hc)); });
+}
+/** The finite endpoints of a union of intervals, as exact strings a/b (for checks at the endpoints). */
+export function intervalEnds(text) {
+  try { return parseIntervals(text).flatMap((p) => [p.lo, p.hi]).filter((b) => !isInf(b)).map((r) => `${r.n}/${r.d}`); } catch { return null; }
+}
 /** How many of the sample points the reference expression is defined at (items need at least 8). */
 export function informativePoints(answer, vars = ['x']) {
   const tree = parseExpr(answer, vars);
@@ -410,33 +431,52 @@ function formOk(form, tree) {
 /** Terms of a sum and, for each, its numeric factors and its letter factors (with the power): the reading behind the
  *  `reduced` and `full` options. A power of a sum, a quotient by a letter or a nested sum is one opaque atom. */
 const termsOf = (n) => (n.t === 'bin' && (n.op === '+' || n.op === '-') ? termsOf(n.a).concat(termsOf(n.b)) : n.t === 'neg' ? termsOf(n.a) : [n]);
+const hasVar = (n) => n.t === 'var' || (n.a ? hasVar(n.a) : false) || (n.b ? hasVar(n.b) : false);
+const plainNum = (n) => (n.t === 'num' && !n.c ? n.v : n.t === 'neg' && n.a.t === 'num' && !n.a.c ? -n.a.v : null);
 function analyse(term) {
-  const nums = [], atoms = [];
+  const nums = [], atoms = [], dens = [];
+  let odd = false;   // a writing that is never reduced: x^0, x^1, a number to a power, a quotient by a computed number
   const walk = (n) => {
     if (n.t === 'neg') return walk(n.a);
     if (n.t === 'bin' && n.op === '*') { walk(n.a); walk(n.b); return; }
-    if (n.t === 'bin' && n.op === '/') { walk(n.a); if (!(n.b.t === 'num' && !n.b.c)) atoms.push({ key: 'div:' + JSON.stringify(n.b), pow: 1 }); return; }   // a division by a number is part of one rational coefficient
+    if (n.t === 'bin' && n.op === '/') {
+      walk(n.a);
+      const d = plainNum(n.b);
+      if (d !== null) dens.push(d);   // a division by a number is part of one rational coefficient
+      else if (!hasVar(n.b)) odd = true;   // x/(2*3), x/(-(1+1))
+      else atoms.push({ key: 'div:' + JSON.stringify(n.b), pow: 1 });
+      return;
+    }
     if (n.t === 'num' && !n.c) { nums.push(n.v); return; }
-    if (n.t === 'bin' && n.op === '^' && n.b.t === 'num' && !n.b.c && Number.isInteger(n.b.v) && n.b.v > 0) { if (n.a.t === 'num' && !n.a.c) { nums.push(0, 0); return; } atoms.push({ key: JSON.stringify(n.a), pow: n.b.v }); return; }
+    if (n.t === 'bin' && n.op === '^' && n.b.t === 'num' && !n.b.c && Number.isInteger(n.b.v) && n.b.v >= 0) {
+      if ((n.a.t === 'num' && !n.a.c) || n.b.v <= 1) { odd = true; return; }
+      atoms.push({ key: JSON.stringify(n.a), pow: n.b.v }); return;
+    }
     atoms.push({ key: JSON.stringify(n), pow: 1 });
   };
   walk(term);
-  return { nums, atoms };
+  return { nums, atoms, dens, odd };
 }
+const igcd = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) [a, b] = [b, a % b]; return a; };
 /** Like terms left apart: two terms with the same letters and powers, a product of several numbers, a repeated letter (x*x). */
 function reducedOk(tree) {
   const sigs = termsOf(tree).map((t) => {
-    const { nums, atoms } = analyse(t), keys = atoms.map((x) => x.key);
-    if (nums.length > 1 || new Set(keys).size !== keys.length) return null;
+    const { nums, atoms, dens, odd } = analyse(t), keys = atoms.map((x) => x.key);
+    if (odd || nums.length > 1 || dens.length > 1 || new Set(keys).size !== keys.length) return null;
+    if (dens.length) {   // one rational coefficient c/d: d a whole number above 1, c whole and prime to d (6x/2, 14/4, x/(-1) refused)
+      const c = nums.length ? nums[0] : 1, d = dens[0];
+      if (!Number.isInteger(d) || d < 2 || !Number.isInteger(c) || igcd(c, d) !== 1) return null;
+    }
     return atoms.map((x) => `${x.key}^${x.pow}`).sort().join('*');
   });
   return !sigs.includes(null) && new Set(sigs).size === sigs.length;
 }
-const igcd = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) [a, b] = [b, a % b]; return a; };
 /** A product that cannot be factored further by hand: one numeric factor at most, and no sum factor whose terms share a number
  *  greater than 1 or a letter (2(3x+6), x(x+1)(x+2)... checked inside each sum factor). */
-function fullyFactored(tree) {
-  const r = root(tree), fs = r.t === 'bin' && r.op === '*' ? factorsOf(r) : [r];
+function fullyFactored(tree, vars = ['x']) {
+  let r = root(tree);
+  if (r.t === 'bin' && r.op === '/' && plainNum(r.b) !== null) r = root(r.a);   // (2x-16)^2/4: the numerator is read
+  const fs = r.t === 'bin' && r.op === '*' ? factorsOf(r) : [r];
   if (fs.filter((f) => root(f).t === 'num').length > 1) return false;
   for (const f0 of fs) {
     let f = root(f0);
@@ -446,8 +486,25 @@ function fullyFactored(tree) {
     const ints = info.map((x) => x.nums.reduce((p, v) => p * v, 1));
     if (ints.every((v) => Number.isInteger(v)) && ints.reduce(igcd, 0) > 1) return false;
     if (info.every((x) => x.atoms.length) && info[0].atoms.some((a) => info.every((x) => x.atoms.some((b) => b.key === a.key)))) return false;
+    if (vars.length === 1 && splitsOverReals(f, vars[0])) return false;   // 16x^2-9, x^2+2x+1: a factor with real roots
   }
   return true;
+}
+/** A sum factor that is a polynomial of degree 2 with a real root, or of degree 3, in the one letter: it still factors over the reals. */
+function splitsOverReals(f, v) {
+  const at = (t) => evalTree(f, { [v]: t });
+  const ts = [-1, 0, 1, 2], ys = ts.map(at);
+  if (!ys.every(Number.isFinite)) return false;
+  // cubic through four points (Lagrange), checked at other points: anything else (degree 4, ln, e^x) is left alone
+  const P = (t) => ts.reduce((s, ti, i) => s + ys[i] * ts.reduce((p, tj, j) => (j === i ? p : p * (t - tj) / (ti - tj)), 1), 0);
+  for (const t of [-2.7, -0.35, 0.6, 3.3, 5.1]) { const y = at(t); if (!Number.isFinite(y) || Math.abs(y - P(t)) > 1e-7 * Math.max(1, Math.abs(y))) return false; }
+  // coefficients from the values at -1, 0, 1, 2
+  const [ym, y0, y1, y2] = ys;
+  const a3 = (y2 - 3 * y1 + 3 * y0 - ym) / 6, a2 = (y1 + ym) / 2 - y0, a1 = (y1 - ym) / 2 - a3, a0 = y0;
+  const scale = Math.max(Math.abs(a0), Math.abs(a1), Math.abs(a2), Math.abs(a3), 1) * 1e-9;
+  if (Math.abs(a3) > scale) return true;
+  if (Math.abs(a2) <= scale) return false;
+  return a1 * a1 - 4 * a2 * a0 >= -scale;
 }
 const canon = (s) => normText(s).toLowerCase().replace(/\s+/g, '').replace(/,/g, '.');
 
@@ -470,7 +527,7 @@ function gradeExpression(item, given, lang) {
   if (ok && compared < 8) ok = false;
   if (ok && item.form && !formOk(item.form, g)) return { ...fail(lang, 'wrongForm', msg(item.form, lang)), answerText };
   if (ok && item.reduced && !reducedOk(g)) return { ...fail(lang, 'notReduced'), answerText };
-  if (ok && item.full && !fullyFactored(g)) return { ...fail(lang, 'notFull'), answerText };
+  if (ok && item.full && !fullyFactored(g, vars)) return { ...fail(lang, 'notFull'), answerText };
   if (ok && (item.unsimplified || []).some((u) => canon(u) === canon(given))) return { ...fail(lang, 'unsimplified'), answerText };
   return { ok, counts: true, answerText };
 }
@@ -570,7 +627,7 @@ export function validateItem(item) {
       if (item.form && !['expanded', 'factored'].includes(item.form)) e.push('unknown form');
       if (item.form && !formOk(item.form, parseExpr(item.answer, vars))) e.push('the answer is not in its own form');
       if (item.reduced && !reducedOk(parseExpr(item.answer, vars))) e.push('the answer is not reduced');
-      if (item.full && !fullyFactored(parseExpr(item.answer, vars))) e.push('the answer is not fully factored');
+      if (item.full && !fullyFactored(parseExpr(item.answer, vars), vars)) e.push('the answer is not fully factored');
     } else if (item.kind === 'order') {
       const it = item.items;
       if (!Array.isArray(it) || it.length < 3) e.push('order needs at least three items');
