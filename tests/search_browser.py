@@ -34,7 +34,7 @@ with sync_playwright() as p:
     page.on('console', lambda m: errors.append(m.text) if m.type == 'error' else None)
 
     # header entry reaches the search page
-    page.goto(f'{BASE}/#home'); page.wait_for_selector('#home-class')
+    page.goto(f'{BASE}/#home'); page.wait_for_selector('.home-door-student')
     page.locator('[data-search-link]').click()
     page.wait_for_selector('.rs input[type=search]')
     assert page.evaluate('location.hash') == '#search'

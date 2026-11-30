@@ -85,21 +85,12 @@ with sync_playwright() as p:
     check_home_chapter(page, BASE, 'test-results')
     page.goto(BASE)
     # Class then chapter: one direct destination, with quieter secondary entrances.
-    page.wait_for_selector('#home-query')
+    page.wait_for_selector('.home-door-student')
     assert 'Tonga soa' in page.locator('.entrance').inner_text()
-    assert page.locator('#home-class option').count() == 6
+    assert page.locator('.class-pick').count() == 5
     assert page.locator('.tool-card, .idea-card, .figure-tab').count() == 0
-    page.locator('#home-class').select_option('premiere')
-    action = page.locator('.home-result[href="#chapter/premiere-02"]')
-    action.click()
-    page.wait_for_url('**/#chapter/premiere-02')
-    page.goto(BASE)
-    page.locator('#home-query').wait_for()
-    page.locator('#home-class').select_option('')
-    page.locator('#home-query').fill('derivee')
-    assert page.locator('.home-result').count() > 0
-    page.locator('#home-query').fill('zzzz-no-result')
-    assert page.locator('.home-result').count() == 0
+    page.locator('.class-pick[href="#resources/premiere"]').click()
+    page.wait_for_url('**/#resources/premiere')
     page.goto(BASE+'/#gallery'); page.wait_for_selector('.wonder')
     gallery_ids = page.evaluate("async () => { const {labs} = await import('./js/content.js'); return labs.filter(l => l.custom).map(l => l.id); }")
     assert page.locator('.wonder').count() == len(gallery_ids), 'gallery cards follow the shared catalogue'
