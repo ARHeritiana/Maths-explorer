@@ -10,6 +10,7 @@ Run only the test of the module you changed: `node --test tests/<name>.test.mjs`
 |---|---|
 | `navigation-ergonomics.test.mjs` | cross-page class persistence, blocked storage, generator controls retained under disclosures and complete collection navigation |
 | `teacher-state.test.mjs` | `teacher-state.js`: defaults, persistence round trip, class and chapter together, stale chapter ignored, bounded de-duplicated recents, favorites, merge-safe tool settings, export/import validation, clear, blocked or full storage fallback and `storageStatus()`, change event |
+| `site-map.test.mjs` | `site-map.js` and `hubs.js`: five sections, every tab in exactly one, every route live, hub cards equal the tabs, pages resolve to their section |
 | `modes.test.mjs` | `modes.js`: mode table, `modeOfRoute` (own pages, remembered mode for tools), `showModeBar` (student experience untouched) |
 | `seance-model.test.mjs` | `seance-model.js`: phase order and defaults, resolver-driven default séance, immutable edits, clamped minutes, totals and print warning, séance length (default 55, clamped, kept by every edit, older séances without it), `cleanSeance` validation and caps |
 | `prepare-model.test.mjs` | `prepare-model.js`: phase default from item type, blocks from items and phases, totals wording, print warning above 3, live links |

@@ -38,16 +38,15 @@ with sync_playwright() as p:
         assert not bad, bad
 
     go('#home')
-    assert page.locator('#home-class option').count() == 6
-    assert page.locator('.secondary-entry[aria-labelledby="beyond-heading"] a').count() == 3
+    # the home offers one link per live course, a teacher door, and one card per student section; nothing else
+    picks = page.locator('.class-pick').evaluate_all('(n) => n.map(a => a.getAttribute("href"))')
+    assert set(picks) == {'#resources/' + course for course in COURSES}, picks
+    assert page.locator('.home-door-teacher a[data-set-entry="teacher"]').get_attribute('href') == '#teach'
+    assert page.locator('.home-card').count() == 4
     assert page.locator('.figure-tab').count() == 0
-    assert page.locator('.mainnav a').count() == 4
+    assert page.locator('.mainnav a').count() == 5
     assert page.locator('.home-resume').count() == 0
-    page.locator('#home-query').fill('dérivée')
-    page.locator('.home-result').first.wait_for()
     scoped_links()
-    page.locator('#home-query').fill('T11')
-    assert page.locator('.home-result').count() == 0
     for course in COURSES:
         go('#resources/' + course)
         assert page.locator('.res-rail [data-course]').count() == 5

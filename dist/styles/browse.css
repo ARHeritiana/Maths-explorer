@@ -1,0 +1,56 @@
+/* Browsing layer (owner request, 30 November 2026), loaded last. Five-section bar, hub pages, the home with two doors,
+   the class picker. Tokens only; the comic look (outlines, solid shadows, Impact titles) is kept. See js/site-map.js. */
+
+/* the bar: five sections, no menu panels, no profile switch */
+.mainnav a { white-space: nowrap; }
+.subnav .subnav-up { color: var(--ink); border-right: 2px solid var(--line-strong); margin-right: 6px; padding-right: 16px; }
+.subnav .subnav-up span { color: var(--accent); }
+.foot-map { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.foot-map a { font-weight: 700; }
+
+/* hub pages */
+.hub-page { max-width: 1100px; margin-inline: auto; padding-block: 32px 56px; }
+.hub-grid, .home-card-list, .class-list { list-style: none; margin: 0; padding: 0; }
+.hub-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 18px; margin-top: 28px; }
+.hub-card, .home-card { display: flex; align-items: center; gap: 16px; min-height: 96px; height: 100%; padding: 18px 20px; background: var(--surface); color: var(--ink); text-decoration: none; border: 3px solid var(--line-strong); box-shadow: 5px 5px 0 var(--shadow); transition: transform .12s, box-shadow .12s; }
+.hub-card:hover, .home-card:hover, .hub-card:focus-visible, .home-card:focus-visible { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--shadow); background: var(--sunken); }
+.hub-card > .icon, .home-card > .icon { flex: none; width: 34px; height: 34px; color: var(--accent); }
+.hub-card-body, .home-card > span { display: flex; flex-direction: column; gap: 4px; min-width: 0; flex: 1; }
+.hub-card-body b, .home-card b { font: 400 1.3rem var(--display); text-transform: uppercase; letter-spacing: .01em; }
+.hub-card small, .home-card small { font-size: .95rem; line-height: 1.35; color: var(--muted); }
+.hub-card-arrow { font: 400 1.4rem var(--display); color: var(--accent); }
+@media (prefers-reduced-motion: reduce) { .hub-card, .home-card { transition: none; } }
+
+/* the home */
+.home-v9 .opening { margin-bottom: 24px; }
+.home-doors { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 24px; align-items: stretch; }
+.home-door { background: var(--surface); border: 3px solid var(--line-strong); box-shadow: 6px 6px 0 var(--shadow); padding: 24px; }
+.home-door h2 { font: 400 1.6rem var(--display); text-transform: uppercase; margin: 0 0 16px; }
+.home-door-teacher { background: var(--sun); color: var(--on-sun); }
+.home-door-teacher h2, .home-door-teacher p { color: inherit; }
+.class-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+.class-pick { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 56px; padding: 10px 16px; background: var(--bg); color: var(--ink); border: 3px solid var(--line-strong); font: 400 1.15rem var(--display); text-transform: uppercase; text-decoration: none; }
+.class-pick:hover, .class-pick:focus-visible { background: var(--ink); color: var(--surface); }
+.door-cta { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 8px 18px; margin-top: 8px; background: var(--surface); color: var(--ink); border: 3px solid var(--line-strong); font: 700 1rem var(--ui); text-decoration: none; }
+.door-cta:hover, .door-cta:focus-visible { background: var(--ink); color: var(--surface); }
+.home-sections { margin-top: 40px; }
+.home-sections h2 { font: 400 1.5rem var(--display); text-transform: uppercase; margin: 0 0 16px; }
+.home-card-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 18px; }
+.home-v9 .quiet-figure { margin-top: 40px; max-width: 760px; }
+@media (max-width: 800px) { .home-doors { grid-template-columns: 1fr; } .home-door { padding: 18px; } }
+
+/* the class picker of Cours: pills, no bullets, counts that cannot overlap */
+.res-rail ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.res-rail .pw-pick { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 48px; padding: 8px 14px; background: var(--surface); color: var(--ink); border: 3px solid var(--line-strong); font: 700 1rem var(--ui); text-align: left; cursor: pointer; }
+.res-rail .pw-pick small { font-weight: 400; color: var(--muted); white-space: nowrap; }
+.res-rail .pw-pick[aria-pressed="true"] { background: var(--ink); color: var(--surface); box-shadow: 4px 4px 0 var(--accent); }
+.res-rail .pw-pick[aria-pressed="true"] small { color: inherit; }
+@media (max-width: 1000px) { .res-rail ul { flex-direction: row; flex-wrap: wrap; } .res-rail .pw-pick { width: auto; } }
+.res-layout { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 32px; align-items: start; }
+.res-layout .res-rail { position: sticky; top: calc(var(--header, 64px) + 62px); }
+@media (max-width: 1000px) { .res-layout { grid-template-columns: minmax(0, 1fr); gap: 16px; } .res-layout .res-rail { position: static; } }
+.class-pick { min-width: 0; overflow-wrap: anywhere; }
+.class-pick span { flex: none; }
+.res-layout .chapter-row { box-shadow: none; border: 0; border-bottom: 2px solid var(--line-strong); background: transparent; transform: none; }
+.res-layout .chapter-row:hover, .res-layout .chapter-row:focus-visible { background: var(--bg); }
+.res-layout .chapter-grid { border-top: 3px solid var(--line-strong); }

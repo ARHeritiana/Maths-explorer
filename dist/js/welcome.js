@@ -3,6 +3,7 @@ import {liveCourses,isLiveHash} from './live-curriculum.js';
 import {rememberCourse} from './navigation-state.js';
 import {discoveryChapters} from './catalogue-data.js';
 import {icon} from './icons.js';
+import {SECTIONS} from './site-map.js';
 import {FigureEngine,readouts} from './figure-engine.js';
 import {makeParabola} from './figure-scenes.js';
 const E=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -12,62 +13,18 @@ const homeChapters=index=>{
 };
 // The figure every home shows: one parabola to move, with its numbers.
 const homeFigure=(pair,link,label)=>`<aside class="quiet-figure" aria-labelledby="figure-heading"><p class="small-label">${label}</p><figure class="home-plate"><figcaption class="plate-top"><b id="figure-heading">${pair("Et si tu déplaçais le sommet ?","What if you moved the vertex?")}</b></figcaption><div class="figure-stage" id="home-figure-stage"><span class="figure-hint">${pair("Glisse un point pour transformer la parabole.","Drag a point to transform the parabola.")}</span></div><div class="figure-numbers" id="home-figure-numbers"></div></figure><p class="figure-description">${pair("Observe ce qui change, puis essaie de l’expliquer.","Observe what changes, then try to explain it.")}</p><a class="text-link quiet-link" href="${link("lab/quadratic")}"><span>${pair("Poursuivre dans le laboratoire","Continue in the laboratory")}</span> →</a><p class="figure-status sr-only" role="status" aria-live="polite"></p></aside>`;
-// Doors of the visitor home: [hash, verb, what is behind]. Only live routes are shown.
-const DOORS=[
- ['#lab',["Manipuler","Experiment"],["Des expériences où l’on déplace, on prévoit, puis on vérifie.","Experiments where you move things, predict, then check."]],
- ['#stories',["Lire","Read"],["Des histoires de mathématiques, de l’Antiquité à aujourd’hui.","Stories of mathematics, from Antiquity to today."]],
- ['#gallery',["S’étonner","Wonder"],["Des curiosités : objets, paradoxes et belles figures à explorer.","Curiosities: objects, paradoxes and beautiful figures to explore."]],
- ['#history',["Situer","Place in time"],["Les mathématiciens et les découvertes sur une frise chronologique.","Mathematicians and discoveries on a timeline."]],
- ['#challenges',["Chercher","Solve"],["Des défis à résoudre, sans limite de temps.","Challenges to solve, with no time limit."]],
-];
-// Visitor home: no class is assumed. It shows what the site is by letting the visitor move a figure, opens the doors of
-// discovery, and offers the two working audiences (stored on the device by installEntrySwitch).
-function visitorHome({pair,t,link}) {
- const doors=DOORS.filter(([hash])=>isLiveHash(hash));
- return `<main id="main" class="page entrance home-simple home-visitor" tabindex="-1"><div class="opening"><p class="greeting"><span lang="mg">Tonga soa</span><span>${pair("Bienvenue","Welcome")}</span></p><h1><span>${pair("Les maths se voient,","Maths you can see,")}</span><br><span class="home-highlight">${pair("se manipulent et se racontent.","handle and tell.")}</span></h1><p class="opening-text">${pair("Ici, on déplace un point avant d’énoncer une règle, on lit l’histoire d’une idée, et l’on démontre ce que l’on a observé.","Here you move a point before stating a rule, read the story of an idea, and prove what you observed.")}</p></div>
-<section class="audience-choice" aria-labelledby="audience-heading"><h2 id="audience-heading">${pair("Tu viens pour travailler ?","Here to work?")}</h2><div class="audience-cards"><a href="#home" data-set-entry="student"><b>${pair("Je suis élève","I am a student")}</b><span>${pair("Ta classe, tes chapitres, tes exercices et tes révisions.","Your class, chapters, exercises and review.")}</span></a><a href="#teacher" data-set-entry="teacher"><b>${pair("Je suis professeur","I am a teacher")}</b><span>${pair("Préparer une séance, faire classe, se détendre.","Prepare a lesson, teach, relax.")}</span></a></div><p class="audience-note">${pair("Ce choix reste sur cet appareil. Tu peux le changer à tout moment avec le bouton de profil, en haut de la page.","This choice stays on this device. Change it at any time with the profile button at the top of the page.")}</p></section>
-<div class="home-layout"><section class="visitor-doors" aria-labelledby="doors-heading"><h2 id="doors-heading">${pair("Ou explore librement","Or explore freely")}</h2><ul class="door-list">${doors.map(([hash,verb,text])=>`<li><a href="${hash}"><b>${t(verb)}</b><span>${t(text)}</span></a></li>`).join('')}</ul></section>${homeFigure(pair,link,pair("Essaie tout de suite","Try it now"))}</div></main>`;
-}
-export function homePage({pair,t,link,index=[],last='',audience='student'}) {
- if(audience==='visitor')return visitorHome({pair,t,link});
+// The home (owner request, 30 November 2026): two doors (student, teacher), then the four student sections, each in one
+// plain sentence. No form, no profile to choose: a class button opens that class's chapters and is remembered.
+export function homePage({pair,t,link,index=[],last=''}) {
  const resume=homeChapters(index).find(c=>c.id===last);
- return `<main id="main" class="page entrance home-simple" tabindex="-1"><div class="opening"><p class="greeting"><span lang="mg">Tonga soa</span><span>${pair("Bienvenue","Welcome")}</span></p><h1><span>${pair("Ouvre","Open")}</span> <span class="home-highlight">${pair("ton chapitre.","your chapter.")}</span></h1><p class="opening-text">${pair("Deux gestes : ta classe, puis ton chapitre. Le cours, les exercices et les figures t’y attendent ensemble.","Two steps: your class, then your chapter. The lesson, exercises and figures wait for you there together.")}</p></div>
-<div class="home-layout"><section class="study-entry" aria-labelledby="start-heading"><h2 id="start-heading">${pair("Sur quoi travailles-tu ?","What are you working on?")}</h2><div class="finder"><div class="class-field"><label for="home-class">${pair("Ta classe","Your class")}</label><select id="home-class" data-resume-course="${E(resume?.course||'')}"><option value="">${pair("Choisir ma classe","Choose my class")}</option>${liveCourses.map(c=>`<option value="${E(c.id)}">${E(c.title[0])}</option>`).join('')}</select></div><div class="query-field"><label for="home-query">${pair("Ou cherche une notion","Or search for a topic")}</label><div class="search-wrap">${icon("magnifying-glass",20)}<input id="home-query" type="search" placeholder="${pair("Dérivée, vecteurs, probabilités…","Derivative, vectors, probability…")}" autocomplete="off" aria-controls="home-chapters" aria-describedby="home-result-status"></div></div></div>
-${resume?`<p class="home-resume" id="home-resume">${pair("Reprendre :","Continue:")} <a href="${link('chapter',resume.id)}">${E(resume.title[0])}</a></p>`:''}<div class="list-heading"><h3 id="home-list-title">${pair("Les chapitres","Chapters")}</h3><p id="home-result-status" role="status" aria-live="polite"></p></div><p class="choice-hint" id="home-choice-hint">${pair("Commence par choisir ta classe pour afficher les chapitres.","Choose your class to see its chapters.")}</p><ul id="home-chapters" class="chapter-list" aria-label="${pair("Chapitres","Chapters")}"></ul><p class="home-annales"><a class="text-link" href="${link("bank/annales")}"><span>${pair("Préparer un examen : annales du bac, E3C et EAM, avec corrigés","Preparing an exam: Bac, E3C and EAM past papers with solutions")}</span> →</a></p><div id="home-empty" hidden><p>${pair("Aucun chapitre ne correspond à cette recherche.","No chapters match this search.")}</p><button class="text-button" id="home-reset-search">${pair("Effacer la recherche","Clear the search")}</button></div></section>
-${homeFigure(pair,link,pair("En attendant, une idée à manipuler","Meanwhile, an idea to explore"))}</div>
-<section class="secondary-entry" aria-labelledby="beyond-heading"><div><h2 id="beyond-heading">${pair("Envie de découvrir autre chose ?","Want to discover something else?")}</h2><p>${pair("Des idées à manipuler, des problèmes à chercher et des histoires à lire.","Ideas to explore, problems to solve and stories to read.")}</p></div><nav aria-label="${pair("Découvertes","Discoveries")}"><a href="${link("topics")}"><span>${pair("Explorer les domaines","Explore topics")}</span> →</a><a href="${link("challenges")}"><span>${pair("Chercher un défi","Try a challenge")}</span> →</a><a href="${link("stories")}"><span>${pair("Lire une histoire","Read a story")}</span> →</a></nav></section>
-<details class="teacher-entry"><summary>${pair("Pour préparer une séance","Preparing a lesson")}</summary><p>${pair("Les outils de classe, regroupés ici.","Classroom tools, together in one place.")}</p><nav><a href="${link("automatismes")}">${pair("Automatismes","Starters")}</a><a href="${link("sheets")}">${pair("Fiches et évaluations","Worksheets and tests")}</a><a href="${link("slides")}">${pair("Diaporamas","Slides")}</a></nav><p class="teacher-switch"><a href="${link("teacher")}" data-set-entry="teacher">${pair("Espace professeur","Teacher area")}</a> <span>${pair("Tableau de bord, ouvert par défaut sur cet appareil.","Dashboard, opened by default on this device.")}</span></p></details></main>`;
-}
-
-// Store only the chosen class on this device. Invalid or unavailable storage never blocks navigation.
-const HOME_CLASS='mx-home-course';
-const normalize=x=>x.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/œ/g,'oe');
-export function bindHome(root,index,t) {
- if(!root.querySelector('#home-class'))return ()=>{};
- const chapters=homeChapters(index),select=root.querySelector('#home-class'),input=root.querySelector('#home-query');
- const results=root.querySelector('#home-chapters'),heading=root.querySelector('#home-list-title'),status=root.querySelector('#home-result-status');
- const hint=root.querySelector('#home-choice-hint'),empty=root.querySelector('#home-empty'),reset=root.querySelector('#home-reset-search');
- const storage=()=>root.ownerDocument.defaultView.localStorage;
- let remembered='';try{remembered=storage().getItem(HOME_CLASS)||'';}catch{}
- let course=liveCourses.some(c=>c.id===remembered)?remembered:select.dataset.resumeCourse||'';
- if(!liveCourses.some(c=>c.id===course))course='';
- select.value=course;
- const update=()=>{
-  const raw=normalize(input.value.trim()),aliases={hasard:'probabil',chance:'probabil',parabole:'second degre',trinome:'second degre',quadratics:'second degre',derivee:'deriv',integrale:'integral'};
-  const words=(aliases[raw]||raw).split(/\s+/).filter(Boolean),active=Boolean(course||raw);
-  const found=chapters.filter(c=>(!course||c.course===course)&&words.every(w=>normalize(c.title.join(' ')+' '+c.topic).includes(w)))
-   .sort((a,b)=>liveCourses.findIndex(c=>c.id===a.course)-liveCourses.findIndex(c=>c.id===b.course)||a.number-b.number);
-  const selected=liveCourses.find(c=>c.id===course);
-  heading.textContent=selected?selected.title[0]:t(['Les chapitres','Chapters']);
-  status.textContent=active?`${found.length} ${t(found.length===1?['chapitre','chapter']:['chapitres','chapters'])}`:'';
-  hint.hidden=active;empty.hidden=!active||found.length>0;
-  results.innerHTML=active?found.map(c=>`<li><a class="home-result" href="#chapter/${E(c.id)}"><span class="chapter-number">${String(c.number).padStart(2,'0')}</span><span class="chapter-name">${E(c.title[0])}${!course?`<small>${E(liveCourses.find(x=>x.id===c.course).title[0])}</small>`:''}</span><span class="arrow" aria-hidden="true">→</span></a></li>`).join(''):'';
-  const resume=root.querySelector('#home-resume');if(resume)resume.hidden=Boolean(course&&course!==select.dataset.resumeCourse);
- };
- const choose=()=>{course=select.value;rememberCourse(course,root.ownerDocument.defaultView);input.value='';update();};
- const clear=()=>{input.value='';update();input.focus();};
- select.addEventListener('change',choose);input.addEventListener('input',update);reset.addEventListener('click',clear);update();
- return ()=>{select.removeEventListener('change',choose);input.removeEventListener('input',update);reset.removeEventListener('click',clear);};
+ const classes=liveCourses.map(c=>`<li><a class="class-pick" href="${link('resources',c.id)}" data-course-pick="${E(c.id)}"><b>${E(c.title[0])}</b><span aria-hidden="true">→</span></a></li>`).join('');
+ const cards=SECTIONS.filter(s=>s.id!=='teach').map(s=>{const first=s.hub?link(s.id):link(s.tabs[0][0]);return `<li><a class="home-card" href="${first}" data-home-section="${s.id}">${icon(s.icon,28)}<span><b>${pair(...s.label)}</b><small>${pair(...s.intro)}</small></span></a></li>`;}).join('');
+ const teach=SECTIONS.find(s=>s.id==='teach');
+ return `<main id="main" class="page entrance home-simple home-v9" tabindex="-1"><div class="opening"><p class="greeting"><span lang="mg">Tonga soa</span><span>${pair("Bienvenue","Welcome")}</span></p><h1><span>${pair("Les maths se voient,","Maths you can see,")}</span> <span class="home-highlight">${pair("se manipulent et se racontent.","handle and tell.")}</span></h1></div>
+<div class="home-doors"><section class="home-door home-door-student" aria-labelledby="door-student"><h2 id="door-student">${pair("Élève : choisis ta classe","Student: pick your class")}</h2><ul class="class-list">${classes}</ul>${resume?`<p class="home-resume" id="home-resume">${pair("Reprendre :","Continue:")} <a href="${link('chapter',resume.id)}">${E(resume.title[0])}</a></p>`:''}</section>
+<section class="home-door home-door-teacher" aria-labelledby="door-teacher"><h2 id="door-teacher">${pair("Professeur","Teacher")}</h2><p>${pair(...teach.intro)}</p><a class="door-cta" href="${link('teach')}" data-set-entry="teacher">${pair("Ouvrir l’espace enseignant","Open the teacher area")} <span aria-hidden="true">→</span></a></section></div>
+<section class="home-sections" aria-labelledby="home-more"><h2 id="home-more">${pair("Ou choisis ce que tu veux faire","Or pick what you want to do")}</h2><ul class="home-card-list">${cards}</ul></section>
+${homeFigure(pair,link,pair("Essaie tout de suite","Try it now"))}</main>`;
 }
 // One fixed, directly manipulable scene. No slideshow or competing figure selectors.
 export function mountHomeFigure(root,{lang='fr',reduced=false}={}) {

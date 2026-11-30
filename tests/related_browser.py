@@ -75,7 +75,7 @@ with sync_playwright() as p:
             assert 'Page introuvable' not in txt and 'Page not found' not in txt, h
         # leaving the page cancels: a late load of the box must not appear on another page
         open_page(page, hash_)
-        page.goto(f'{BASE}/#home'); page.wait_for_selector('#home-class')
+        page.goto(f'{BASE}/#home'); page.wait_for_selector('.home-door-student')
         scroll_end(page); page.wait_for_timeout(600)
         assert page.locator('.related-box').count() == 0
 

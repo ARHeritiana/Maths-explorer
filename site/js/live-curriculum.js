@@ -34,6 +34,7 @@ export function isLiveRoute({ page, id, tab }) {
   if (page === 'automatismes') return !id || id === 'go' || id === 'list';
   if (['home', 'teacher', 'prepare', 'relax', 'review', 'sources', 'sheets'].includes(page)) return !id;
   if (page === 'search') return true;
+  if (['practice', 'explore', 'read', 'teach'].includes(page)) return !id;
   if (page === 'resources' || page === 'slides') return !id || isLiveCourse(id);
   if (page === 'chapter') return chapterIds.has(id);
   if (page === 'library') return !id || libraryChapterIds.has(id) || id.startsWith('@');
