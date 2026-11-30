@@ -115,7 +115,7 @@ with sync_playwright() as p:
     widget_at = next(i for i,s in enumerate(player_deck['slides']) if s['k'] == 'widget')
     player.goto(BASE+'/slides/player.html?deck=premiere-02#'+str(widget_at))
     player.wait_for_selector('#wcanvas canvas')
-    assert player.locator('#home').get_attribute('href') == '../index.html#slides'
+    assert player.locator('#home').get_attribute('href') == '../index.html#home'
     assert player.locator('#home').is_visible()
     assert player.locator('html').get_attribute('lang') == 'fr'
     player.goto(BASE+'/slides/player.html?deck=premiere-02&lang=en#'+str(widget_at))
