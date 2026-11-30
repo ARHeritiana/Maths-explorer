@@ -86,7 +86,7 @@ with sync_playwright() as p:
     page.goto(BASE)
     # Class then chapter: one direct destination, with quieter secondary entrances.
     page.wait_for_selector('.home-door-student')
-    assert 'Tonga soa' in page.locator('.entrance').inner_text()
+    assert 'tonga soa' in page.locator('.entrance').inner_text().lower()
     assert page.locator('.class-pick').count() == 5
     assert page.locator('.tool-card, .idea-card, .figure-tab').count() == 0
     page.locator('.class-pick[href="#resources/premiere"]').click()
