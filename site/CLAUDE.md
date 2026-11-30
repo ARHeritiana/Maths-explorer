@@ -12,11 +12,14 @@ Pick the row of your feature and open only its files. One-line descriptions are 
 |---|---|
 | `index.html` | page skeleton, theme bootstrap, generated import map (do not edit the map) |
 | `js/app.js` | router and page shell: `route()`, `link()`, `header()` (nav), `footer()`, `render()` (route validity and dispatch), `bindCommon()`; experiment pages mount `js/lab/` (`render()` dispatch, `mountExperiment`); the gallery page of one exhibit (`galleryDetail`, `bindGallery`), challenge and pathway pages |
+| `js/site-map.js` | pure: the one map of the navigation: `SECTIONS` (Cours, Exercices, Explorer, Lire, Enseigner; each tab once, with one sentence in both languages), `TAB_OF`, `sectionOfPage`, `isHubPage`; read by `header()` and the hub pages, tested by `tests/site-map.test.mjs`; to move a page between sections edit it here only |
+| `js/hubs.js` | `hubPage`: the hub page of a section (`#practice`, `#explore`, `#read`, `#teach`), one card per tab with its sentence |
+| `styles/browse.css` | browsing layer loaded last: hub cards, the home with two doors, class picker, footer site map |
 | `js/navigation-state.js` | one validated, device-local class preference shared across home, courses, practice, slides and classroom generators |
 | `js/teacher-state.js` | device-local teacher state (`mx-teacher-*`): entry choice, chapter beside the class, recent items, favorites, automatismes settings, export/import/clear, in-memory fallback with `storageStatus()`; no UI, no network |
 | `js/seance-model.js` | pure séance model (no DOM, no storage): phases with default minutes, blocks, add/remove/move/minutes/print, totals against 55 min, `cleanSeance`; stored through `teacher-state.js` key `mx-teacher-seance` |
 | `js/classroom-context.js` | the device's class and chapter offered to other pages: recents on open (`recentFor`, `noteOpen`), the "your class chapter" strip on lessons and exercises, remembered one-click automatismes defaults (`autoDefaults`); never a hidden filter, storage-safe |
-| `js/modes.js` | pure: the three modes (preparer, classe, detente) with labels and home hashes, `modeOfRoute(page,remembered)`, `showModeBar({entry,page,full})`; the bar is drawn by `header()` in `app.js`, styles in `styles/teacher.css` |
+| `js/modes.js` | pure: the three modes (preparer, classe, detente) with labels and home hashes, `modeOfRoute(page,remembered)`, `showModeBar({entry,page,full})`; no longer drawn in the header (the Enseigner section holds En classe, Préparer, Détente); still drives the in-class dock |
 | `js/prepare-page.js` | `#prepare` (Préparer), loaded on demand: class and chapter selects, chapter sheet by phase (launchpad) with errors to expect (`errorsFor`), search over the shared index, the "Ma séance" builder (saved at once through `teacher-state.js`), Évaluer links; prerequisites not shown (no cheap source) |
 | `js/prepare-model.js` | pure (no DOM): phase default from item type, block from item or phase, totals wording and print list, live-link filter |
 | `js/relax-page.js` | `#relax` (Détente), loaded on demand with its data: five pages of the day, Surprends-moi draw, collections |
@@ -46,7 +49,7 @@ Pick the row of your feature and open only its files. One-line descriptions are 
 | `js/entry-nav.js` | `withEntryNav`: compact previous/next navigation and a folded complete chooser for galleries, challenges, biographies, stories and errors |
 | `js/scroll-memory.js` | scrollable lists (gallery sidebar, timelines, strips) keep their scroll position across the rebuild of a page of the same kind, and the current entry is scrolled into view of its list |
 | `js/control-policy.js` | selectors with one choice become labels |
-| `js/nav-flyout.js` | hover and focus flyouts of the main menu (panels rendered by `header()` in `app.js`), and hover-open for the header folding menus (profile, teaching tools); desktop only, mouse only |
+| `js/nav-flyout.js` | hover-open for folding menus (`installHoverDetails`); the main menu flyouts are gone (hubs replace them); desktop only, mouse only |
 | `js/resource-editions.js` | exact language edition selection, available language labels and complete pack checks |
 | `js/content-language.js` | language of each route (neutral pages vs curriculum pages) |
 | `js/live-curriculum.js` | publication scope: the French courses and their shared resources, filtered catalogues, route and discovery scope |
@@ -103,7 +106,7 @@ Pick the row of your feature and open only its files. One-line descriptions are 
 | `js/object-kit.js` | canvas sizing, `palette()` from CSS tokens, sliders, loop |
 | `js/mandelbrot-preview.js` | fixed screen-resolution, antialiased GPU card preview; blended repeating zoom, reduced-motion and CPU still fallback |
 | `js/home-art.js` | live drawings of the home page and the gallery cards |
-| `js/welcome.js` | class-to-chapter homepage, remembered class, chapter search, fixed interactive figure, and gallery index (the "Curiosités" tab of "Lire") |
+| `js/welcome.js` | the home (two doors: one button per class, teacher area; the four student sections; one interactive figure) and the gallery index (the "Curiosités" tab of Explorer) |
 | `js/home-slides.js` | retained five-scene slideshow component; the home now mounts one fixed figure through welcome.js |
 | `js/figure-engine.js` | canvas engine of those figures: free handles, spring easing, pan, Ctrl-wheel and pinch zoom, soft magnet, keyboard; `readouts` |
 | `js/figure-scenes.js` | the five scenes (parabola, unit circle, secant to tangent, left Riemann sum, logistic cobweb), pure and tested; `SLIDES` texts in both languages |

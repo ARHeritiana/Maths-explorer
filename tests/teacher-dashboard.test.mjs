@@ -35,18 +35,14 @@ test('entry preference: remembered, switch both ways, landing and logo follow it
  assert.equal(landingHash('','student'),null);assert.equal(landingHash('','visitor'),null);
  assert.equal(landingHash('#lab/quadratic','teacher'),null,'explicit links are never redirected');
  assert.equal(homeHash('teacher'),'#teacher');assert.equal(homeHash('student'),'#home');assert.equal(homeHash('visitor'),'#home');assert.equal(homeHash(''),'#home');
- // the visitor home offers both working audiences and has no class finder
- const visitor=new JSDOM(homePage({t:p=>p[0],pair:(a)=>a,link:(p,id)=>'#'+p+(id?'/'+id:''),index:[],last:'',audience:'visitor'}),{url:'https://example.test/'});
- const vd=visitor.window.document;
- assert.equal(vd.querySelector('#home-class'),null);assert.ok(vd.querySelector('#home-figure-stage'),'a figure to move at once');
- assert.equal(vd.querySelector('[data-set-entry="student"]').getAttribute('href'),'#home');
- assert.equal(vd.querySelector('.audience-cards [data-set-entry="teacher"]').getAttribute('href'),'#teacher');
- assert.ok(vd.querySelectorAll('.door-list a').length>=5);
- for(const a of vd.querySelectorAll('.door-list a'))assert.ok(isLiveHash(a.getAttribute('href')),a.getAttribute('href'));
- // student home offers the choice
+ // the home has two doors: a class list for students and the teacher area
  const home=new JSDOM(homePage({t:p=>p[0],pair:(a)=>a,link:(p,id)=>'#'+p+(id?'/'+id:''),index:[],last:''}),{url:'https://example.test/'});
- const choose=home.window.document.querySelector('[data-set-entry="teacher"]');
- assert.equal(choose.getAttribute('href'),'#teacher');
+ const vd=home.window.document;
+ assert.equal(vd.querySelector('#home-class'),null);assert.ok(vd.querySelector('#home-figure-stage'),'a figure to move at once');
+ assert.ok(vd.querySelectorAll('.class-pick').length>=5);
+ for(const a of vd.querySelectorAll('.home-v9 a[href^="#"]'))assert.ok(isLiveHash(a.getAttribute('href')),a.getAttribute('href'));
+ const choose=vd.querySelector('[data-set-entry="teacher"]');
+ assert.equal(choose.getAttribute('href'),'#teach');
  const stopSwitch=installEntrySwitch(home.window.document.body,h.state);
  choose.click();assert.equal(h.state.getEntry(),'teacher');
  assert.equal(createTeacherState(h.window).getEntry(),'teacher','persisted for the next visit');

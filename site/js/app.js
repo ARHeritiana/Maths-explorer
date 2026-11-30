@@ -1,7 +1,7 @@
 import {currentCourse,rememberCourse} from './navigation-state.js';
 import {organizePage} from './page-ergonomics.js';
 import {isLiveRoute, isLiveHash, liveDiscovery} from './live-curriculum.js';
-import { installNavFlyout, installHoverDetails } from "./nav-flyout.js";
+import { installHoverDetails } from "./nav-flyout.js";
 import { articleOf, articleHtml } from "./gallery/article.js";
 import {galleryContext} from './gallery/gallery-context.js';
 import {installControlPolicy} from "./control-policy.js";
@@ -22,7 +22,7 @@ import { slidesPage, bindSlides } from "./slides-page.js";
 import { observeSvgNavigation } from "./canvas-navigation.js";
 import { labs, challenges } from "./content.js";
 import { mountObject } from "./lab-objects.js";
-import { homePage, bindHome, mountHomeFigure, galleryPage as galleryIndex } from "./welcome.js";
+import { homePage, mountHomeFigure, galleryPage as galleryIndex } from "./welcome.js";
 // The name of this edition (Maths Explorer or Matematika), written into index.html by the build (build/mxbuild/site.py).
 const SITE_NAME = document.querySelector('meta[name="application-name"]')?.content || "Maths Explorer";
 import { isReading, readingPage, readAlso } from "./reading.js";
@@ -44,8 +44,9 @@ import {discoveryIndex,discoveryPage,bindDiscovery,discoveryContext,isTopicRoute
 import {historyPage,bindHistory,isHistoryRoute,mathematiciansTimelineUrl} from './history.js';
 import * as teacherState from './teacher-state.js';
 import {noteOpen,recentFor,contextStripHtml,mountContextStrip} from './classroom-context.js';
-import {landingHash,homeHash,effectiveEntry,installEntrySwitch,AUDIENCES} from './teacher-entry.js';
-import {MODES,modeOfRoute,showModeBar} from './modes.js';
+import {landingHash,homeHash,effectiveEntry,installEntrySwitch} from './teacher-entry.js';
+import { SECTIONS, tabOf, sectionOfPage, isHubPage } from "./site-map.js";
+import { hubPage } from "./hubs.js";
 import {installOffline} from './offline.js';
 
 const $ = (s, root = document) => root.querySelector(s);
@@ -118,61 +119,26 @@ function link(page, id = "") {
   return "#" + page + (id ? "/" + id : "");
 }
 const brandMark = `<svg class="brandmark" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path d="M50.0 4.0 L58.0 20.1 L70.2 14.9 L71.9 28.1 L92.2 25.6 L79.9 42.0 L92.8 50.0 L79.9 58.0 L90.6 73.5 L71.9 71.9 L69.8 84.3 L58.0 79.9 L50.0 99.7 L42.0 79.9 L28.2 87.8 L28.1 71.9 L14.1 70.7 L20.1 58.0 L2.2 50.0 L20.1 42.0 L11.4 27.7 L28.1 28.1 L30.0 15.3 L42.0 20.1Z" class="bm-shape"/><text x="50" y="64" text-anchor="middle" font-size="40" font-family="Georgia, serif" font-weight="700" class="bm-dot">π</text></svg>`;
-// Four sections, named after what the visitor came to do (design v8, docs/DESIGN_V8.md): "Cours" (lessons and their
-// materials), "Exercices" (practice), "Labo" (experiments, intuition, errors) and "Bibliothèque" (curiosities, stories,
-// biographies, timelines). Every page of the former Apprendre, Explorer and Lire sections is still here, at its address.
-// The main bar names the sections; a row of tabs under it names the pages of the current section.
-const SECTIONS = [
-  ["learn", "Cours", "Lessons", "books", [
-    ["resources", "Chapitres", "Chapters", "books"],
-    ["topics", "Domaines", "Topics", "magnifying-glass"],
-    ["basics", "Bases", "Foundations", "books"],
-    ["sheets", "Fiches", "Worksheets", "pencil-simple-line"],
-    ["slides", "Diaporamas", "Slides", "presentation-chart"],
-  ]],
-  ["practice", "Exercices", "Practice", "seal-check", [
-    ["bank", "Exercices", "Exercises", "seal-check"],
-    ["automatismes", "Automatismes", "Starters", "lightbulb"],
-    ["challenges", "Défis", "Challenges", "puzzle-piece"],
-    ["review", "Réviser", "Review", "arrows-clockwise"],
-    ["bank/annales", "Annales", "Past papers", "scroll"],
-  ]],
-  ["explore", "Labo", "Lab", "flask", [
-    ["lab", "Laboratoire", "Laboratory", "flask"],
-    ["intuition", "Contre l’intuition", "Against intuition", "lightbulb"],
-    ["fractals", "Fractales", "Fractals", "sparkle"],
-    ["errors", "Erreurs", "Errors", "warning"],
-  ]],
-  ["read", "Bibliothèque", "Library", "book-open", [
-    ["gallery", "Curiosités", "Curiosities", "sparkle"],
-    ["stories", "Histoires", "Stories", "scroll"],
-    ["biographies", "Biographies", "Biographies", "user"],
-    ["history", "Chronologies", "Timelines", "scroll"],
-  ]],
-];
-// pages reached from a tab count as that tab
-const TAB_OF = { chapter: "resources", library: "resources", workshop: "resources", pack: "resources", sources: "resources" };
+// Navigation: see site-map.js (five sections, hubs, one home per tab).
 function header(page) {
   const contentLang = document.documentElement.lang || lang;
   const singleEdition = contentLang === "fr" ? pair("Cette page existe en français seulement.", "This page is only available in French.") : pair("Cette page existe en anglais seulement.", "This page is only available in English.");
-  const tab = page === "bank" && route().id === "annales" ? "bank/annales" : TAB_OF[page] || page;
-  const section = SECTIONS.find(([, , , , tabs]) => tabs.some(([id]) => id === tab));
+  const tab = tabOf(page, route().id);
+  const section = sectionOfPage(page, route().id);
   const dark = currentTheme() === "nuit";
   const themeLabel = dark ? pair("Passer au thème clair", "Switch to light theme") : pair("Passer au thème sombre", "Switch to dark theme");
-  const destination=id=>['resources','bank','slides'].includes(id)&&currentCourse()?link(id,currentCourse()):link(id);
-  const sectionLinks = SECTIONS.map(([id, fr, en, ic, tabs]) =>
-    `<a href="${destination(tabs[0][0])}" data-section="${id}" ${['resources','bank','slides'].includes(tabs[0][0])?`data-course-page="${tabs[0][0]}"`:''} ${section?.[0] === id ? 'aria-current="true"' : ""}>${icon(ic, 20)}<span>${pair(fr, en)}</span></a>`).join("");
-  const flyouts = SECTIONS.map(([id, fr, en, , tabs]) => `<div class="nav-flyout" data-for="${id}" role="group" aria-label="${pair(fr, en)}" hidden>${tabs.map(([tid, tfr, ten, tic]) => `<a href="${destination(tid)}"${['resources','bank','slides'].includes(tid) ? ` data-course-page="${tid}"` : ""}>${icon(tic, 18)}<span>${pair(tfr, ten)}</span></a>`).join("")}</div>`).join("");
-  const subnav = section ? `<nav class="subnav" aria-label="${pair(section[1], section[2])}"><div class="subnav-inner">${section[4].map(([id, fr, en, ic]) =>
-    `<a href="${destination(id)}" ${['resources','bank','slides'].includes(id)?`data-course-page="${id}"`:''} ${tab === id ? 'aria-current="page"' : ""}>${icon(ic, 18)}<span>${pair(fr, en)}</span></a>`).join("")}${section[0]==='learn'?`<details class="section-tools secondary-tools"><summary>${pair('Pour enseigner','For teaching')}</summary><div><a href="#pack">${pair('Dossier sur mesure','Custom pack')}</a></div></details>`:''}</div></nav>` : "";
+  const COURSE_TABS = ['resources', 'bank', 'slides'];
+  const destination = id => COURSE_TABS.includes(id) && currentCourse() ? link(id, currentCourse()) : link(id);
+  const sectionHref = s => s.hub ? link(s.id) : destination(s.tabs[0][0]);
+  const sectionLinks = SECTIONS.map(s => `<a href="${sectionHref(s)}" data-section="${s.id}" ${section?.id === s.id ? 'aria-current="true"' : ""}>${icon(s.icon, 20)}<span>${pair(...s.label)}</span></a>`).join("");
+  // tabs of the section under the bar; a hub page lists them itself, so it shows no row
+  const subnav = section && !isHubPage(page) ? `<nav class="subnav" aria-label="${pair(...section.label)}"><div class="subnav-inner">${section.hub ? `<a class="subnav-up" href="${link(section.id)}" aria-label="${pair("Toute la section", "Whole section")} ${pair(...section.label)}">${pair(...section.label)}<span aria-hidden="true"> ›</span></a>` : ""}${section.tabs.map(([id, fr, en, ic]) =>
+    `<a href="${destination(id)}" ${COURSE_TABS.includes(id) ? `data-course-page="${id}"` : ""} ${tab === id ? 'aria-current="page"' : ""}>${icon(ic, 18)}<span>${pair(fr, en)}</span></a>`).join("")}</div></nav>` : "";
   const entry = teacherState.getEntry();
-  const modeBar = showModeBar({ entry, page }) ? (active => `<nav class="modebar" aria-label="${pair("Modes", "Modes")}">${MODES.map(m => `<a href="${m.hash}" data-teacher-mode="${m.id}"${active === m.id ? ' aria-current="page"' : ""}>${pair(...m.label)}</a>`).join("")}<a class="modebar-switch" href="#home" data-set-entry="student">${pair("Espace élève", "Student area")}</a></nav>`)(modeOfRoute(page, teacherState.getMode())) : "";
-  const audience = effectiveEntry(entry), who = AUDIENCES.find(a => a.id === audience);
-  const audienceMenu = `<details class="audience-menu"><summary aria-label="${pair("Profil", "Profile")} : ${t(who.label)}. ${pair("Changer de profil", "Change profile")}" title="${pair("Changer de profil", "Change profile")}">${icon(audience === "teacher" ? "presentation-chart" : audience === "student" ? "graduation-cap" : "user", 20)}<span>${t(who.label)}</span></summary><div class="audience-list" role="group" aria-label="${pair("Profil", "Profile")}">${AUDIENCES.map(a => `<a href="${a.hash}" data-set-entry="${a.id}"${a.id === audience ? ' aria-current="true"' : ""}><b>${t(a.label)}</b><span>${t(a.hint)}</span></a>`).join("")}<p>${pair("Mémorisé sur cet appareil.", "Remembered on this device.")}</p></div></details>`;
-  return `<header class="topbar"${lang !== contentLang ? ` lang="${lang}"` : ""}><a class="brand" href="${homeHash(entry)}" aria-label="${SITE_NAME}">${brandMark}<span class="brand-name">${SITE_NAME}</span></a><button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav">${pair("Menu","Menu")}</button><nav id="primary-nav" class="mainnav" aria-label="${pair("Navigation principale", "Main navigation")}">${sectionLinks}</nav>${flyouts}<div class="tools">${audienceMenu}<a class="icon-btn" href="#search" data-search-link aria-label="${pair("Rechercher une ressource", "Search resources")}" title="${pair("Rechercher une ressource", "Search resources")}"${route().page === "search" ? ' aria-current="page"' : ""}>${icon("magnifying-glass", 22)}</a><button class="icon-btn" data-theme-toggle aria-label="${themeLabel}" title="${themeLabel}">${icon(dark ? "sun" : "moon", 22)}</button><div class="language" role="group" aria-label="${pair("Langue", "Language")}"${lang !== contentLang ? ` aria-describedby="language-note" title="${singleEdition}"` : ""}><button data-lang="fr" aria-pressed="${lang === "fr"}" lang="fr">FR</button><button data-lang="en" aria-pressed="${lang === "en"}" lang="en">EN</button>${lang !== contentLang ? `<span id="language-note" class="sr-only">${singleEdition}</span>` : ""}</div></div></header>${modeBar}${subnav}`;
+  return `<header class="topbar"${lang !== contentLang ? ` lang="${lang}"` : ""}><a class="brand" href="${homeHash(entry)}" aria-label="${SITE_NAME}">${brandMark}<span class="brand-name">${SITE_NAME}</span></a><button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav">${pair("Menu","Menu")}</button><nav id="primary-nav" class="mainnav" aria-label="${pair("Navigation principale", "Main navigation")}">${sectionLinks}</nav><div class="tools"><a class="icon-btn" href="#search" data-search-link aria-label="${pair("Rechercher une ressource", "Search resources")}" title="${pair("Rechercher une ressource", "Search resources")}"${route().page === "search" ? ' aria-current="page"' : ""}>${icon("magnifying-glass", 22)}</a><button class="icon-btn" data-theme-toggle aria-label="${themeLabel}" title="${themeLabel}">${icon(dark ? "sun" : "moon", 22)}</button><div class="language" role="group" aria-label="${pair("Langue", "Language")}"${lang !== contentLang ? ` aria-describedby="language-note" title="${singleEdition}"` : ""}><button data-lang="fr" aria-pressed="${lang === "fr"}" lang="fr">FR</button><button data-lang="en" aria-pressed="${lang === "en"}" lang="en">EN</button>${lang !== contentLang ? `<span id="language-note" class="sr-only">${singleEdition}</span>` : ""}</div></div></header>${subnav}`;
 }
 function footer() {
-  return `<footer><span class="foot-brand">${SITE_NAME}</span><span>${storageWorks ? pair("Progression enregistrée sur cet appareil.", "Progress saved on this device.") : pair("Stockage indisponible : progression conservée pour cette session.", "Storage unavailable: progress kept for this session.")}</span><nav class="foot-links" aria-label="${pair("Autres pages", "More pages")}">${effectiveEntry(teacherState.getEntry()) !== "teacher" ? `<a class="foot-switch" href="#teacher" data-set-entry="teacher">${pair("Espace professeur", "Teacher area")}</a>` : ""}<a href="#pack">${pair("Dossier sur mesure", "Custom pack")}</a><a href="#sources">${pair("Sources LaTeX", "LaTeX sources")}</a><a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.${lang}" rel="license noopener" target="_blank">${pair("Licence CC BY-NC-SA 4.0", "CC BY-NC-SA 4.0 licence")}</a></nav></footer>`;
+  return `<footer><span class="foot-brand">${SITE_NAME}</span><span>${storageWorks ? pair("Progression enregistrée sur cet appareil.", "Progress saved on this device.") : pair("Stockage indisponible : progression conservée pour cette session.", "Storage unavailable: progress kept for this session.")}</span><nav class="foot-links foot-map" aria-label="${pair("Plan du site", "Site map")}">${SECTIONS.map(s => `<a href="${s.hub ? link(s.id) : link(s.tabs[0][0])}">${pair(...s.label)}</a>`).join("")}</nav><nav class="foot-links" aria-label="${pair("Autres pages", "More pages")}">${effectiveEntry(teacherState.getEntry()) !== "teacher" ? `<a class="foot-switch" href="#teacher" data-set-entry="teacher">${pair("Espace professeur", "Teacher area")}</a>` : ""}<a href="#pack">${pair("Dossier sur mesure", "Custom pack")}</a><a href="#sources">${pair("Sources LaTeX", "LaTeX sources")}</a><a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.${lang}" rel="license noopener" target="_blank">${pair("Licence CC BY-NC-SA 4.0", "CC BY-NC-SA 4.0 licence")}</a></nav></footer>`;
 }
 // French title of a chapter, for the generators (their content is French)
 const chapterTitleFr = (id) => resourceCatalog.chapters.find((c) => c.id === id)?.title?.[0] || id;
@@ -214,7 +180,7 @@ function render() {
     (r.page === 'topics' && isTopicRoute(r.id,r.tab)) ||
     (r.page === "errors" && isErrorRoute(r.id)) || (r.page === "intuition" && !r.id) || (r.page === "fractals" && !r.id) ||
     (r.page === "challenges" && (!r.id || challenges.some(c => c.id === r.id))) ||
-    (r.page === "home" && !r.id) || (r.page === "teacher" && !r.id) || (r.page === "prepare" && !r.id) || (r.page === "relax" && !r.id) || (r.page === "review" && !r.id) || r.page === "search" || (r.page === "basics" && isBasicsRoute(r.id)) || isReading(r.page, r.id) || r.page === "library" || r.page === "pack" || r.page === "sources" || r.page === "slides" || r.page === "automatismes" || r.page === "sheets" || (r.page === "bank" && isBankRoute(r.id, r.tab, r.sub)) ||
+    (r.page === "home" && !r.id) || (isHubPage(r.page) && !r.id) || (r.page === "teacher" && !r.id) || (r.page === "prepare" && !r.id) || (r.page === "relax" && !r.id) || (r.page === "review" && !r.id) || r.page === "search" || (r.page === "basics" && isBasicsRoute(r.id)) || isReading(r.page, r.id) || r.page === "library" || r.page === "pack" || r.page === "sources" || r.page === "slides" || r.page === "automatismes" || r.page === "sheets" || (r.page === "bank" && isBankRoute(r.id, r.tab, r.sub)) ||
     (r.page === "resources" && isLiveRoute(r)) || (r.page === "workshop" && r.id === "quadratic") ||
     (r.page === "chapter" && resourceCatalog.chapters.some(c => c.id === r.id));
   const page = valid ? r.page : "missing";
@@ -223,7 +189,7 @@ function render() {
   document.body.dataset.page=page;
   $("#app").innerHTML =
     inChosenLanguage(() => header(page)) +
-    (page === "search" ? searchLoading() : page === "teacher" ? teacherLoading() : page === "prepare" ? modeLoading(pair("Préparer", "Prepare")) : page === "relax" ? modeLoading(pair("Détente", "Relax")) : page === "review" ? modeLoading(pair("Réviser", "Review")) : page === "basics" ? basicsPage(r.id, { t, pair, lang, assetHref }) : page === "home" ? homePage({ pair, t, link, index:discovery, last, audience: effectiveEntry(teacherState.getEntry()) }) : page === "workshop" ? workshopMarkup(t) : page === "pack" ? packPage(t, r.id) : page === "bank" ? bankPage(t, r.id, r.tab) : page === "sources" ? sourcesPage(t) : page === "slides" ? slidesPage(t) : page === "automatismes" ? automatismesPage(t, pair) : page === "sheets" ? sheetsPage(t) : page === "resources" ? libraryPage(t, { challenges, completed, seen, last, labs })
+    (page === "search" ? searchLoading() : page === "teacher" ? teacherLoading() : page === "prepare" ? modeLoading(pair("Préparer", "Prepare")) : page === "relax" ? modeLoading(pair("Détente", "Relax")) : page === "review" ? modeLoading(pair("Réviser", "Review")) : page === "basics" ? basicsPage(r.id, { t, pair, lang, assetHref }) : isHubPage(page) ? hubPage({ section: sectionOfPage(page), pair, link, course: currentCourse() }) : page === "home" ? homePage({ pair, t, link, index:discovery, last }) : page === "workshop" ? workshopMarkup(t) : page === "pack" ? packPage(t, r.id) : page === "bank" ? bankPage(t, r.id, r.tab) : page === "sources" ? sourcesPage(t) : page === "slides" ? slidesPage(t) : page === "automatismes" ? automatismesPage(t, pair) : page === "sheets" ? sheetsPage(t) : page === "resources" ? libraryPage(t, { challenges, completed, seen, last, labs })
       : page === "topics" ? discoveryPage(discovery,r.id,r.tab,t)
       : page === "history" ? historyPage(r.id,r.tab,t,discovery)
       : page === "chapter" ? chapterPage(r.id, r.tab, t, labs)
@@ -274,7 +240,6 @@ function render() {
   if (page === "lab" && !experiment) bindLabIndex($("#main"), pair);
   if (page === "challenges") stopChapter = bindChallenges();
   if (page === "errors") stopChapter = bindErrors($("#main"), t, r.id);
-  if (page === "home") stopChapter = bindHome($("#main"),discovery,t);
   if (page === "teacher") stopChapter = mountTeacher($("#main"));
   if (page === "prepare") stopChapter = mountMode($("#main"), "prepare");
   if (page === "relax") stopChapter = mountMode($("#main"), "relax");
@@ -399,7 +364,7 @@ function bindCommon() {
  window.addEventListener('mx-course-change',syncCourseLinks);
  stopViews.push(()=>window.removeEventListener('mx-course-change',syncCourseLinks));
  const navButton=$(".nav-toggle"), nav=$("#primary-nav");
- stopViews.push(installNavFlyout(), installHoverDetails());
+ stopViews.push(installHoverDetails());
  const closeMenu=()=>{navButton.setAttribute("aria-expanded","false");nav.classList.remove("is-open");};
  navButton.addEventListener("click",()=>{const open=navButton.getAttribute("aria-expanded")!=="true";navButton.setAttribute("aria-expanded",String(open));nav.classList.toggle("is-open",open);});
  $(".topbar").addEventListener("keydown",e=>{if(e.key==="Escape"&&navButton.getAttribute("aria-expanded")==="true"){closeMenu();navButton.focus();}});
