@@ -1993,14 +1993,14 @@
       "editions": {
         "fr": {
           "path": "./resources/seconde-01/chapter.pdf",
-          "bytes": 90592,
-          "sha256": "827ecd0eeba949798ef2a596a3595cda32002563867c8e01ad47a251734967d9",
+          "bytes": 90398,
+          "sha256": "4730b21ea901380549af97be935c55009fb1bc5c362217792de92156f41e53b1",
           "pages": 6
         },
         "en": {
           "path": "./resources/seconde-01/chapter-en.pdf",
-          "bytes": 90140,
-          "sha256": "0f8a06fffb03078fc6e777bd4ed90e3ececcbbb8ae32b4744451d483cbab3152",
+          "bytes": 89944,
+          "sha256": "0d49f1d22f1ef790a51132ad8de44274edd8ad1ef966756ce5254b39e3d36d01",
           "pages": 6
         }
       },
@@ -2010,9 +2010,9 @@
       ],
       "language": "bilingual",
       "pages": 6,
-      "bytes": 90592,
+      "bytes": 90398,
       "englishPages": 6,
-      "englishBytes": 90140,
+      "englishBytes": 89944,
       "translation": "tex-source"
     },
     {
@@ -2039,14 +2039,14 @@
       "editions": {
         "fr": {
           "path": "./resources/seconde-01/teacher.pdf",
-          "bytes": 86145,
-          "sha256": "cc335c1a711d9b2caf0beb2a261fb11add66b2e6573bdf999a42e4e0fca58a96",
+          "bytes": 85946,
+          "sha256": "533e838971e62b7389971fad48d48b1436d1dba4608e33e40b4905c25c72bfc8",
           "pages": 5
         },
         "en": {
           "path": "./resources/seconde-01/teacher-en.pdf",
-          "bytes": 85185,
-          "sha256": "783300397bc1406c2d711c54c619c31c1d6db01b92000b4c2279cad1ee6667a1",
+          "bytes": 85016,
+          "sha256": "090d14a80cb58d2da85829b36113605b6c2ff9ec78fdd21bb0a55452bc06a15f",
           "pages": 5
         }
       },
@@ -2056,9 +2056,9 @@
       ],
       "language": "bilingual",
       "pages": 5,
-      "bytes": 86145,
+      "bytes": 85946,
       "englishPages": 5,
-      "englishBytes": 85185,
+      "englishBytes": 85016,
       "translation": "tex-source"
     },
     {
@@ -2269,14 +2269,14 @@
       "editions": {
         "fr": {
           "path": "./resources/seconde-04/chapter.pdf",
-          "bytes": 97095,
-          "sha256": "d026eb76dae24e0415c5c1e9834ad9aa7e69b573901bd3c393aa23412ca1a6b6",
+          "bytes": 96918,
+          "sha256": "e967881421c321bd6439601acca9cf287587ad1a2bc8604f732939b55d0339aa",
           "pages": 6
         },
         "en": {
           "path": "./resources/seconde-04/chapter-en.pdf",
-          "bytes": 96606,
-          "sha256": "3896e28f2b297bd7d2f5e5e91867b1bf0b50d815a7e5fea0717f374e20dba88a",
+          "bytes": 96422,
+          "sha256": "8891bdd7b17ade03b5a4f2f5d9a62c0fabef33651c78a354042299e335ea0ff1",
           "pages": 6
         }
       },
@@ -2286,9 +2286,9 @@
       ],
       "language": "bilingual",
       "pages": 6,
-      "bytes": 97095,
+      "bytes": 96918,
       "englishPages": 6,
-      "englishBytes": 96606,
+      "englishBytes": 96422,
       "translation": "tex-source"
     },
     {
@@ -2315,14 +2315,14 @@
       "editions": {
         "fr": {
           "path": "./resources/seconde-04/teacher.pdf",
-          "bytes": 94558,
-          "sha256": "616182e6b3cf4b90e1b5859adb8721f5b4b79f9b2d21f60e25f473c89d5f9090",
+          "bytes": 94423,
+          "sha256": "c82dbd372d7787e8617c1cd6488093b6dbffca9def3fde3af9a95fd709893c3a",
           "pages": 6
         },
         "en": {
           "path": "./resources/seconde-04/teacher-en.pdf",
-          "bytes": 94035,
-          "sha256": "4aa5055a94f28490f5d57c77a89d2ff6c0ef76e14770fa8b04dcf51714e72cf2",
+          "bytes": 93878,
+          "sha256": "199f98fc4e6e94e473916a4692d8291dafdf6b1d03b6048d85cc6630cc3a68e1",
           "pages": 6
         }
       },
@@ -2332,9 +2332,9 @@
       ],
       "language": "bilingual",
       "pages": 6,
-      "bytes": 94558,
+      "bytes": 94423,
       "englishPages": 6,
-      "englishBytes": 94035,
+      "englishBytes": 93878,
       "translation": "tex-source"
     },
     {

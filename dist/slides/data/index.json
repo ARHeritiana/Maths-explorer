@@ -16,14 +16,14 @@
   "editions": {
    "fr": {
     "path": "slides/data/seconde-01.json",
-    "bytes": 30506,
-    "sha256": "571240e0262441f81f4f65c1372ef4f4136a1b8904e4c7ad2f194f6abb7d8ffe",
+    "bytes": 30525,
+    "sha256": "5844f849615a83219170449dbf783a2cf79d59c076a2a620e63e626abf8385cf",
     "slides": 34
    },
    "en": {
     "path": "slides/data/seconde-01.json",
-    "bytes": 30506,
-    "sha256": "571240e0262441f81f4f65c1372ef4f4136a1b8904e4c7ad2f194f6abb7d8ffe",
+    "bytes": 30525,
+    "sha256": "5844f849615a83219170449dbf783a2cf79d59c076a2a620e63e626abf8385cf",
     "slides": 34
    }
   }
@@ -103,14 +103,14 @@
   "editions": {
    "fr": {
     "path": "slides/data/seconde-04.json",
-    "bytes": 14297,
-    "sha256": "b1950c315d97be1bf38e6d72efdb51be3c40098f12556c891a462b34d819af26",
+    "bytes": 14252,
+    "sha256": "793bba86f22f1b2585c1b886a7f9181ffc1790d07c9bdd060d4dec0f01d22e7e",
     "slides": 23
    },
    "en": {
     "path": "slides/data/seconde-04.json",
-    "bytes": 14297,
-    "sha256": "b1950c315d97be1bf38e6d72efdb51be3c40098f12556c891a462b34d819af26",
+    "bytes": 14252,
+    "sha256": "793bba86f22f1b2585c1b886a7f9181ffc1790d07c9bdd060d4dec0f01d22e7e",
     "slides": 23
    }
   }

@@ -17,20 +17,20 @@
    "fr": {
     "pages": 54,
     "pdf": "seconde-01-fr.pdf",
-    "bytes": 238473,
+    "bytes": 238402,
     "source": "seconde-01-fr-source.zip",
-    "sourceBytes": 12184,
-    "sourceSha256": "1e9f717f8a5d584de3ebfbba131ae1c6bed78d195d45a5714d6dfecd22008f99",
-    "sha256": "32fbe2a79951670a34d186e3ca2e8f064ded8dd4acbede1498f56e478677788c"
+    "sourceBytes": 12128,
+    "sourceSha256": "0a916498b47c8174209244e888e307f539c92e203e0d0af66189e2e0598c73ad",
+    "sha256": "24549efce3b2b1806610cd1d28732abce045bfa16f54305a465ca3dc6285ed96"
    },
    "en": {
     "pages": 51,
     "pdf": "seconde-01-en.pdf",
-    "bytes": 233790,
+    "bytes": 233717,
     "source": "seconde-01-en-source.zip",
-    "sourceBytes": 11639,
-    "sourceSha256": "05896278d2838b836195e8ebfbb7990712b25356dac8e8505f0b43a2d2de0ce9",
-    "sha256": "e5aa91d9ec123f0a1602cb534f409dc821453c0c53d70873330bd15000508915"
+    "sourceBytes": 11599,
+    "sourceSha256": "d8b131806b1b12d4d8dc33c2e2da60fa514eadce1092a57ddf3b5a44032b5050",
+    "sha256": "fc490480f6ea7e9155324bafa75f858f47c40ce87ebc90f429f44d630ed27245"
    }
   }
  },
@@ -122,20 +122,20 @@
    "fr": {
     "pages": 33,
     "pdf": "seconde-04-fr.pdf",
-    "bytes": 210699,
+    "bytes": 210568,
     "source": "seconde-04-fr-source.zip",
-    "sourceBytes": 13760,
-    "sourceSha256": "51f4176e81b9ec1afd5ceabf18f177a180b1e14de4aff9d178ba204b6b9359f1",
-    "sha256": "72d8d8e67858c8f7a1374bdf2148a2dfbfde929863f188e46712328c57e1aac0"
+    "sourceBytes": 13644,
+    "sourceSha256": "0212d1b00943610f28773a2eec23b8b5eefd40d8845820ea1f9a1152b208a476",
+    "sha256": "6fab915eeccf20a32f19893d1d03cabe3f2d16c9a465ef50c2dbce7b5e87a7b5"
    },
    "en": {
     "pages": 33,
     "pdf": "seconde-04-en.pdf",
-    "bytes": 210385,
+    "bytes": 210227,
     "source": "seconde-04-en-source.zip",
-    "sourceBytes": 13465,
-    "sourceSha256": "924ab9fd24667a160e5ad24ef4ae5dee1dd89500a738f61f2e1a5924d0bc4311",
-    "sha256": "94754ed954073c64e6cca114aee3d102ab451e3703af3f7ed49793a1d9bd9933"
+    "sourceBytes": 13366,
+    "sourceSha256": "013ced21e4b5d8f5f727e0cdea2e6b21140710e7017d1238bc79458df329384b",
+    "sha256": "30ee1ed55dabad66419ec8e845aca082110a2a9520a9643f7f38dd9fb580988d"
    }
   }
  },
