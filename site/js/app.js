@@ -130,7 +130,7 @@ function header(page) {
   const COURSE_TABS = ['resources', 'bank', 'slides'];
   const destination = id => COURSE_TABS.includes(id) && currentCourse() ? link(id, currentCourse()) : link(id);
   const sectionHref = s => s.hub ? link(s.id) : destination(s.tabs[0][0]);
-  const sectionLinks = SECTIONS.map(s => `<a href="${sectionHref(s)}" data-section="${s.id}" ${section?.id === s.id ? 'aria-current="true"' : ""}>${icon(s.icon, 20)}<span>${pair(...s.label)}</span></a>`).join("");
+  const sectionLinks = SECTIONS.map(s => `<a href="${sectionHref(s)}" data-section="${s.id}" ${!s.hub && COURSE_TABS.includes(s.tabs[0][0]) ? `data-course-page="${s.tabs[0][0]}"` : ""} ${section?.id === s.id ? 'aria-current="true"' : ""}>${icon(s.icon, 20)}<span>${pair(...s.label)}</span></a>`).join("");
   // tabs of the section under the bar; a hub page lists them itself, so it shows no row
   const subnav = section && !isHubPage(page) ? `<nav class="subnav" aria-label="${pair(...section.label)}"><div class="subnav-inner">${section.hub ? `<a class="subnav-up" href="${link(section.id)}" aria-label="${pair("Toute la section", "Whole section")} ${pair(...section.label)}">${pair(...section.label)}<span aria-hidden="true"> ›</span></a>` : ""}${section.tabs.map(([id, fr, en, ic]) =>
     `<a href="${destination(id)}" ${COURSE_TABS.includes(id) ? `data-course-page="${id}"` : ""} ${tab === id ? 'aria-current="page"' : ""}>${icon(ic, 18)}<span>${pair(fr, en)}</span></a>`).join("")}</div></nav>` : "";
