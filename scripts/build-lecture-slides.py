@@ -53,10 +53,17 @@ def convert(fragment):
 
 def weight(html_text):
     # characters of text, plus a line's worth for each table row (a variation table is short in characters, tall on the page)
-    return len(re.sub('<[^>]*>','',html_text))+80*html_text.count('<tr')+30*html_text.count('<li')
+    return len(re.sub('<[^>]*>','',html_text))+80*html_text.count('<tr')+30*html_text.count('<li')+sum(40*block.count(r'\\') for block in re.findall(r'\\begin\{gathered\}([\s\S]*?)\\end\{gathered\}',html_text))   # a broken display is as tall as its lines
+def split_broken(piece,limit):
+    # A paragraph holding a display broken into lines (`gathered`, from build-slides.py `wrap_display`) is split at its line ends
+    # outside the displays, so that the frame can be filled to the page; the displays themselves stay whole.
+    if r'\begin{gathered}' not in piece or weight(piece)<=limit:return [piece]
+    return [q for part in re.split(r'(\\\[[\s\S]*?\\\])',piece) for q in ([part] if part.startswith('\\[') else re.split(r'(?<=\n)',part))]
+
 def chunks(fragment,limit=540):
     # Keep displayed maths and list items intact. A lecture page has a reading order, no live control instructions.
     pieces=re.split(r'(?:<br\s*/?>\s*){2,}|(?<=</p>)\s*|(?=<(?:ul|ol)[ >])|(?<=</ul>)|(?<=</ol>)',fragment)
+    pieces=[q for piece in pieces for q in split_broken(piece,limit)]
     out=[];current=''
     for piece in pieces:
         if not piece.strip():continue

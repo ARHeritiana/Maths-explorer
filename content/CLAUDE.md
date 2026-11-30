@@ -17,8 +17,7 @@ Sources of everything the build publishes. Generated files sit beside some sourc
 | `tex/courses/enrichment/*` | GENERATED from `data/enrichment.json` (except `quadratic-presentation`) | never |
 | `tex/lectures/` | Beamer lecture editions (`scripts/build-lecture-slides.py`) | yes |
 | `tex/unsorted/<set>/` | hand-supplied standalone sources of unclassified resources (XeLaTeX, not built by `make tex`); their PDFs sit in `dist/resources/premiere-unsorted/` and are listed under the chapter `premiere-unsorted` ("Non classé") in `data/manifest.json`; edition metadata `layout: "source"` explicitly preserves their supplied page layout while privacy and link checks still apply | yes |
-| `slides/<deck>.json` | authored decks (English Terminale, Seconde, Première) | yes, then `make slides` |
-| `slides/draft/terminale-<NN>.fr.json` | French Terminale drafts with figure code | yes |
+| `slides/<deck>.json` | authored decks (Seconde, Première; none for Terminale, whose slides are generated from its lessons) | yes, then `make slides` |
 
 Courses: `seconde`, `premiere`, `terminale`, `expertes`, `stmg`, `automatismes`, `enrichment`. Typical unit folders:
 `chapitres/C<NN>.fr.tex`, `evaluations`, `corriges`, `figures`. Builder per course: `build/mxbuild/pipeline.py`

@@ -7,10 +7,9 @@ Builders called by `build/mxbuild` (see `pipeline.py` `COURSES`) or by `make`. E
 | `build-tex-resources.py` | Seconde, Première, Terminale PDFs | `make tex COURSE=...` |
 | `build-expertes.py`, `build-stmg.py`, `build-automatismes.py` | Maths expertes, STMG, automatismes PDFs | `make tex` |
 | `build-enrichment.py`, `enrichment_sections.py` | enrichment PDFs, HTML and site data | `make tex COURSE=enrichment` |
-| `build-slides.py` | slide decks and figures from TeX and `content/slides` (`WIDGETS` table places canvases) | `make slides` |
+| `build-slides.py` | slide decks and figures from TeX (Terminale: `lesson_slides` reads the lessons) and `content/slides` (`WIDGETS` table places canvases) | `make slides` |
 | `export-slides.py` | one self-contained HTML per deck | `make slides`, `make site` |
 | `build-lecture-slides.py` | Beamer lecture PDFs | `make lectures` |
-| `extract-terminale-slides.py` | one-off: Terminale French drafts from LaTeX | by hand |
 | `error-coverage.mjs` | `docs/ERROR_COVERAGE.md` (error correction coverage matrix by curriculum and misconception); `--check` compares | `node scripts/error-coverage.mjs`; `tests/errors.test.mjs` fails if stale |
 | `build-study-guides.mjs` | study guide HTML pages from `site/js/study-guides.js` | by hand |
 | `publish-sources.py` | publish `.tex` sources to `dist/sources/` (refuses identifying content) | `make tex` |
