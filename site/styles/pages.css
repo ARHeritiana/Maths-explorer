@@ -1669,7 +1669,9 @@ body:has(#object-stage:empty) :is(.learning, .workbench ~ *, #app ~ footer, main
 .gl-overlay { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
 
 /* Errors collection: every false claim is flagged in red so a quick glance cannot take it for a true statement. */
-.error-flag{display:inline-block;align-self:flex-start;margin:0 0 4px;padding:3px 10px;background:var(--neg);color:var(--surface);font:800 .85rem/1.3 var(--ui,system-ui,sans-serif);letter-spacing:.08em;text-transform:uppercase}
+.error-flag{display:inline-block;align-self:flex-start;margin:6px 0 10px 6px;padding:2px 14px 3px;background:transparent;color:var(--neg);border:3px solid var(--neg);border-radius:6px;outline:2px solid var(--neg);outline-offset:3px;font:400 1.35rem/1.2 Anton,Impact,'Arial Narrow',sans-serif;letter-spacing:.14em;text-transform:uppercase;transform:rotate(-5deg);transform-origin:left center;opacity:.92;
+  /* worn ink: a speckled mask, so the stamp reads as pressed on the page and still stays legible */
+  -webkit-mask:radial-gradient(circle at 12% 30%,transparent 0 1px,#000 1.5px) 0 0/9px 9px,linear-gradient(#000,#000);-webkit-mask-composite:source-in;mask:radial-gradient(circle at 12% 30%,transparent 0 1px,#000 1.5px) 0 0/9px 9px,linear-gradient(#000,#000);mask-composite:intersect}
 .error-card{border-left:8px solid var(--neg)!important}
 .error-card-claim{color:var(--neg);text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:var(--neg)}
 .error-claim{color:var(--neg);text-decoration:line-through;text-decoration-thickness:2px;border-left-width:8px;background:var(--neg-soft)}
