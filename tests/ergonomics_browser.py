@@ -11,20 +11,22 @@ with sync_playwright() as p:
  page.on('pageerror',lambda e:errors.append(str(e)))
  def go(route):
   page.goto(BASE+'/#'+route);page.locator('main').wait_for();page.wait_for_timeout(120)
- go('home');page.select_option('#home-class','stmg');assert page.locator('.mainnav [data-section="learn"]').get_attribute('href')=='#resources/stmg'
- page.locator('.mainnav [data-section="learn"]').click();
- page.locator('.subnav a[href="#sheets"]').wait_for(state='visible')  # Fiches must be visible in Cours
- page.locator('.subnav a[href="#slides/stmg"]').wait_for(state='visible')  # and Diaporamas
- page.locator('.res-rail [data-course="premiere"]').click()
- assert page.locator('.mainnav [data-section="practice"]').get_attribute('href')=='#bank/premiere'
- page.locator('.mainnav [data-section="practice"]').click();page.wait_for_url('**/#bank/premiere')
+ go('home');page.locator('.class-pick[data-course-pick="stmg"]').click();page.wait_for_url('**/#resources/stmg')
+ assert page.locator('.mainnav [data-section="learn"]').get_attribute('href')=='#resources/stmg'  # the class chosen on the home follows in the bar
+ page.locator('.mainnav [data-section="teach"]').click();page.wait_for_url('**/#teach')
+ for tab in ['sheets','slides/stmg']:assert page.locator(f'main a[href="#{tab}"]').count()==1  # Fiches and Diaporamas live in Enseigner (hub card, class kept for slides)
+ go('sheets');page.locator('.subnav a[href="#sheets"]').wait_for(state='visible')
+ page.locator('.subnav a[href="#slides/stmg"]').wait_for(state='visible')
+ go('resources/premiere');assert page.locator('.mainnav [data-section="practice"]').get_attribute('href')=='#practice'
+ page.locator('.mainnav [data-section="practice"]').click();page.wait_for_url('**/#practice')
+ page.locator('main a[data-hub-tab="bank"]').click();page.wait_for_url('**/#bank/premiere')
  page.locator('.subnav a[href="#automatismes"]').wait_for(state='visible')  # Automatismes is in Exercices
- page.locator('.mainnav [data-section="learn"]').click();page.locator('.subnav [data-course-page="slides"]').click();page.locator('.deck-card').first.wait_for()
- page.locator('[data-course="expertes"]').click();assert page.locator('.subnav [data-course-page="resources"]').get_attribute('href')=='#resources/expertes'
+ go('slides');page.locator('.deck-card').first.wait_for()
+ page.locator('[data-course="expertes"]').click();assert page.locator('.mainnav [data-section="learn"]').get_attribute('href')=='#resources/expertes'
  go('chapter/premiere-02/cours');page.locator('#chapter-sequence[aria-busy="false"]').wait_for();go('sheets')
  assert page.locator('#gen-new').is_visible(), 'New worksheet variant must be visible without opening settings'
  assert page.locator('[name="cls"]').input_value()=='premiere'
- page.select_option('[name="cls"]','seconde');assert page.locator('.subnav [data-course-page="resources"]').get_attribute('href')=='#resources/seconde'
+ page.select_option('[name="cls"]','seconde');assert page.locator('.mainnav [data-section="learn"]').get_attribute('href')=='#resources/seconde'
  page.locator('.chapter-options > summary').click();page.locator('[name="chapter"]').first.check();assert page.locator('.chapter-options > summary').inner_text().startswith('Chapitres : 1')
  page.locator('.advanced-settings > summary').click();page.fill('[name="seed"]','same-sheet');page.check('[name="two"]');assert page.locator('[data-subject="A"]').is_visible();assert page.locator('[data-subject="B"]').is_visible()
  page.locator('.export-options > summary').click()

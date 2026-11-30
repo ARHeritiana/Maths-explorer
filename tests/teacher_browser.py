@@ -1,5 +1,5 @@
 """Browser checks of the Espace professeur (#teacher), the device-local entrance.
- - no preference: the limited edition opens the Teacher area; 'Espace élève' (mode bar) and 'Espace professeur' (footer) switch and persist;
+ - no preference: the limited edition opens the Teacher area; the teacher door of the home, 'Espace professeur' (footer) and the dashboard settings switch and persist;
  - choosing it is remembered: a fresh visit with an empty address lands on the dashboard, the logo goes there,
    and a visible switch returns to the student home (and is remembered too);
  - class and chapter selectors override and persist; the chapter list is limited to the class;
@@ -7,7 +7,7 @@
    timed series, Projecteur / Tableau seul persists, the séance proposal is stored and shown;
  - every pad tile is a working link to an existing page (opened, no "Page introuvable");
  - storage blocked: the page still works and shows the banner;
- - mode bar (Préparer, En classe, Détente): hidden for students, shown for the teacher entrance, remembered;
+ - Enseigner hub: En classe, Préparer and Détente open from it and from the section's tabs, for every audience;
  - 320 px without horizontal overflow, in both themes, no console error, controls at least 44 px high.
 Run through tests/run_browser.py, or alone against a running server: MATHS_EXPLORER_URL=http://localhost:4173 python tests/teacher_browser.py
 """
@@ -32,31 +32,29 @@ with sync_playwright() as p:
     page.on('pageerror', lambda e: errors.append(str(e)))
     page.on('console', lambda m: errors.append(m.text) if m.type == 'error' else None)
 
-    # 1. a device that never chose is a visitor: visitor home, nothing stored, no mode bar; the profile menu switches
-    page.goto(f'{BASE}/'); page.wait_for_selector('.home-visitor')
+    # 1. a device that never chose is a visitor: the home with its two doors, nothing stored; the teacher door switches
+    page.goto(f'{BASE}/'); page.wait_for_selector('.home-door-teacher')
     assert page.evaluate('location.hash') in ('', '#home')
     assert page.evaluate("localStorage.getItem('mx-teacher-entry')") is None, 'landing alone stores nothing'
-    assert page.locator('nav.modebar').count() == 0 and page.locator('.brand').get_attribute('href') == '#home'
-    assert page.locator('#home-figure-stage canvas').count() == 1, 'the visitor home has a figure to move'
-    menu = page.locator('.audience-menu summary'); assert menu.bounding_box()['height'] >= 43
-    menu.click(); page.locator('.audience-list [data-set-entry="teacher"]').click(); dashboard(page)
-    assert page.evaluate('location.hash') == '#teacher' and page.evaluate("localStorage.getItem('mx-teacher-entry')") == 'teacher'
-    assert page.locator('.audience-menu[open]').count() == 0, 'the menu closes on a choice'
-    assert page.locator('nav.modebar').count() == 1 and page.locator('.brand').get_attribute('href') == '#teacher'
-    sw = page.locator('nav.modebar a[data-set-entry="student"]'); assert sw.count() == 1
-    assert sw.bounding_box()['height'] >= 43, 'student link target is at least 44 px'
-    page.goto(f'{BASE}/#home'); page.wait_for_selector('#home-class')
+    assert page.locator('.brand').get_attribute('href') == '#home'
+    assert page.locator('#home-figure-stage canvas').count() == 1, 'the home has a figure to move'
+    door = page.locator('.home-door-teacher a[data-set-entry="teacher"]'); assert door.bounding_box()['height'] >= 43
+    assert door.get_attribute('href') == '#teach'
+    door.click(); page.wait_for_selector('.hub-page[data-hub="teach"]')
+    assert page.evaluate('location.hash') == '#teach' and page.evaluate("localStorage.getItem('mx-teacher-entry')") == 'teacher'
+    assert page.locator('.brand').get_attribute('href') == '#teacher'
+    page.locator('.hub-page a[data-hub-tab="teacher"]').click(); dashboard(page)
+    assert page.evaluate('location.hash') == '#teacher'
+    page.goto(f'{BASE}/#home'); page.wait_for_selector('.home-door-student')
     assert page.evaluate('location.hash') == '#home', 'an explicit #home opens the home, not redirected'
     page.goto(f'{BASE}/'); dashboard(page)
-    sw.click(); page.wait_for_selector('#home-class')
+    page.locator('.td-settings summary').click()
+    sw = page.locator('.td-settings [data-set-entry="student"]'); assert sw.bounding_box()['height'] >= 43, 'student link target is at least 44 px'
+    sw.click(); page.wait_for_selector('.home-door-student')
     assert page.evaluate('location.hash') == '#home' and page.evaluate("localStorage.getItem('mx-teacher-entry')") == 'student'
-    page.goto(f'{BASE}/'); page.reload(); page.wait_for_selector('#home-class')
+    page.goto(f'{BASE}/'); page.reload(); page.wait_for_selector('.home-door-student')
     assert page.evaluate('location.hash') in ('', '#home'), 'the student choice persists on reload'
-    assert page.locator('nav.modebar').count() == 0 and page.locator('.brand').get_attribute('href') == '#home'
-    # visitor and student share #home: the choice redraws the page without a hash change
-    page.locator('.audience-menu summary').click(); page.locator('.audience-list [data-set-entry="visitor"]').click()
-    page.wait_for_selector('.home-visitor'); assert page.evaluate("localStorage.getItem('mx-teacher-entry')") == 'visitor'
-    page.locator('.audience-cards [data-set-entry="student"]').click(); page.wait_for_selector('#home-class')
+    assert page.locator('.brand').get_attribute('href') == '#home'
     back = page.locator('footer a[data-set-entry="teacher"]'); assert back.count() == 1 and back.is_visible()
     assert back.bounding_box()['height'] >= 43
     back.click(); dashboard(page)
@@ -172,28 +170,27 @@ with sync_playwright() as p:
 
     # 5. switch back to the student home
     page.locator(".td-settings summary").click(); page.locator('.td-settings [data-set-entry="student"]').click()
-    page.wait_for_selector('#home-class')
+    page.wait_for_selector('.home-door-student')
     assert page.evaluate("localStorage.getItem('mx-teacher-entry')") == 'student'
-    page.goto(f'{BASE}/'); page.reload(); page.wait_for_selector('#home-class')
+    page.goto(f'{BASE}/'); page.reload(); page.wait_for_selector('.home-door-student')
     assert page.evaluate('location.hash') in ('', '#home')
 
-    # 5b. mode bar: absent for a fresh student, present after choosing the teacher entrance, remembered across reloads
+    # 5b. Enseigner hub: reachable from the bar for any audience; the teacher pages open from it and from the section tabs
     fresh = browser.new_context(viewport={'width': 1280, 'height': 800}); fp = fresh.new_page()
     fp.on('pageerror', lambda e: errors.append(str(e)))
-    fp.goto(f'{BASE}/'); fp.wait_for_selector('.home-visitor')
-    assert fp.locator('nav.modebar').count() == 0, 'unstored choice: visitor, no bar'
-    fp.locator('.audience-cards [data-set-entry="student"]').click(); fp.wait_for_selector('#home-class')
-    assert fp.locator('nav.modebar').count() == 0, 'student experience untouched'
-    fp.goto(f'{BASE}/#resources'); fp.wait_for_selector('.chapter-grid, main')
-    assert fp.locator('nav.modebar').count() == 0
-    fp.goto(f'{BASE}/'); fp.wait_for_selector('#home-class'); fp.locator('footer a[data-set-entry="teacher"]').click(); dashboard(fp)
-    assert fp.locator('nav.modebar a[data-teacher-mode]').count() == 3
-    assert fp.locator('nav.modebar [aria-current="page"]').get_attribute('data-teacher-mode') == 'classe'
-    fp.locator('nav.modebar a[data-teacher-mode="preparer"]').click(); fp.wait_for_function("([h,a,b])=>location.hash===h&&[a,b].includes(document.querySelector('h1')?.textContent)", arg=['#prepare','Préparer','Prepare'])
-    assert fp.locator('nav.modebar [aria-current="page"]').get_attribute('data-teacher-mode') == 'preparer'
-    fp.locator('nav.modebar a[data-teacher-mode="detente"]').click(); fp.wait_for_function("([h,a,b])=>location.hash===h&&[a,b].includes(document.querySelector('h1')?.textContent)", arg=['#relax','Détente','Relax'])
-    fp.locator('nav.modebar a[data-teacher-mode="classe"]').click(); dashboard(fp)
+    fp.goto(f'{BASE}/'); fp.wait_for_selector('.home-door-student')
+    assert fp.evaluate("localStorage.getItem('mx-teacher-entry')") is None, 'unstored choice: visitor'
+    fp.locator('.mainnav [data-section="teach"]').click(); fp.wait_for_selector('.hub-page[data-hub="teach"]')
+    assert fp.evaluate("localStorage.getItem('mx-teacher-entry')") is None, 'the section link alone stores nothing'
+    assert fp.locator('.hub-page a[data-hub-tab]').count() == 7
+    fp.locator('.hub-page a[data-hub-tab="prepare"]').click(); fp.wait_for_function("([h,a,b])=>location.hash===h&&[a,b].includes(document.querySelector('h1')?.textContent)", arg=['#prepare','Préparer','Prepare'])
+    assert fp.locator('.subnav [aria-current="page"]').get_attribute('href') == '#prepare'
+    fp.locator('.subnav a[href="#relax"]').click(); fp.wait_for_function("([h,a,b])=>location.hash===h&&[a,b].includes(document.querySelector('h1')?.textContent)", arg=['#relax','Détente','Relax'])
+    assert fp.locator('.subnav [aria-current="page"]').get_attribute('href') == '#relax'
+    fp.locator('.subnav a[href="#teacher"]').click(); dashboard(fp)
     assert fp.evaluate('location.hash') == '#teacher'
+    fp.goto(f'{BASE}/'); fp.wait_for_selector('.home-door-student'); fp.locator('footer a[data-set-entry="teacher"]').click(); dashboard(fp)
+    assert fp.evaluate("localStorage.getItem('mx-teacher-entry')") == 'teacher'
     for h in ('#prepare', '#relax'):
         fp.goto(f'{BASE}/{h}'); fp.wait_for_selector('h1')
         for a in fp.locator('main a[href^="#"]').evaluate_all('a => a.map(x => x.getAttribute("href"))'):
@@ -214,19 +211,11 @@ with sync_playwright() as p:
         assert not overflow(fp), ('relax', width)
         assert fp.locator('.rx-go, .rx-more a, .rx-draw').evaluate_all('a => a.every(x => x.getBoundingClientRect().height >= 43)'), width
     fp.set_viewport_size({'width': 1280, 'height': 800})
-    # a tool opened from a mode keeps that mode highlighted, also after a reload
-    fp.goto(f'{BASE}/#prepare'); fp.wait_for_selector('h1'); fp.locator('nav.modebar a[data-teacher-mode="preparer"]').click()
-    fp.goto(f'{BASE}/#bank/annales'); fp.wait_for_selector('nav.modebar')
-    assert fp.locator('nav.modebar [aria-current="page"]').get_attribute('data-teacher-mode') == 'preparer'
-    fp.reload(); fp.wait_for_selector('nav.modebar')
-    assert fp.locator('nav.modebar [aria-current="page"]').get_attribute('data-teacher-mode') == 'preparer', 'remembered mode survives a reload'
-    assert fp.evaluate("localStorage.getItem('mx-teacher-mode')") == 'preparer'
     for width in (320, 390):
         fp.set_viewport_size({'width': width, 'height': 800})
-        for h in ('#teacher', '#prepare', '#relax', '#bank/annales'):
-            fp.goto(f'{BASE}/{h}'); fp.wait_for_selector('nav.modebar')
+        for h in ('#teach', '#teacher', '#prepare', '#relax', '#bank/annales'):
+            fp.goto(f'{BASE}/{h}'); fp.wait_for_selector('h1')
             assert not overflow(fp), (width, h)
-            assert fp.locator('nav.modebar a').evaluate_all('a => a.every(x => x.getBoundingClientRect().height >= 43)')
     fresh.close()
 
     # 5c. in-class dock: only for a device in mode classe, on tool pages
@@ -237,7 +226,7 @@ with sync_playwright() as p:
     assert dp.evaluate("[...document.scripts].length >= 0") and not dp.evaluate("performance.getEntriesByType('resource').some(r => r.name.includes('dock.js'))"), 'students do not download it'
     dp.evaluate("localStorage.setItem('mx-teacher-entry','teacher'); localStorage.setItem('mx-teacher-mode','classe')")
     for h in ('#teacher', '#prepare', '#relax', '#home', ''):
-        dp.goto(f'{BASE}/{h}'); dp.wait_for_selector('h1, #home-class'); dp.wait_for_timeout(300)
+        dp.goto(f'{BASE}/{h}'); dp.wait_for_selector('h1'); dp.wait_for_timeout(300)
         assert dp.locator('#mx-dock:visible').count() == 0, f'no dock on {h or "home"}'
     dp.goto(f'{BASE}/#teacher'); dashboard(dp)
     dp.select_option('#td-class', 'premiere'); dp.select_option('#td-chapter', 'premiere-02')

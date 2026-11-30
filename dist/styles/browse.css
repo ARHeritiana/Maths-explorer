@@ -46,3 +46,11 @@
 .res-rail .pw-pick[aria-pressed="true"] { background: var(--ink); color: var(--surface); box-shadow: 4px 4px 0 var(--accent); }
 .res-rail .pw-pick[aria-pressed="true"] small { color: inherit; }
 @media (max-width: 1000px) { .res-rail ul { flex-direction: row; flex-wrap: wrap; } .res-rail .pw-pick { width: auto; } }
+.res-layout { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 32px; align-items: start; }
+.res-layout .res-rail { position: sticky; top: calc(var(--header, 64px) + 62px); }
+@media (max-width: 1000px) { .res-layout { grid-template-columns: minmax(0, 1fr); gap: 16px; } .res-layout .res-rail { position: static; } }
+.class-pick { min-width: 0; overflow-wrap: anywhere; }
+.class-pick span { flex: none; }
+.res-layout .chapter-row { box-shadow: none; border: 0; border-bottom: 2px solid var(--line-strong); background: transparent; transform: none; }
+.res-layout .chapter-row:hover, .res-layout .chapter-row:focus-visible { background: var(--bg); }
+.res-layout .chapter-grid { border-top: 3px solid var(--line-strong); }

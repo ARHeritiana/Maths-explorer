@@ -2,8 +2,6 @@
 themes. For every button, link and summary of the main pages, the text colour is measured against the background actually
 painted behind it (ancestors blended), at rest and hovered; a hovered state under 3:1 that is also worse than the resting
 state fails. Elements whose own background is transparent and drawn by a child (timeline bars) are skipped.
-Also checks the hover menus: the Library flyout opens when the mouse rests on it and closes when it leaves; the profile
-menu opens on hover and a click keeps it open.
 Run through tests/run_browser.py, or alone: MATHS_EXPLORER_URL=http://localhost:4173 python tests/hover_browser.py
 """
 import os
@@ -11,7 +9,7 @@ from playwright.sync_api import sync_playwright
 
 BASE = os.environ.get('MATHS_EXPLORER_URL', 'http://localhost:4173')
 ROUTES = ['home', 'lab', 'lab/quadratic', 'gallery', 'gallery/life', 'challenges', 'resources', 'bank', 'teacher', 'stories',
-          'intuition', 'automatismes', 'sheets', 'search']
+          'intuition', 'automatismes', 'sheets', 'search', 'practice', 'explore', 'read', 'teach']
 CONTRAST = """(el)=>{
  const parse=c=>{const m=c.match(/rgba?\\(([^)]+)\\)/);if(!m)return null;const p=m[1].split(/[ ,\\/]+/).map(Number);return {r:p[0],g:p[1],b:p[2],a:p[3]===undefined?1:p[3]}};
  const lum=({r,g,b})=>{const f=v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)};return .2126*f(r)+.7152*f(g)+.0722*f(b)};
@@ -47,18 +45,6 @@ with sync_playwright() as p:
                 except Exception:
                     pass
     assert not bad, f'hover makes text unreadable: {bad}'
-    # menus that show their content on hover
-    page.goto(f'{BASE}/#home'); page.wait_for_timeout(900)
-    flyout = page.locator('.nav-flyout[data-for="read"]')
-    assert not flyout.is_visible()
-    page.locator('.mainnav a[data-section="read"]').hover(); page.wait_for_timeout(500)
-    assert flyout.is_visible() and flyout.locator('a').count() >= 3, 'Library flyout opens on hover'
-    page.mouse.move(900, 600); page.wait_for_timeout(700)
-    assert not flyout.is_visible(), 'flyout closes when the mouse leaves'
-    summary = page.locator('.audience-menu summary'); summary.hover(); page.wait_for_timeout(300)
-    assert page.evaluate("document.querySelector('.audience-menu').open"), 'profile menu opens on hover'
-    summary.click(); page.mouse.move(600, 650); page.wait_for_timeout(600)
-    assert page.evaluate("document.querySelector('.audience-menu').open"), 'a click keeps the menu open'
     assert not errors, errors
     browser.close()
-print(f'hover browser checks passed ({len(ROUTES)} pages, both themes, flyout and hover menus)')
+print(f'hover browser checks passed ({len(ROUTES)} pages, both themes)')
