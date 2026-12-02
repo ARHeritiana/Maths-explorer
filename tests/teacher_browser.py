@@ -335,11 +335,15 @@ with sync_playwright() as p:
         small = pg.evaluate("""() => [...document.querySelectorAll('#main a, #main button, #main select, #main input:not([type=checkbox])')]
           .filter(e => e.offsetParent && !e.classList.contains('sr-only') && e.getBoundingClientRect().height < 43).map(e => e.outerHTML.slice(0, 80))""")
         assert not small, small
-    # 5d. Séance rapide: class and chapter give the whole teacher note, typeset; another draw, save as Ma séance
+    # 5d. Séance rapide: class and chapter give a sequence of séances and the teacher note of each, typeset; next séance (with the correction of the last homework) remembered across reload; another draw, save as Ma séance
     pg.set_viewport_size({'width': 1280, 'height': 800})
     pg.goto(f'{BASE}/#quick'); pg.wait_for_selector('#qs-class')
     pg.select_option('#qs-class', 'seconde'); pg.select_option('#qs-chapter', 'seconde-01'); pg.wait_for_selector('.qs-note')
-    assert pg.locator('.qs-note h2').count() == 8
+    assert pg.locator('.qs-note h2').count() >= 6
+    n = pg.locator('[data-qs-go]').count(); assert n >= 2, 'a chapter is a sequence of several séances'
+    pg.locator('[data-qs="next"]').click(); pg.wait_for_function("/^(Séance 2 sur|Séance 2 of)/.test(document.querySelector('.qs-note h1')?.textContent||'')")
+    assert pg.locator('#qs-corr').count() == 1, 'séance 2 corrects the homework of séance 1'
+    pg.reload(); pg.wait_for_selector('.qs-note'); assert pg.locator('[data-qs-go="2"][aria-current="step"]').count() == 1, 'the place in the sequence is remembered'
     pg.wait_for_function("document.querySelectorAll('.qs-note mjx-container').length > 5")
     assert pg.locator('.qs-note mjx-merror').count() == 0
     seed = pg.input_value('#qs-seed'); pg.locator('[data-qs="redraw"]').click()
