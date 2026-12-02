@@ -182,7 +182,7 @@ with sync_playwright() as p:
     assert fp.evaluate("localStorage.getItem('mx-teacher-entry')") is None, 'unstored choice: visitor'
     fp.locator('.mainnav [data-section="teach"]').click(); fp.wait_for_selector('.hub-page[data-hub="teach"]')
     assert fp.evaluate("localStorage.getItem('mx-teacher-entry')") is None, 'the section link alone stores nothing'
-    assert fp.locator('.hub-page a[data-hub-tab]').count() == 7
+    assert fp.locator('.hub-page a[data-hub-tab]').count() == 8
     fp.locator('.hub-page a[data-hub-tab="prepare"]').click(); fp.wait_for_function("([h,a,b])=>location.hash===h&&[a,b].includes(document.querySelector('h1')?.textContent)", arg=['#prepare','Préparer','Prepare'])
     assert fp.locator('.subnav [aria-current="page"]').get_attribute('href') == '#prepare'
     fp.locator('.subnav a[href="#relax"]').click(); fp.wait_for_function("([h,a,b])=>location.hash===h&&[a,b].includes(document.querySelector('h1')?.textContent)", arg=['#relax','Détente','Relax'])
@@ -334,6 +334,31 @@ with sync_playwright() as p:
         assert not overflow(pg), ('prepare', width)
         small = pg.evaluate("""() => [...document.querySelectorAll('#main a, #main button, #main select, #main input:not([type=checkbox])')]
           .filter(e => e.offsetParent && !e.classList.contains('sr-only') && e.getBoundingClientRect().height < 43).map(e => e.outerHTML.slice(0, 80))""")
+        assert not small, small
+    # 5d. Séance rapide: class and chapter give a sequence of séances and the teacher note of each, typeset; next séance (with the correction of the last homework) remembered across reload; another draw, save as Ma séance
+    pg.set_viewport_size({'width': 1280, 'height': 800})
+    pg.goto(f'{BASE}/#quick'); pg.wait_for_selector('#qs-class')
+    pg.select_option('#qs-class', 'seconde'); pg.select_option('#qs-chapter', 'seconde-01'); pg.wait_for_selector('.qs-note')
+    assert pg.locator('.qs-note h2').count() >= 6
+    n = pg.locator('[data-qs-go]').count(); assert n >= 2, 'a chapter is a sequence of several séances'
+    pg.locator('[data-qs="next"]').click(); pg.wait_for_function("/^(Séance 2 sur|Séance 2 of)/.test(document.querySelector('.qs-note h1')?.textContent||'')")
+    assert pg.locator('#qs-corr').count() == 1, 'séance 2 corrects the homework of séance 1'
+    pg.reload(); pg.wait_for_selector('.qs-note'); assert pg.locator('[data-qs-go="2"][aria-current="step"]').count() == 1, 'the place in the sequence is remembered'
+    pg.wait_for_function("document.querySelectorAll('.qs-note mjx-container').length > 5")
+    assert pg.locator('.qs-note mjx-merror').count() == 0
+    seed = pg.input_value('#qs-seed'); pg.locator('[data-qs="redraw"]').click()
+    pg.wait_for_function("s => document.querySelector('#qs-seed').value !== s", arg=seed)
+    pg.locator('[data-qs="save"]').click()
+    if pg.locator('[data-qs="save"]').inner_text() in ('Vraiment remplacer ?', 'Really replace?'): pg.locator('[data-qs="save"]').click()
+    assert pg.evaluate("JSON.parse(localStorage.getItem('mx-teacher-seance')).blocks.length") >= 4
+    for a in pg.locator('.qs-note a[href^="#"]').evaluate_all('a => a.map(x => x.getAttribute("href"))'):
+        assert a.split('/')[0] in ('#automatismes', '#bank', '#lab', '#chapter', '#errors'), a
+    for width in (320, 390, 1440):
+        pg.set_viewport_size({'width': width, 'height': 800})
+        pg.goto(f'{BASE}/#quick'); pg.wait_for_selector('.qs-note')
+        assert not overflow(pg), ('quick', width)
+        small = pg.evaluate("""() => [...document.querySelectorAll('#main a, #main button, #main select, #main input')]
+          .filter(e => e.offsetParent && !e.closest('.qs-note') && e.getBoundingClientRect().height < 43).map(e => e.outerHTML.slice(0, 80))""")
         assert not small, small
     pg.close()
 

@@ -1694,3 +1694,14 @@ body:has(#object-stage:empty) :is(.learning, .workbench ~ *, #app ~ footer, main
 .gen-focus{border:0;padding:0;margin:10px 0}
 .gen-focus legend{font-weight:700;padding:0;margin-bottom:4px}
 .gen-focus-note{margin:4px 0 0;font-size:.9rem}
+/* Cours tab grouped by séance (chapter-sequence.js coursBody; the split of sequence-split.js) */
+.sequence-seances{list-style:none;padding:0;margin:12px 0 28px;display:grid;gap:10px}
+.sequence-seances>li{padding:8px 0 4px;border-top:1px solid var(--line)}
+.sequence-seance-name{font:700 1rem var(--ui)}
+.sequence-seances .sequence-index{margin:4px 0 0}
+.sequence-seances a{color:var(--accent);text-underline-offset:4px}
+.sequence-seance{margin:32px 0 0}
+.sequence-seance>h3{margin:0 0 12px;padding-bottom:6px;border-bottom:var(--stroke,2px) solid var(--line-strong);font-size:1.3rem}
+.sequence-card>h4:first-child{margin:0 0 16px;font-size:1.17rem}
+.sequence-card h5{margin:0 0 10px;font-size:1.05rem}
+.sequence-part{font-weight:400;color:var(--muted);font-size:.85em}

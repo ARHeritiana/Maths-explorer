@@ -180,7 +180,7 @@ function render() {
     (r.page === 'topics' && isTopicRoute(r.id,r.tab)) ||
     (r.page === "errors" && isErrorRoute(r.id)) || (r.page === "intuition" && !r.id) || (r.page === "fractals" && !r.id) ||
     (r.page === "challenges" && (!r.id || challenges.some(c => c.id === r.id))) ||
-    (r.page === "home" && !r.id) || (isHubPage(r.page) && !r.id) || (r.page === "teacher" && !r.id) || (r.page === "prepare" && !r.id) || (r.page === "relax" && !r.id) || (r.page === "review" && !r.id) || r.page === "search" || (r.page === "basics" && isBasicsRoute(r.id)) || isReading(r.page, r.id) || r.page === "library" || r.page === "pack" || r.page === "sources" || r.page === "slides" || r.page === "automatismes" || r.page === "sheets" || (r.page === "bank" && isBankRoute(r.id, r.tab, r.sub)) ||
+    (r.page === "home" && !r.id) || (isHubPage(r.page) && !r.id) || (r.page === "teacher" && !r.id) || (r.page === "prepare" && !r.id) || (r.page === "quick" && !r.id) || (r.page === "relax" && !r.id) || (r.page === "review" && !r.id) || r.page === "search" || (r.page === "basics" && isBasicsRoute(r.id)) || isReading(r.page, r.id) || r.page === "library" || r.page === "pack" || r.page === "sources" || r.page === "slides" || r.page === "automatismes" || r.page === "sheets" || (r.page === "bank" && isBankRoute(r.id, r.tab, r.sub)) ||
     (r.page === "resources" && isLiveRoute(r)) || (r.page === "workshop" && r.id === "quadratic") ||
     (r.page === "chapter" && resourceCatalog.chapters.some(c => c.id === r.id));
   const page = valid ? r.page : "missing";
@@ -189,7 +189,7 @@ function render() {
   document.body.dataset.page=page;
   $("#app").innerHTML =
     inChosenLanguage(() => header(page)) +
-    (page === "search" ? searchLoading() : page === "teacher" ? teacherLoading() : page === "prepare" ? modeLoading(pair("Préparer", "Prepare")) : page === "relax" ? modeLoading(pair("Détente", "Relax")) : page === "review" ? modeLoading(pair("Réviser", "Review")) : page === "basics" ? basicsPage(r.id, { t, pair, lang, assetHref }) : isHubPage(page) ? hubPage({ section: sectionOfPage(page), pair, link, course: currentCourse(), recent: recentListHtml(recentItems({ pages: [...new Set(sectionOfPage(page).tabs.map(([id]) => id.split('/')[0]).flatMap(id => id === 'resources' ? [id, 'chapter'] : [id]))], limit: 4, deep: true }), t, { title: ['Repris récemment dans cette section', 'Recently opened in this section'] }) }) : page === "home" ? homePage({ pair, t, link, index:discovery, last }) : page === "workshop" ? workshopMarkup(t) : page === "pack" ? packPage(t, r.id) : page === "bank" ? bankPage(t, r.id, r.tab) : page === "sources" ? sourcesPage(t) : page === "slides" ? slidesPage(t) : page === "automatismes" ? automatismesPage(t, pair) : page === "sheets" ? sheetsPage(t) : page === "resources" ? libraryPage(t, { challenges, completed, seen, last, labs })
+    (page === "search" ? searchLoading() : page === "teacher" ? teacherLoading() : page === "prepare" ? modeLoading(pair("Préparer", "Prepare")) : page === "quick" ? modeLoading(pair("Séance rapide", "Quick lesson")) : page === "relax" ? modeLoading(pair("Détente", "Relax")) : page === "review" ? modeLoading(pair("Réviser", "Review")) : page === "basics" ? basicsPage(r.id, { t, pair, lang, assetHref }) : isHubPage(page) ? hubPage({ section: sectionOfPage(page), pair, link, course: currentCourse(), recent: recentListHtml(recentItems({ pages: [...new Set(sectionOfPage(page).tabs.map(([id]) => id.split('/')[0]).flatMap(id => id === 'resources' ? [id, 'chapter'] : [id]))], limit: 4, deep: true }), t, { title: ['Repris récemment dans cette section', 'Recently opened in this section'] }) }) : page === "home" ? homePage({ pair, t, link, index:discovery, last }) : page === "workshop" ? workshopMarkup(t) : page === "pack" ? packPage(t, r.id) : page === "bank" ? bankPage(t, r.id, r.tab) : page === "sources" ? sourcesPage(t) : page === "slides" ? slidesPage(t) : page === "automatismes" ? automatismesPage(t, pair) : page === "sheets" ? sheetsPage(t) : page === "resources" ? libraryPage(t, { challenges, completed, seen, last, labs })
       : page === "topics" ? discoveryPage(discovery,r.id,r.tab,t)
       : page === "history" ? historyPage(r.id,r.tab,t,discovery)
       : page === "chapter" ? chapterPage(r.id, r.tab, t, labs)
@@ -242,6 +242,7 @@ function render() {
   if (page === "errors") stopChapter = bindErrors($("#main"), t, r.id);
   if (page === "teacher") stopChapter = mountTeacher($("#main"));
   if (page === "prepare") stopChapter = mountMode($("#main"), "prepare");
+  if (page === "quick") stopChapter = mountMode($("#main"), "quick");
   if (page === "relax") stopChapter = mountMode($("#main"), "relax");
   if (page === "review") stopChapter = mountMode($("#main"), "review");
   if (page === "search") stopChapter = mountSearch($("#main"), r.id);
@@ -283,12 +284,12 @@ function syncDock(page) {
 // The teacher dashboard is loaded on demand: students never download it.
 const teacherLoading = () => `<main id="main" class="page teacher-page" tabindex="-1"><h1>${pair("Espace professeur", "Teacher area")}</h1><p role="status">${pair("Chargement…", "Loading…")}</p></main>`;
 const modeLoading = title => `<main id="main" class="page teacher-page" tabindex="-1"><h1>${title}</h1><p role="status">${pair("Chargement…", "Loading…")}</p></main>`;
-// #prepare, #relax and #review are loaded on demand like the dashboard.
+// #prepare, #quick, #relax and #review are loaded on demand like the dashboard.
 function mountMode(main, kind) {
   let stop = () => {}, gone = false;
-  import(kind === "prepare" ? './prepare-page.js' : kind === "review" ? './review-page.js' : './relax-page.js').then(async m => {
+  import(kind === "prepare" ? './prepare-page.js' : kind === "quick" ? './quick-seance-page.js' : kind === "review" ? './review-page.js' : './relax-page.js').then(async m => {
     if (gone) return;
-    const done = await (kind === "prepare" ? m.mountPreparePage : kind === "review" ? m.mountReviewPage : m.mountRelaxPage)(main, { t, state: teacherState, isGone: () => gone });
+    const done = await (kind === "prepare" ? m.mountPreparePage : kind === "quick" ? m.mountQuickSeance : kind === "review" ? m.mountReviewPage : m.mountRelaxPage)(main, { t, state: teacherState, isGone: () => gone });
     stop = done || stop;
     if (gone) stop();
   }).catch(() => { if (!gone) main.innerHTML = `<h1>${pair("Page indisponible", "Page unavailable")}</h1><p role="alert">${pair("La page n’a pas pu se charger. Recharge-la.", "The page could not load. Reload it.")}</p>`; });
