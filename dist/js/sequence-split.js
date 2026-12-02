@@ -99,10 +99,36 @@ export const KIND_LABEL=Object.freeze({single:['Séance unique','Single séance'
 const partFr={whole:'',start:' (début)',middle:' (suite)',end:' (fin)'},partEn={whole:'',start:' (start)',middle:' (continued)',end:' (end)'};
 export const lessonLine=(l,lang)=>(l.title[lang]??l.title[0])+(lang?partEn:partFr)[l.part];
 
-// The séance of each statement, example or warning of the deck, by its text: a Map from slideKey(slide) to the séance n.
+// The séance of each statement, example or warning of the deck, by its text: a Map from slideKey(slide) to the séances of
+// the slides with that text, in deck order (a deck can repeat a slide word for word); `take` hands them out in turn.
 export const slideKey=s=>`${s?.t?.[0]??''}\u0000${s?.b?.[0]??''}`;
 export function seanceOfSlides(deck,split){
  const {items}=deckItems(deck),out=new Map();
- for(const s of split.seances)for(const i of items.slice(...s.range))if(!out.has(slideKey(i.slide)))out.set(slideKey(i.slide),s.n);
+ for(const s of split.seances)for(const i of items.slice(...s.range)){const k=slideKey(i.slide);if(!out.has(k))out.set(k,[]);out.get(k).push(s.n);}
+ return out;
+}
+// The next séance of a slide with this text (the last one again once all are handed out), or undefined.
+export const take=(of,slide)=>{const q=of.get(slideKey(slide));return q?(q.length>1?q.shift():q[0]):undefined;};
+
+// The split a page shows for a chapter: the count and length a teacher chose on this device in Séance rapide (`memo`,
+// the teacher tools entry quick[<chapter>]), else the proposal.
+export const chapterSplit=(deck,memo={})=>chapterSequence({deck,duration:Number(memo?.duration)||undefined,count:Number(memo?.count)||undefined});
+
+// The notions of the lesson (sequence-model.js `lessons`) placed in the séances of `split`: for each séance in order,
+// {n, kind, parts:[{i, first, last, statements, examples, warnings, taskIndex}]}. Each statement, example and warning goes
+// to the séance of its slide, taken in deck order; a notion cut between two séances has one part in each (first and last
+// tell which); a notion with tasks only keeps one empty part, so its address still exists.
+export function lessonBySeance(model,deck,split){
+ const of=seanceOfSlides(deck,split),order=new Map((deck?.slides||[]).map((x,k)=>[slideKey(x),k]));
+ const out=split.seances.map(s=>({n:s.n,kind:s.kind,parts:[]})),at_=n=>out[n-1]||out[0];
+ model.lessons.forEach((s,i)=>{
+  const all=[...s.statements.map(x=>[x,'statements']),...s.examples.map(x=>[x,'examples']),...s.warnings.map(x=>[x,'warnings'])]
+   .sort((p,q)=>(order.get(slideKey(p[0]))??0)-(order.get(slideKey(q[0]))??0));
+  const parts=new Map();let at=null;
+  for(const [x,kind] of all){at=take(of,x)??at??1;if(!parts.has(at))parts.set(at,{statements:[],examples:[],warnings:[]});parts.get(at)[kind].push(x);}
+  if(!parts.size)parts.set(of.get(slideKey(s.tasks[0]))?.[0]||1,{statements:[],examples:[],warnings:[]});
+  const keys=[...parts.keys()];
+  keys.forEach((n,k)=>at_(n).parts.push({i,first:k===0,last:k===keys.length-1,taskIndex:model.tasks.indexOf(s.tasks[0]),...parts.get(n)}));
+ });
  return out;
 }

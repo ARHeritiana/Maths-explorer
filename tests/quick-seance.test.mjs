@@ -166,3 +166,20 @@ test('Cours tab: grouped by the same séances, nothing lost, follows the teacher
  setTools({quick:{'premiere-07':{count:1}}});assert.equal(new JSDOM(coursBody(c,model,deck,0)).window.document.querySelectorAll('.sequence-seance h3').length,1);
  setTools({quick:{}});
 });
+test('Cours tab: a slide repeated word for word in a deck is placed in each of its séances',async()=>{
+ const {coursBody}=await import('../dist/js/chapter-sequence.js');
+ const {sequenceModel}=await import('../dist/js/sequence-model.js');
+ const {discoveryChapters}=await import('../dist/js/catalogue-data.js');
+ const base=deckOf('premiere-02'),first=base.slides.find(s=>s.k==='concept');
+ const deck={...base,slides:[...base.slides.filter(s=>s.stage!=='check'),{...first,t:['Reprise','Review']},{...first,t:['Reprise','Review']}]};
+ const {setTools}=await import('../dist/js/teacher-state.js');setTools({quick:{'premiere-02':{count:5}}});
+ const c=discoveryChapters.find(x=>x.id==='premiere-02'),model=sequenceModel(deck),split=chapterSequence({deck,count:5});
+ const d=new JSDOM(coursBody(c,model,deck,0)).window.document;
+ for(const sec of d.querySelectorAll('.sequence-seance')){
+  const n=Number(sec.id.slice(7)),note=quickSeance({course:'premiere',chapter:'premiere-02',deck,count:5,index:n});
+  assert.equal(sec.querySelectorAll('.sequence-statement').length,note.content.length,`séance ${n}`);
+ }
+ assert.equal(d.querySelectorAll('.sequence-statement').length,model.lessons.reduce((a,s)=>a+s.statements.length,0));
+ assert.equal(split.count,5);assert.equal(d.querySelectorAll('.sequence-seances > li').length,5);
+ setTools({quick:{}});
+});

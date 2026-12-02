@@ -9,7 +9,7 @@ import { labs } from './content.js';
 import { errorsFor } from './errors-model.js';
 import { typeset } from './exercises/ui-kit.js';
 import { chapterPrerequisites } from './prerequisite-paths.js';
-import { chapterSequence, seanceOfSlides, slideKey, KIND_LABEL } from './sequence-split.js';
+import { chapterSplit, lessonBySeance, KIND_LABEL } from './sequence-split.js';
 import { getTools } from './teacher-state.js';
 const P=(fr,en)=>[fr,en], E=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // Four destinations, none compulsory. The six stage names of the first design stay valid as aliases (old links, tests).
@@ -62,34 +62,20 @@ function lazyLab(host,L){
 // A notion cut between two séances appears in both, its first part keeping the address #chapter/<id>/cours/<n>.
 function splitFor(c,deck){
  let m={};try{m=getTools().quick?.[c.id]||{};}catch{}
- return chapterSequence({deck,duration:Number(m.duration)||undefined,count:Number(m.count)||undefined});
+ return chapterSplit(deck,m);
 }
-function notionPart(c,s,i,part,L){
+function notionPart(c,s,i,part,n,L){
  const cont=!part.first,more=!part.last;
- return `<article class="sequence-card" id="notion-${i}${cont?'-'+part.n:''}"><h4><span class="sequence-number">${i+1}</span> ${E(s.title[L])}${cont?` <small class="sequence-part">${P('(suite)','(continued)')[L]}</small>`:more?` <small class="sequence-part">${P('(début)','(start)')[L]}</small>`:''}</h4>${part.statements.map(x=>`<section class="sequence-statement">${x.k==='proof'?`<h5>${P('Justifier et démontrer','Justify and prove')[L]}</h5>`:''}${slideBody(x,c.id,L)}</section>`).join('')}${part.examples.map(x=>`<section class="sequence-example"><h5>${P('Exemple résolu','Worked example')[L]}</h5>${slideBody(x,c.id,L)}${x.a?`<details><summary>${P('Dérouler la résolution','Reveal the worked solution')[L]}</summary><div class="sequence-maths">${x.a[L]}</div></details>`:''}</section>`).join('')}${part.warnings.length?`<aside class="sequence-warning"><h5>${P('Points de vigilance','Points to watch')[L]}</h5>${part.warnings.map(x=>slideBody(x,c.id,L)).join('')}</aside>`:''}${part.last&&s.tasks.length?`<a class="sequence-task-link" href="#chapter/${c.id}/exercices/${part.taskIndex}">${P('S’entraîner sur cette notion','Practise this idea')[L]} →</a>`:''}</article>`;
+ return `<article class="sequence-card" id="notion-${i}${cont?'-'+n:''}"><h4><span class="sequence-number">${i+1}</span> ${E(s.title[L])}${cont?` <small class="sequence-part">${P('(suite)','(continued)')[L]}</small>`:more?` <small class="sequence-part">${P('(début)','(start)')[L]}</small>`:''}</h4>${part.statements.map(x=>`<section class="sequence-statement">${x.k==='proof'?`<h5>${P('Justifier et démontrer','Justify and prove')[L]}</h5>`:''}${slideBody(x,c.id,L)}</section>`).join('')}${part.examples.map(x=>`<section class="sequence-example"><h5>${P('Exemple résolu','Worked example')[L]}</h5>${slideBody(x,c.id,L)}${x.a?`<details><summary>${P('Dérouler la résolution','Reveal the worked solution')[L]}</summary><div class="sequence-maths">${x.a[L]}</div></details>`:''}</section>`).join('')}${part.warnings.length?`<aside class="sequence-warning"><h5>${P('Points de vigilance','Points to watch')[L]}</h5>${part.warnings.map(x=>slideBody(x,c.id,L)).join('')}</aside>`:''}${part.last&&s.tasks.length?`<a class="sequence-task-link" href="#chapter/${c.id}/exercices/${part.taskIndex}">${P('S’entraîner sur cette notion','Practise this idea')[L]} →</a>`:''}</article>`;
 }
 export function coursBody(c,model,deck,L){
- const split=splitFor(c,deck),of=seanceOfSlides(deck,split),N=split.count;
- // each notion's statements, examples and warnings, placed in the séance of their slide (or of the element before them)
- const bySeance=new Map(split.seances.map(s=>[s.n,[]]));
- model.lessons.forEach((s,i)=>{
-  let at=null;const parts=new Map();
-  const place=(x,kind)=>{at=of.get(slideKey(x))??at??(of.get(slideKey(s.statements[0]||s.examples[0]))||1);if(!parts.has(at))parts.set(at,{statements:[],examples:[],warnings:[]});parts.get(at)[kind].push(x);};
-  // deck order inside a notion: statements, examples and warnings are placed in turn as they appear in the deck
-  const all=[...s.statements.map(x=>[x,'statements']),...s.examples.map(x=>[x,'examples']),...s.warnings.map(x=>[x,'warnings'])];
-  const order=new Map(deck.slides.map((x,k)=>[slideKey(x),k]));
-  all.sort((p,q)=>(order.get(slideKey(p[0]))??0)-(order.get(slideKey(q[0]))??0));
-  for(const [x,kind] of all)place(x,kind);
-  if(!parts.size)parts.set(of.get(slideKey(s.tasks[0]))||1,{statements:[],examples:[],warnings:[]});   // a notion with tasks only
-  const keys=[...parts.keys()];
-  keys.forEach((n,k)=>bySeance.get(n)?.push({i,n,first:k===0,last:k===keys.length-1,taskIndex:model.tasks.indexOf(s.tasks[0]),...parts.get(n)}));
- });
+ const split=splitFor(c,deck),N=split.count,groups=lessonBySeance(model,deck,split),bySeance=new Map(groups.map(g=>[g.n,g.parts]));
  const label=n=>P(...KIND_LABEL[split.seances[n-1].kind])[L];
  const est=split.estimate,h=Math.round(est.minutes/6)/10;
  const intro=N>1?P(`Le chapitre se fait en ${N} séances de ${split.duration} min${est.from==='deck'?` (le chapitre prévoit ${h} h)`:''}. Chaque séance reprend une partie du cours ; la dernière fait le point.`,`The chapter takes ${N} séances of ${split.duration} min${est.from==='deck'?` (the chapter plans ${h} h)`:''}. Each séance takes one part of the lesson; the last one takes stock.`)[L]
   :P('Chaque notion est suivie d’un exemple et des points de vigilance qui lui correspondent.','Each idea is followed by a related example and points to watch.')[L];
- const nav=`<nav aria-label="${P('Séances et notions','Séances and ideas')[L]}"><ol class="sequence-seances">${split.seances.map(s=>{const parts=bySeance.get(s.n);return `<li><span class="sequence-seance-name">${N>1?`${P('Séance','Séance')[L]} ${s.n} · `:''}${E(label(s.n))}</span>${parts.length?`<ol class="sequence-index">${parts.map(p=>`<li value="${p.i+1}"><a href="#chapter/${c.id}/cours/${p.i}" data-scroll="notion-${p.i}${p.first?'':'-'+p.n}">${E(model.lessons[p.i].title[L])}${p.first?'':` ${P('(suite)','(continued)')[L]}`}</a></li>`).join('')}</ol>`:s.kind==='synthesis'?` <a href="#chapter/${c.id}/review">${P('Faire le point sans le cours','Take stock without the lesson')[L]}</a>`:s.kind==='practice'?` <a href="#chapter/${c.id}/exercices">${P('S’entraîner','Practise')[L]}</a>`:''}</li>`;}).join('')}</ol></nav>`;
- const body=split.seances.filter(s=>bySeance.get(s.n).length).map(s=>`<section class="sequence-seance" id="seance-${s.n}" aria-labelledby="seance-${s.n}-title"><h3 id="seance-${s.n}-title">${N>1?`${P('Séance','Séance')[L]} ${s.n} ${P('sur','of')[L]} ${N} · `:''}${E(label(s.n))}</h3>${bySeance.get(s.n).map(p=>notionPart(c,model.lessons[p.i],p.i,p,L)).join('')}</section>`).join('');
+ const nav=`<nav aria-label="${P('Séances et notions','Séances and ideas')[L]}"><ol class="sequence-seances">${split.seances.map(s=>{const parts=bySeance.get(s.n);return `<li><span class="sequence-seance-name">${N>1?`${P('Séance','Séance')[L]} ${s.n} · `:''}${E(label(s.n))}</span>${parts.length?`<ol class="sequence-index">${parts.map(p=>`<li value="${p.i+1}"><a href="#chapter/${c.id}/cours/${p.i}" data-scroll="notion-${p.i}${p.first?'':'-'+s.n}">${E(model.lessons[p.i].title[L])}${p.first?'':` ${P('(suite)','(continued)')[L]}`}</a></li>`).join('')}</ol>`:s.kind==='synthesis'?` <a href="#chapter/${c.id}/review">${P('Faire le point sans le cours','Take stock without the lesson')[L]}</a>`:s.kind==='practice'?` <a href="#chapter/${c.id}/exercices">${P('S’entraîner','Practise')[L]}</a>`:''}</li>`;}).join('')}</ol></nav>`;
+ const body=split.seances.filter(s=>bySeance.get(s.n).length).map(s=>`<section class="sequence-seance" id="seance-${s.n}" aria-labelledby="seance-${s.n}-title"><h3 id="seance-${s.n}-title">${N>1?`${P('Séance','Séance')[L]} ${s.n} ${P('sur','of')[L]} ${N} · `:''}${E(label(s.n))}</h3>${bySeance.get(s.n).map(p=>notionPart(c,model.lessons[p.i],p.i,p,s.n,L)).join('')}</section>`).join('');
  return `<h2 id="le-cours">${P('Le cours','The lesson')[L]}</h2><p>${intro}</p>${nav}${body}`;
 }
 export function mountChapterSequence(c,t){
