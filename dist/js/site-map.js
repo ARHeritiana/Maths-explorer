@@ -43,6 +43,7 @@ export const SECTIONS = [
     intro: ['Tout pour préparer, faire et prolonger une séance : un seul endroit pour les professeurs.', 'Everything to prepare, run and extend a lesson: one place for teachers.'],
     tabs: [
       ['teacher', 'En classe', 'In class', 'presentation-chart', 'Le tableau de bord : lancer la séance, projeter, reprendre ses récents.', 'The dashboard: launch the lesson, project, pick up recent items.'],
+      ['quick', 'Séance rapide', 'Quick lesson', 'lightbulb', 'Une classe, un chapitre : la fiche professeur complète de la séance, prête à imprimer.', 'A class, a chapter: the complete teacher note of the lesson, ready to print.'],
       ['prepare', 'Préparer', 'Prepare', 'pencil-simple-line', 'Construire une séance avec ses phases et ses durées.', 'Build a lesson with its phases and timings.'],
       ['sheets', 'Fiches', 'Worksheets', 'pencil-simple-line', 'Fiches, quiz et évaluations, versions élève et professeur.', 'Worksheets, quizzes and tests, student and teacher versions.'],
       ['slides', 'Diaporamas', 'Slides', 'presentation-chart', 'Des diaporamas interactifs, prêts à projeter.', 'Interactive slides, ready to project.'],
