@@ -237,7 +237,7 @@ h1 .home-highlight, .home-highlight { color: inherit; text-shadow: none; }
 .hub-card > .icon, .home-card > .icon { color: var(--accent); }
 .hub-card-arrow { font: 400 1.5rem var(--ui); color: var(--muted); }
 .home-door-teacher { background: var(--surface); color: var(--ink); border-left: 4px solid var(--margin); }
-.class-pick { background: var(--surface); font: 700 1rem/1.25 var(--ui); overflow-wrap: normal; hyphens: auto; }
+.class-pick { background: var(--surface); font: 700 1rem/1.25 var(--ui); overflow-wrap: anywhere; hyphens: auto; }
 .class-list { grid-template-columns: repeat(auto-fill, minmax(min(100%, 168px), 1fr)); }
 .home-simple .quiet-figure .home-plate { border: 1px solid var(--line); }
 /* the home opening is written on the ruling too, beside the margin */
