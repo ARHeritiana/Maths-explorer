@@ -2,7 +2,7 @@
 // Both degrade quietly: blocked storage keeps the choice for this visit only,
 // and a browser without the Fullscreen API gets a CSS full-window fallback.
 const KEY = "maths-explorer-theme";
-const COLORS = { jour: "#ffe14d", nuit: "#14130f" };
+const COLORS = { jour: "#ffffff", nuit: "#172033" };
 
 export function currentTheme() {
   return document.documentElement.dataset.theme === "nuit" ? "nuit" : "jour";

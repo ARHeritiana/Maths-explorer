@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="theme-color" content="#ffe14d" />
+    <meta name="theme-color" content="#ffffff" />
     <meta name="application-name" content="Maths Explorer" />
     <meta
       name="description"
@@ -40,7 +40,7 @@
             target.removeAttribute("class");
             target.removeAttribute("aria-hidden");
             target.removeAttribute("focusable");
-            for (const prop of ["fill", "stroke", "stroke-width", "stroke-linecap"]) {
+            for (const prop of ["fill", "stroke", "stroke-width", "stroke-linecap", "stroke-opacity"]) {
               target.setAttribute(prop, style.getPropertyValue(prop));
             }
           });
@@ -62,35 +62,35 @@
         if (saved !== "jour" && saved !== "nuit")
           saved = matchMedia("(prefers-color-scheme: dark)").matches ? "nuit" : "jour";
         document.documentElement.dataset.theme = saved;
-        document.querySelector('meta[name="theme-color"]').content = saved === "nuit" ? "#14130f" : "#ffe14d";
+        document.querySelector('meta[name="theme-color"]').content = saved === "nuit" ? "#172033" : "#ffffff";
       } catch (e) {}
     </script>
     <link rel="preload" href="./fonts/stix-two-text-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="./styles/explorer.css?v=bf958069c5" />
-    <link rel="stylesheet" href="./styles/pages.css?v=a65d959977" />
+    <link rel="stylesheet" href="./styles/explorer.css?v=83fdbdc96b" />
+    <link rel="stylesheet" href="./styles/pages.css?v=7ac1da6c89" />
     <link rel="stylesheet" href="./styles/ergonomics.css?v=4a6e199373" />
     <link rel="stylesheet" href="./styles/home.css?v=18e716a2da" />
-    <link rel="stylesheet" href="./styles/history.css?v=7563185537" />
-    <link rel="stylesheet" href="./styles/exhibit.css?v=4c586e62ef" />
+    <link rel="stylesheet" href="./styles/history.css?v=aad72644c4" />
+    <link rel="stylesheet" href="./styles/exhibit.css?v=8bc370cd6f" />
     <link rel="stylesheet" href="./styles/topics.css?v=1ec2f6ee25" />
-    <link rel="stylesheet" href="./styles/teacher.css?v=9ddd66244e" />
-    <link rel="stylesheet" href="./styles/review.css?v=9200017f1f" />
-    <link rel="stylesheet" href="./styles/figure-layout.css?v=7b8359b9ce" />
-    <link rel="stylesheet" href="./styles/comic.css?v=c072e25ab0" />
-    <link rel="stylesheet" href="./styles/browse.css?v=873a3f4d0f" />
+    <link rel="stylesheet" href="./styles/teacher.css?v=aaf3a417d5" />
+    <link rel="stylesheet" href="./styles/review.css?v=05146c7a86" />
+    <link rel="stylesheet" href="./styles/figure-layout.css?v=ab8510dfb6" />
+    <link rel="stylesheet" href="./styles/browse.css?v=085284331b" />
+    <link rel="stylesheet" href="./styles/notebook.css?v=256a9699c8" />
     <!-- importmap:start -->
     <script type="importmap">
 {
       "imports": {
         "./js/annals-bank.js": "./js/annals-bank.js?v=49636c9652",
-        "./js/app.js": "./js/app.js?v=2c4fac26f1",
+        "./js/app.js": "./js/app.js?v=a942bc2641",
         "./js/automatismes.js": "./js/automatismes.js?v=b138e1c576",
         "./js/bank-page.js": "./js/bank-page.js?v=9727dc2849",
         "./js/basics-page.js": "./js/basics-page.js?v=df5c9a13db",
         "./js/biographies-major.js": "./js/biographies-major.js?v=d52726aba4",
         "./js/camera3d.js": "./js/camera3d.js?v=1bacf9765e",
         "./js/canvas-navigation.js": "./js/canvas-navigation.js?v=04396cab00",
-        "./js/catalogue-data.js": "./js/catalogue-data.js?v=54b59ec7ff",
+        "./js/catalogue-data.js": "./js/catalogue-data.js?v=95a74e2a77",
         "./js/challenges/ants/activity.js": "./js/challenges/ants/activity.js?v=976caa20eb",
         "./js/challenges/ants/art.js": "./js/challenges/ants/art.js?v=b866e20fa8",
         "./js/challenges/ants/index.js": "./js/challenges/ants/index.js?v=dbbb27f9e0",
@@ -296,7 +296,7 @@
         "./js/challenges/sumproduct/index.js": "./js/challenges/sumproduct/index.js?v=05d1033793",
         "./js/challenges/sumproduct/maths.js": "./js/challenges/sumproduct/maths.js?v=f69537406d",
         "./js/challenges/sumproduct/solution.js": "./js/challenges/sumproduct/solution.js?v=481553c0e4",
-        "./js/chapter-sequence.js": "./js/chapter-sequence.js?v=ecb5987144",
+        "./js/chapter-sequence.js": "./js/chapter-sequence.js?v=3be9f6eb60",
         "./js/classroom-context.js": "./js/classroom-context.js?v=1c56e0a0e6",
         "./js/content-language.js": "./js/content-language.js?v=a6f646dbc1",
         "./js/content.js": "./js/content.js?v=edbb2d4fea",
@@ -390,7 +390,7 @@
         "./js/gallery/gallery-apollonian-model.js": "./js/gallery/gallery-apollonian-model.js?v=285d8da16e",
         "./js/gallery/gallery-apollonian.js": "./js/gallery/gallery-apollonian.js?v=f98bef607d",
         "./js/gallery/gallery-banach-model.js": "./js/gallery/gallery-banach-model.js?v=14be946729",
-        "./js/gallery/gallery-banach.js": "./js/gallery/gallery-banach.js?v=7817016c5f",
+        "./js/gallery/gallery-banach.js": "./js/gallery/gallery-banach.js?v=7e8f113a6e",
         "./js/gallery/gallery-basins-model.js": "./js/gallery/gallery-basins-model.js?v=3224a7477b",
         "./js/gallery/gallery-basins.js": "./js/gallery/gallery-basins.js?v=140aa44b09",
         "./js/gallery/gallery-boxes-model.js": "./js/gallery/gallery-boxes-model.js?v=5db1ec5142",
@@ -414,7 +414,7 @@
         "./js/gallery/gallery-four-colour.js": "./js/gallery/gallery-four-colour.js?v=0b68b03152",
         "./js/gallery/gallery-gomboc.js": "./js/gallery/gallery-gomboc.js?v=581b970de9",
         "./js/gallery/gallery-hairy-model.js": "./js/gallery/gallery-hairy-model.js?v=2123d3739b",
-        "./js/gallery/gallery-hairy.js": "./js/gallery/gallery-hairy.js?v=53b47223ee",
+        "./js/gallery/gallery-hairy.js": "./js/gallery/gallery-hairy.js?v=354b15c3b7",
         "./js/gallery/gallery-hat-model.js": "./js/gallery/gallery-hat-model.js?v=21e06b91d1",
         "./js/gallery/gallery-hat.js": "./js/gallery/gallery-hat.js?v=04c68ee09d",
         "./js/gallery/gallery-inference.js": "./js/gallery/gallery-inference.js?v=bff8c56862",
@@ -432,7 +432,7 @@
         "./js/gallery/gallery-models.js": "./js/gallery/gallery-models.js?v=774f1f3edb",
         "./js/gallery/gallery-morley-model.js": "./js/gallery/gallery-morley-model.js?v=919c8108e4",
         "./js/gallery/gallery-morley.js": "./js/gallery/gallery-morley.js?v=950551a8a5",
-        "./js/gallery/gallery-napkin-gl.js": "./js/gallery/gallery-napkin-gl.js?v=88db08a7a3",
+        "./js/gallery/gallery-napkin-gl.js": "./js/gallery/gallery-napkin-gl.js?v=c537fd7f19",
         "./js/gallery/gallery-napkin-model.js": "./js/gallery/gallery-napkin-model.js?v=916aeb3c15",
         "./js/gallery/gallery-napkin.js": "./js/gallery/gallery-napkin.js?v=d2152635dc",
         "./js/gallery/gallery-objects.js": "./js/gallery/gallery-objects.js?v=58b8337c6e",
@@ -585,7 +585,7 @@
         "./js/mandelbrot-preview.js": "./js/mandelbrot-preview.js?v=4d3aee61f4",
         "./js/math.js": "./js/math.js?v=3728a18776",
         "./js/modes.js": "./js/modes.js?v=47ed5c3351",
-        "./js/motion.js": "./js/motion.js?v=1dcf636a6a",
+        "./js/motion.js": "./js/motion.js?v=f694d89afc",
         "./js/nav-flyout.js": "./js/nav-flyout.js?v=730d37e5e2",
         "./js/navigation-state.js": "./js/navigation-state.js?v=bba40bad57",
         "./js/object-kit.js": "./js/object-kit.js?v=3c1eca9f7c",
@@ -638,7 +638,7 @@
         "./js/teacher-state.js": "./js/teacher-state.js?v=e93ee3e7d2",
         "./js/topic-registry.js": "./js/topic-registry.js?v=fa3e4f044b",
         "./js/topology-content.js": "./js/topology-content.js?v=a25be5c3ad",
-        "./js/ui.js": "./js/ui.js?v=8f3043c6ed",
+        "./js/ui.js": "./js/ui.js?v=f9b8e5f296",
         "./js/visible-loop.js": "./js/visible-loop.js?v=1bd00417d7",
         "./js/visual-lessons.js": "./js/visual-lessons.js?v=2d994f8fbb",
         "./js/welcome.js": "./js/welcome.js?v=5c7e8af953",
@@ -646,7 +646,7 @@
       }
     }
     </script>
-    <script type="module" src="./js/app.js?v=2c4fac26f1"></script>
+    <script type="module" src="./js/app.js?v=a942bc2641"></script>
     <!-- importmap:end -->
   </head>
   <body>

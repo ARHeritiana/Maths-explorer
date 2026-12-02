@@ -118,7 +118,7 @@ function route() {
 function link(page, id = "") {
   return "#" + page + (id ? "/" + id : "");
 }
-const brandMark = `<svg class="brandmark" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path d="M50.0 4.0 L58.0 20.1 L70.2 14.9 L71.9 28.1 L92.2 25.6 L79.9 42.0 L92.8 50.0 L79.9 58.0 L90.6 73.5 L71.9 71.9 L69.8 84.3 L58.0 79.9 L50.0 99.7 L42.0 79.9 L28.2 87.8 L28.1 71.9 L14.1 70.7 L20.1 58.0 L2.2 50.0 L20.1 42.0 L11.4 27.7 L28.1 28.1 L30.0 15.3 L42.0 20.1Z" class="bm-shape"/><text x="50" y="64" text-anchor="middle" font-size="40" font-family="Georgia, serif" font-weight="700" class="bm-dot">π</text></svg>`;
+const brandMark = `<svg class="brandmark" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><rect x="4" y="4" width="92" height="92" rx="18" class="bm-shape"/><path d="M4 36H96M4 68H96" class="bm-rule"/><path d="M28 4V96" class="bm-margin"/><text x="62" y="72" text-anchor="middle" font-size="58" font-family="STIX Two Text, Georgia, serif" font-weight="700" class="bm-dot">π</text></svg>`;
 // Navigation: see site-map.js (five sections, hubs, one home per tab).
 function header(page) {
   const contentLang = document.documentElement.lang || lang;
