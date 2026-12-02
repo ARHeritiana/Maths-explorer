@@ -1677,3 +1677,23 @@ body:has(#object-stage:empty) :is(.learning, .workbench ~ *, #app ~ footer, main
 .error-claim{color:var(--neg);text-decoration:line-through;text-decoration-thickness:2px;border-left-width:8px;background:var(--neg-soft)}
 .error-alert{margin:12px 0;padding:12px 16px;background:var(--neg-soft);border:2px solid var(--neg);color:var(--ink);font-weight:700}
 .error-alert b{color:var(--neg);font-size:1.3em;margin-right:6px}
+
+/* Chapter tab « Avant de commencer » (prerequisite-start.js): diagnostic questions, summary, reactivation cards. */
+.chapter-start.chapter-before a{background:var(--surface);color:var(--ink)}
+:root[data-theme="nuit"] .chapter-start.chapter-before a{color:var(--ink)}
+.chapter-start.chapter-before a:hover{color:var(--ink)}
+.diag-list,.reactivate-list{list-style:none;padding:0;margin:16px 0}
+.diag-label{margin:0 0 6px;font-weight:700}
+.diag-actions{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 18px}
+.diag-result{border:2px solid var(--line-strong);background:var(--surface);padding:12px 18px;margin:0 0 24px}
+.diag-result ul{list-style:none;padding:0;margin:8px 0}
+.diag-result li{padding:3px 0}
+.diag-result .diag-ok span{color:var(--pos);font-weight:700}
+.diag-result .diag-no span{color:var(--neg);font-weight:700}
+.reactivate-card h3{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.reactivate-flag{font:700 .8rem var(--ui);text-transform:none;letter-spacing:0;padding:2px 8px;color:var(--neg);background:var(--neg-soft);border:1px solid var(--neg)}
+.reactivate-card.is-weak{border-left:6px solid var(--neg)}
+.reactivate-links{margin:10px 0 0;font-weight:700}
+.gen-focus{border:0;padding:0;margin:10px 0}
+.gen-focus legend{font-weight:700;padding:0;margin-bottom:4px}
+.gen-focus-note{margin:4px 0 0;font-size:.9rem}

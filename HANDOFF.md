@@ -1,5 +1,27 @@
 # Handoff
 
+## Prerequisites before each chapter; finding pages again (2 December 2026)
+
+Owner request: starters work on prerequisites; an évaluation diagnostique checks the student's state before the sequence;
+each sequence opens with activities that reactivate earlier and related knowledge (example given: reading the equation of
+a line before tangents); browsing and finding resources must be easier.
+- **Avant de commencer** (`#chapter/<id>/demarrer`, first chapter tab, `site/js/prerequisite-start.js`): one question per
+  prerequisite, checked on the page, a summary (in place / to reactivate / not tested), then one reactivation card per
+  prerequisite (where it is taught, a question to get going, lesson, exercises, laboratory), flagged ones first. Nothing is
+  marked or stored. The Cours tab links to it.
+- The prerequisites come from `content/data/prerequisites.json` (new: `diagnose` generator ids per concept, `reactivate`
+  per profile for chapters that teach no new concept; `analysis.derivative` now requires `geometry.lines`), published by
+  `make site` as `site/js/prerequisite-data.js`, read by `site/js/prerequisite-paths.js`. Every curriculum chapter has
+  prerequisites (`tests/prerequisite-start.test.mjs`). The audit counts are unchanged (41 declared issues before and after).
+- **Starters** (`#automatismes`): with chapters ticked, the series works on their prerequisites by default (any class's
+  generators); a switch keeps the chapters themselves. `buildStarter` takes `ids`; without it nothing changes.
+- **Finding again**: `/` or Ctrl+K opens the search from any page; recents now cover curiosities, experiments, challenges,
+  texts, timelines, foundations and collections, named by their heading; the search page shows recent items and favorites
+  while its box is empty; each hub page lists the pages of its section opened recently.
+- Ported to Matematika in the same round (the copybook chapter page shows « Avant de commencer » as a sheet; no hubs there).
+- Open: questions exist only where a generator converts to a checked item (some concepts, such as powers or loops, have
+  none yet: their card says so); a teacher view of class results would need storage the brief excludes.
+
 ## Audit follow-up and the practice (QCM) programme (28 November 2026)
 
 **Audit of the repository, checked against `main` (54172bb).** Confirmed and fixed here: commit identities (see below),
