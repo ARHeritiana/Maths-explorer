@@ -19,8 +19,10 @@ a line before tangents); browsing and finding resources must be easier.
   texts, timelines, foundations and collections, named by their heading; the search page shows recent items and favorites
   while its box is empty; each hub page lists the pages of its section opened recently.
 - Ported to Matematika in the same round (the copybook chapter page shows « Avant de commencer » as a sheet; no hubs there).
-- Open: questions exist only where a generator converts to a checked item (some concepts, such as powers or loops, have
-  none yet: their card says so); a teacher view of class results would need storage the brief excludes.
+- Entry knowledge (same day, follow-up): `site/js/exercises/templates-entree.js` adds four-choice generators for the four
+  assumed concepts that had none (integer powers, elementary probability, loops, the cosine in a right triangle); every
+  prerequisite of every chapter now has a checked question, and `tests/prerequisite-start.test.mjs` fails if one loses it.
+- Open: a teacher view of class results would need storage the brief excludes.
 
 ## Audit follow-up and the practice (QCM) programme (28 November 2026)
 
