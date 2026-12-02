@@ -1,6 +1,6 @@
 """Browser checks of the four chapter destinations (docs/REDESIGN_PROPOSAL_2026-10-27.md milestone 2).
  - the chapter opens on Cours; there is no numbered rail and no "next step" bar;
- - the four destinations are plain links; the six stage names of the first design resolve to them;
+ - the four destinations are plain links, after the tab « Avant de commencer »; the six stage names of the first design resolve to them;
  - direct links to an idea (cours/<n>) and to an exercise (exercices/<n>) scroll to it;
  - the practice cards link back to the exact idea, not to a generic course page;
  - the documents are reachable in one tap, without visiting another destination;
@@ -26,10 +26,19 @@ with sync_playwright() as p:
     page.on('console', lambda m: errors.append(m.text) if m.type == 'error' else None)
 
     page.goto(f'{BASE}/#chapter/{CHAPTER}'); loaded(page)
-    assert page.locator('.chapter-tabs ul a').count() == 4
+    # the four destinations, preceded by « Avant de commencer » (diagnostic check and reactivation of prerequisites)
+    assert page.locator('.chapter-tabs ul a').count() == 5
+    assert page.locator('.chapter-tabs ul a').first.get_attribute('href').endswith('/demarrer')
+    assert page.locator('.chapter-before a[href$="/demarrer"]').count() == 1, 'the lesson links to the start tab'
     assert page.locator('.chapter-tabs [aria-current="page"]').get_attribute('href').endswith('/cours')
     assert page.locator('.sequence-nav, .sequence-forward').count() == 0, 'no numbered rail or next-step bar'
     assert page.locator('.chapter-tabs li span').count() == 0
+
+    page.goto(f'{BASE}/#chapter/{CHAPTER}/demarrer'); loaded(page)
+    page.wait_for_selector('#diag-list form')
+    assert page.locator('#diag-list .diag-item').count() >= 1 and page.locator('.reactivate-card').count() >= 1
+    page.click('#diag-summary')
+    assert page.locator('#diag-result').is_visible()
 
     for old, new in [('prepare', 'cours'), ('understand', 'cours'), ('experiment', 'manipuler'), ('practice', 'exercices'), ('review', 'exercices'), ('documents', 'documents')]:
         page.goto(f'{BASE}/#chapter/{CHAPTER}/{old}'); loaded(page)
