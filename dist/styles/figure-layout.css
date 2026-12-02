@@ -12,12 +12,12 @@
 .fig-main { min-width: 0; display: grid; gap: 12px; align-content: start; }
 .fig-console[hidden] { display: none; }
 
-/* the figure is a panel: ink frame and solid shadow, like every panel of the site */
-.fig-layout .obj-canvas, .fig-layout .gl-viewport canvas { border: var(--stroke, 3px) solid var(--line-strong); box-shadow: 6px 6px 0 var(--shadow, var(--line-strong)); }
+/* the figure is a panel: framed by a 1 px rule, like every panel of the site */
+.fig-layout .obj-canvas, .fig-layout .gl-viewport canvas { border: var(--stroke, 3px) solid var(--line-strong); box-shadow: none; }
 
 /* ---- the console panel --------------------------------------------------------------------------------------------- */
 .fig-console { min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; background: var(--surface); color: var(--ink);
-  border: var(--stroke, 3px) solid var(--line-strong); box-shadow: 6px 6px 0 var(--shadow, var(--line-strong)); }
+  border: var(--stroke, 3px) solid var(--line-strong); box-shadow: none; }
 .fig-console > * { margin: 0; padding: var(--fig-gap) 16px; min-width: 0; }
 .fig-console > * + * { border-top: 2px solid var(--line); }
 .fig-console > .exhibit-metrics { order: 7; }
@@ -40,7 +40,7 @@
   display: grid; grid-template-columns: repeat(auto-fit, minmax(min(120px, 100%), 1fr)); gap: 0; margin: 0; padding: 0; border: 0; flex: none; align-content: start; }
 .fig-console :is(.exhibit-actions, .act-buttons, .exhibit-subcontrols, .act-controls) > :is(.btn, button) {
   width: 100%; min-width: 0; min-height: 44px; margin: 0; padding: 6px 10px; white-space: normal; text-align: center; justify-content: center;
-  font: 700 0.98rem/1.2 var(--ui); border: 2px solid var(--line-strong); box-shadow: none; transform: none;
+  font: 700 0.98rem/1.2 var(--ui); border: 1px solid var(--line-strong); box-shadow: none; transform: none;
   margin: 0 -2px -2px 0; position: relative; }
 .fig-console :is(.exhibit-actions, .act-buttons, .exhibit-subcontrols, .act-controls) > :is(.btn, button):hover:not([aria-pressed="true"], .is-on, [aria-current], .btn-primary) { transform: none; box-shadow: none; background: var(--sunken); z-index: 1; }
 .fig-console :is(.exhibit-actions, .act-buttons, .exhibit-subcontrols, .act-controls) > :is(.btn, button):focus-visible { z-index: 2; }
@@ -48,23 +48,23 @@
 /* on/off toggles: after the actions, drawn as check boxes (state, not action) */
 .fig-console :is(.exhibit-actions, .act-buttons, .act-controls) > .btn-secondary[data-fig="toggle"] { order: 2; justify-content: flex-start; gap: 10px; text-align: left; background: var(--surface); color: var(--ink); }
 .fig-console .btn-secondary[data-fig]::before { content: none; }
-.fig-console :is(.exhibit-actions, .act-buttons, .act-controls) > .btn-secondary[data-fig="toggle"]::before { content: ""; flex: none; width: 18px; height: 18px; border: 2px solid var(--line-strong); background: var(--surface); }
+.fig-console :is(.exhibit-actions, .act-buttons, .act-controls) > .btn-secondary[data-fig="toggle"]::before { content: ""; flex: none; width: 18px; height: 18px; border: 1px solid var(--line-strong); background: var(--surface); }
 .fig-console :is(.exhibit-actions, .act-buttons, .act-controls) > .btn-secondary[data-fig="toggle"][aria-pressed="true"]::before { content: "\2713"; display: grid; place-items: center; background: var(--ink); color: var(--surface); font-size: 14px; line-height: 1; }
 .fig-console :is(.exhibit-actions, .act-buttons, .act-controls) > .btn-secondary[data-fig="toggle"]:hover { background: var(--sunken); }
 .fig-console :is(.exhibit-actions, .act-buttons, .exhibit-subcontrols, .act-controls) > :is(.btn, button):disabled { color: var(--muted); border-style: solid; background: var(--surface); }
 /* the main action: the one raised red button, on its own row, first */
 .fig-console :is(.exhibit-actions, .act-buttons, .exhibit-subcontrols, .act-controls) > .btn-primary {
   order: -1; grid-column: 1 / -1; min-height: 52px; margin: 0 0 12px; font-size: 1.08rem;
-  border-width: var(--stroke, 3px); box-shadow: 4px 4px 0 var(--shadow, var(--line-strong)); }
-.fig-console :is(.exhibit-actions, .act-buttons, .exhibit-subcontrols, .act-controls) > .btn-primary:hover { background: var(--accent); transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--shadow, var(--line-strong)); }
-.fig-console :is(.exhibit-actions, .act-buttons, .exhibit-subcontrols, .act-controls) > .btn-primary:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--shadow, var(--line-strong)); }
+  border-width: var(--stroke, 3px); box-shadow: none; }
+.fig-console :is(.exhibit-actions, .act-buttons, .exhibit-subcontrols, .act-controls) > .btn-primary:hover { background: var(--ink-2); transform: none; box-shadow: none; }
+.fig-console :is(.exhibit-actions, .act-buttons, .exhibit-subcontrols, .act-controls) > .btn-primary:active { transform: none; box-shadow: none; }
 .fig-console .exhibit-controls > .exhibit-actions { order: -1; }                 /* the actions open the panel */
 .fig-console .exhibit-controls > .exhibit-presets { order: 5; }                 /* examples close it */
 .fig-console .exhibit-controls > :is(.exhibit-subcontrols, .exhibit-actions) { padding: 0; border: 0; }
 
 /* example lists (five buttons or more, or a group marked as presets): rows of one list, left aligned, equal height */
 .fig-console :is(.exhibit-presets, .act-buttons:has(> button:nth-of-type(5)):not(:has(> [data-fig="choice"])), .act-controls:not(:has(.act-field, select, input)):has(> button:nth-of-type(5))) {
-  display: flex; flex-direction: column; gap: 0; border: 2px solid var(--line-strong); }
+  display: flex; flex-direction: column; gap: 0; border: 1px solid var(--line-strong); }
 .fig-console :is(.exhibit-presets, .act-buttons:has(> button:nth-of-type(5)):not(:has(> [data-fig="choice"])), .act-controls:not(:has(.act-field, select, input)):has(> button:nth-of-type(5))) > :is(.btn, button) {
   display: flex; justify-content: flex-start; text-align: left; min-height: 40px; margin: 0; padding: 6px 12px; border: 0; border-radius: 0; box-shadow: none; transform: none; background: var(--surface); color: var(--ink); font: 700 0.95rem/1.25 var(--ui); }
 .fig-console :is(.exhibit-presets, .act-buttons:has(> button:nth-of-type(5)):not(:has(> [data-fig="choice"])), .act-controls:not(:has(.act-field, select, input)):has(> button:nth-of-type(5))) > :is(.btn, button) + :is(.btn, button) { border-top: 1px solid var(--line); }
@@ -73,7 +73,7 @@
 .fig-console .exhibit-presets::before { content: attr(aria-label); display: block; padding: 6px 12px; font-weight: 700; font-size: 0.9rem; color: var(--ink-2); background: var(--sunken); border-bottom: 1px solid var(--line); }
 
 /* the caption under the figure: what it shows now, one fact per line */
-.fig-main > .act-readout { margin: 0; padding: 8px 14px; min-height: 2.9em; background: var(--sun-soft, #fff4b8); color: var(--ink); border: 2px solid var(--line-strong); font-size: 0.98rem; line-height: 1.4; font-variant-numeric: tabular-nums; max-width: min(100%, calc(var(--fig-room) * var(--canvas-aspect, 1.5))); }
+.fig-main > .act-readout { margin: 0; padding: 8px 14px; min-height: 2.9em; background: var(--sunken); color: var(--ink); border: 1px solid var(--line); border-radius: var(--r-sm); font-size: 0.98rem; line-height: 1.4; font-variant-numeric: tabular-nums; max-width: min(100%, calc(var(--fig-room) * var(--canvas-aspect, 1.5))); }
 .fig-main > .act-readout:empty { visibility: hidden; }
 .fig-main .readout-lines { display: flex; flex-wrap: wrap; gap: 2px 18px; margin: 0; padding: 0; list-style: none; }
 .fig-main .readout-lines li:first-child { flex-basis: 100%; font-weight: 700; }
@@ -117,11 +117,11 @@
 .fig-console .fig-transport > .btn-secondary:hover:not([aria-pressed="true"], .is-on, [aria-current]) { background: var(--sunken); transform: none; box-shadow: none; }
 .fig-console .fig-transport > .btn-primary:hover { background: var(--accent); transform: none; box-shadow: none; }
 .fig-console .fig-transport > .btn:active { transform: none; box-shadow: none; }
-.fig-console .fig-transport { box-shadow: 4px 4px 0 var(--shadow, var(--line-strong)); }
+.fig-console .fig-transport { box-shadow: none; }
 .fig-console .fig-transport + .act-field { margin-top: -4px; }
 /* a choice and its action on one line */
 .fig-console .fig-choice { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 8px; flex: none; }
-.fig-console .fig-choice > .btn { min-height: 44px; margin: 0; padding: 6px 14px; border: 2px solid var(--line-strong); box-shadow: none; transform: none; font: 700 0.98rem/1.2 var(--ui); }
+.fig-console .fig-choice > .btn { min-height: 44px; margin: 0; padding: 6px 14px; border: 1px solid var(--line-strong); box-shadow: none; transform: none; font: 700 0.98rem/1.2 var(--ui); }
 .fig-console .fig-choice > .btn:hover:not([aria-pressed="true"], .is-on, [aria-current]) { background: var(--sunken); transform: none; box-shadow: none; }
 .fig-console .fig-choice > .btn[aria-pressed="true"] { background: var(--ink); color: var(--surface); }
 /* order of the figure column: what comes before the figure, the figure, its caption, then plots and notes */
@@ -142,17 +142,17 @@
   .fig-layout .lab2-inline .lab2-card { position: sticky; top: calc(var(--chrome, var(--header, 64px)) + 14px); max-height: calc(100svh - var(--chrome, var(--header, 64px)) - 28px); overflow-y: auto; overscroll-behavior: contain; }
   .fig-layout .lab2-inline .lab2-stage { max-height: calc(var(--fig-room) - 40px); }
 }
-.fig-layout .lab2-inline .lab2-card { border: var(--stroke, 3px) solid var(--line-strong); border-radius: 0; box-shadow: 6px 6px 0 var(--shadow, var(--line-strong)); }
+.fig-layout .lab2-inline .lab2-card { border: 1px solid var(--line); border-radius: var(--r-panel); box-shadow: none; }
 
 /* the laboratory card (gallery and laboratory pages): the same vocabulary as the console */
 .lab2-card .lab2-segments { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(120px, 100%), 1fr)); gap: 0; }
-.lab2-card .lab2-segment { min-height: 44px; margin: 0 -2px -2px 0; padding: 6px 10px; border: 2px solid var(--line-strong); border-radius: 0; background: var(--surface); color: var(--ink); box-shadow: none; transform: none; font: 700 0.98rem/1.2 var(--ui); text-align: center; position: relative; }
+.lab2-card .lab2-segment { min-height: 44px; margin: 0 -2px -2px 0; padding: 6px 10px; border: 1px solid var(--line-strong); border-radius: 0; background: var(--surface); color: var(--ink); box-shadow: none; transform: none; font: 700 0.98rem/1.2 var(--ui); text-align: center; position: relative; }
 .lab2-card .lab2-segment:hover:not([aria-pressed="true"], .is-on, [aria-current]):not(:disabled) { background: var(--sunken); z-index: 1; }
 .lab2-card .lab2-segment.is-on { background: var(--ink); color: var(--surface); border-color: var(--line-strong); }
 .lab2-card .lab2-segment:focus-visible { z-index: 2; }
-.lab2-card .lab2-play, .lab2-card .lab2-stream-toggle { justify-self: stretch; width: 100%; min-height: 52px; background: var(--shape); color: #fff; border: var(--stroke, 3px) solid var(--line-strong); box-shadow: 4px 4px 0 var(--shadow, var(--line-strong)); }
-:root[data-theme="nuit"] .lab2-card :is(.lab2-play, .lab2-stream-toggle) { color: #14130f; }
-.lab2-card .lab2-options { gap: 0; border: 2px solid var(--line-strong); }
+.lab2-card .lab2-play, .lab2-card .lab2-stream-toggle { justify-self: stretch; width: 100%; min-height: 52px; background: var(--ink); color: var(--surface); border: var(--stroke, 3px) solid var(--line-strong); box-shadow: none; }
+:root[data-theme="nuit"] .lab2-card :is(.lab2-play, .lab2-stream-toggle) { color: var(--bg); }
+.lab2-card .lab2-options { gap: 0; border: 1px solid var(--line-strong); }
 .lab2-card .lab2-option { min-height: 44px; margin: 0; border: 0; border-radius: 0; box-shadow: none; transform: none; }
 .lab2-card .lab2-option + .lab2-option { border-top: 1px solid var(--line); }
 .lab2-card .lab2-option[aria-pressed="true"] { background: var(--ink); color: var(--surface); }
@@ -182,7 +182,7 @@
 .fig-console > .mb-controls .mb-actions > .btn + .btn { border-left-width: 0; }
 
 /* laboratory pages: scenes are examples, so one even list; the card stays on screen beside the figure */
-.lab2-card .lab2-scenes { display: flex; flex-direction: column; gap: 0; border: 2px solid var(--line-strong); }
+.lab2-card .lab2-scenes { display: flex; flex-direction: column; gap: 0; border: 1px solid var(--line-strong); }
 .lab2-card .lab2-dot.lab2-scene { width: 100%; min-height: 40px; margin: 0; padding: 6px 12px; border: 0; border-radius: 0; background: var(--surface); color: var(--ink); text-align: left; justify-content: flex-start; display: flex; align-items: center; font: 700 0.95rem/1.25 var(--ui); }
 .lab2-card .lab2-dot.lab2-scene + .lab2-dot.lab2-scene { border-top: 1px solid var(--line); }
 .lab2-card .lab2-dot.lab2-scene:hover:not([aria-pressed="true"], .is-on, [aria-current]) { background: var(--sunken); }
@@ -208,11 +208,11 @@
 /* an inset (data-fig-inset, placed by figure-layout.js): a small map that drives the figure, in its top left corner */
 .fig-main > :is(.obj-stage, .exhibit-stage):has(> [data-fig-inset]) { position: relative; }
 .fig-main [data-fig-inset] { position: absolute; top: 10px; left: 10px; z-index: 1; width: clamp(170px, 22%, 220px); margin: 0; padding: 6px;
-  background: color-mix(in srgb, var(--surface) 88%, transparent); border: 2px solid var(--line-strong); }
+  background: color-mix(in srgb, var(--surface) 88%, transparent); border: 1px solid var(--line-strong); }
 .fig-main [data-fig-inset] svg { width: 100%; }
 
 /* Wythoff: the seven points where every edge is equal, as one list in two columns, its name on top */
-.fig-console #wy-stops { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; border: 2px solid var(--line-strong); }
+.fig-console #wy-stops { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; border: 1px solid var(--line-strong); }
 .fig-console #wy-stops::before { content: attr(aria-label); grid-column: 1 / -1; padding: 5px 10px; font-weight: 700; font-size: 0.88rem; color: var(--ink-2); background: var(--sunken); border-bottom: 1px solid var(--line); }
 .fig-console #wy-stops > button { min-height: 36px; margin: 0; padding: 4px 10px; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; box-shadow: none; transform: none;
   display: flex; align-items: center; justify-content: flex-start; text-align: left; font: 700 0.86rem/1.2 var(--ui); background: var(--surface); color: var(--ink); }

@@ -1,0 +1,273 @@
+/* Design v9 "Seyès" (2 December 2026): the notebook layer, loaded after every other stylesheet (it replaces the comic
+   layer of v8). Tokens are in tokens.css; rules and reasons in docs/DESIGN_V9.md.
+   One memorable element: each page is a sheet of Seyès paper, its title written on the blue ruling beside the red
+   margin. Everything else is quiet: 1 px rules instead of outlines and solid shadows, one ink-filled main action,
+   sentence case everywhere, titles in STIX Two, interface in Atkinson Hyperlegible Next. Nothing moves on its own. */
+
+/* ---- paper and type ------------------------------------------------------------------------------------------------ */
+body { background: var(--bg); font: 1.0625rem/1.6 var(--body); }
+::selection { background: var(--mark); color: var(--ink); }
+mark { background: var(--mark); color: var(--ink); padding: 0 .15em; border-radius: 2px; }
+h1, h2, h3 { font-family: var(--display); font-weight: 600; letter-spacing: -0.005em; text-transform: none; text-shadow: none; }
+h1 { line-height: 1.08; }
+h2 { line-height: 1.2; }
+h3 { line-height: 1.3; }
+:is(.page, .library-page, .chapter-page) h1, .library-heading h1, .lab-heading h1, .chapter-heading h1 { font-size: clamp(1.85rem, 4.2vw, 3rem); margin-bottom: 10px; letter-spacing: -0.01em; }
+.page h2, .library-page h2 { font-size: clamp(1.35rem, 2.4vw, 1.7rem); }
+.brand-name, .foot-brand, .menu-tile strong, .row-title { font-family: var(--display); font-weight: 600; text-transform: none; letter-spacing: 0; }
+/* small labels: sentence case in the text face, never shouted */
+:is(.section-kicker, .kicker, .small-label, .eyebrow, .lab2-sub h3, .go-group > legend, .go-group > summary, .rv-a h3, .pp-phase-tag, .rx-kind) {
+  display: inline-block; font: 700 .875rem/1.3 var(--ui); text-transform: none; letter-spacing: 0; color: var(--muted);
+  background: none; border: 0; padding: 0;
+}
+
+/* ---- header -------------------------------------------------------------------------------------------------------- */
+.topbar { background: var(--surface); border-bottom: 1px solid var(--line); box-shadow: none; }
+.brand-name { font-size: 1.3rem; line-height: 1; color: var(--ink); }
+.brandmark { width: 34px; height: 34px; }
+.brandmark .bm-shape { fill: var(--ink); stroke: none; }
+.brandmark .bm-margin { stroke: var(--margin); stroke-width: 6; }
+.brandmark .bm-rule { stroke: var(--surface); stroke-opacity: .22; stroke-width: 2; }
+.brandmark .bm-dot { fill: var(--surface); stroke: none; }
+.mainnav a { border-radius: 0; color: var(--muted); border: 0; }
+.mainnav a:hover { background: none; color: var(--ink); }
+.mainnav a[aria-current] { background: none; color: var(--ink); box-shadow: none; }
+.mainnav a[aria-current]::after { background: var(--margin); height: 3px; }
+@media (max-width: 960px) {
+  .mainnav { border-top: 1px solid var(--line); }
+  .mainnav a[aria-current] { color: var(--accent); background: none; }
+}
+.language { border: 1px solid var(--line-strong); border-radius: var(--r-sm); }
+.language button[aria-pressed="true"] { background: var(--ink); color: var(--surface); }
+.icon-btn { border-radius: var(--r-sm); border: 0; background: none; box-shadow: none; color: var(--ink-2); }
+.icon-btn:hover { background: var(--sunken); color: var(--ink); }
+.audience-menu summary { border-radius: var(--r-sm); border: 1px solid var(--line-strong); font-weight: 700; }
+.audience-list { border: 1px solid var(--line); border-radius: var(--r-panel); box-shadow: 0 12px 32px var(--shadow); }
+.nav-toggle { border-radius: var(--r-sm); border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); font: 700 1rem var(--ui); box-shadow: none; min-height: 44px; padding: 0 16px; }
+.nav-toggle[aria-expanded="true"] { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+
+.subnav { background: var(--surface); border-bottom: 1px solid var(--line); }
+.subnav a { font-weight: 700; color: var(--muted); }
+.subnav a:hover { color: var(--ink); background: none; }
+.subnav a[aria-current] { color: var(--ink); }
+.subnav a[aria-current]::after { height: 3px; background: var(--margin); }
+.modebar { border-bottom: 1px solid var(--line); }
+
+/* ---- buttons: one ink-filled main action, outlined secondary, flat quiet ------------------------------------------ */
+.btn, .primary, .secondary, .text-button.boxed {
+  border-radius: var(--r-sm); border: 1px solid var(--line-strong); box-shadow: none; transform: none;
+  font: 700 1rem var(--ui); padding: 8px 18px; min-height: 44px;
+  transition: background-color var(--t), border-color var(--t), color var(--t);
+}
+.btn:hover, .primary:hover, .secondary:hover, .btn:active, .primary:active, .secondary:active { transform: none; box-shadow: none; }
+.btn-primary, .primary { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+.btn-primary:hover, .primary:hover { background: var(--ink-2); color: var(--surface); border-color: var(--ink-2); }
+.btn-secondary, .secondary { background: var(--surface); color: var(--ink); border-color: var(--line-strong); }
+.btn-secondary:hover, .secondary:hover { background: var(--sunken); color: var(--ink); border-color: var(--ink); }
+.btn-secondary[aria-pressed="true"], .btn-secondary[aria-pressed="true"]:hover { background: var(--obj2); color: var(--on-sun); border-color: var(--obj2); }
+.btn-quiet, .text-button { border-radius: var(--r-sm); font-weight: 700; }
+.btn:disabled, .primary:disabled, .secondary:disabled { opacity: .55; border-style: solid; }
+.seg, .segmented { border-radius: var(--r-sm); }
+.segmented { border: 1px solid var(--line-strong); box-shadow: none; }
+.seg[aria-pressed="true"] { background: var(--ink); color: var(--surface); }
+
+/* ---- panels: ruled, not shadowed --------------------------------------------------------------------------------- */
+:is(.tool-card, .idea-card, .chapter-tile, .menu-tile, .resume, .group, .rows, .discovery-card, .challenge-card, .pathway-card,
+    .wonder, .home-plate, .related-box, .audience-cards a, .lab2-card, .bank-card, .deck-card, .sheet-card, .entry-card, .story-card,
+    .bio-card, .error-card, .topic-card, .intuition-card, .launch-tile, .review-card, .panel, .card) {
+  border-radius: var(--r-panel); border: 1px solid var(--line); background: var(--surface); box-shadow: none;
+}
+:is(.tool-card, .idea-card, .chapter-tile, .wonder, .discovery-card, .challenge-card, .pathway-card, .audience-cards a, .topic-card, .intuition-card) {
+  transition: border-color var(--t), background-color var(--t);
+}
+:is(.tool-card, .idea-card, .chapter-tile, .wonder, .discovery-card, .challenge-card, .pathway-card, .audience-cards a, .topic-card, .intuition-card):hover {
+  transform: none; box-shadow: none; border-color: var(--line-strong);
+}
+.lab2-card:hover { transform: none; box-shadow: none; }
+.tool-card .discovery-preview, .idea-card .discovery-preview, .chapter-tile .discovery-preview { background: var(--figure); border-bottom: 1px solid var(--line); }
+.entrance .entrance-art .discovery-preview { border-radius: var(--r-panel); border: 1px solid var(--line); box-shadow: none; }
+:root:root:root .discovery-preview[data-preview] { --topic-ink: var(--ink); color: var(--ink); background: var(--figure); }
+.home-result:hover, .menu-tile:hover { background: var(--sunken); }
+.row[data-selected], .lab-link.selected { border-radius: var(--r-sm); outline: 2px solid var(--obj2); outline-offset: -2px; }
+details > summary { cursor: pointer; }
+.group > summary, .teacher-entry summary { font-weight: 700; }
+
+.lab2-kind, .tag, .pill, .level, .chip { background: var(--sunken); color: var(--ink-2); border: 1px solid var(--line); border-radius: var(--r-pill); font-weight: 700; text-transform: none; font-size: .8rem; letter-spacing: 0; }
+.tag.olympiad { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+
+/* ---- forms --------------------------------------------------------------------------------------------------------- */
+input[type="search"], input[type="text"], input[type="number"], input[type="email"], select, textarea {
+  border-radius: var(--r-sm); border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); font-family: var(--ui); font-size: 1rem; min-height: 44px; box-shadow: none;
+}
+input[type="range"], input[type="checkbox"], input[type="radio"] { accent-color: var(--shape); }
+input[type="range"]::-webkit-slider-thumb { border-radius: 50%; }
+input[type="range"]::-moz-range-thumb { border-radius: 50%; }
+:focus-visible { outline: 3px solid var(--obj2); outline-offset: 2px; }
+
+/* ---- feedback: a margin note, words first; js/motion.js adds the teacher's mark --------------------------------- */
+.feedback.success, .success { border: 0; border-left: 4px solid var(--pos); border-radius: 0 var(--r-sm) var(--r-sm) 0; box-shadow: none; }
+.feedback.error, .error { border: 0; border-left: 4px solid var(--neg); border-radius: 0 var(--r-sm) var(--r-sm) 0; box-shadow: none; }
+.burst { position: absolute; z-index: 5; width: 56px; height: 56px; pointer-events: none; }
+.burst path { fill: none; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 160; stroke-dashoffset: 160; animation: mark-draw 380ms ease-out forwards, mark-fade 300ms ease-in 1100ms forwards; }
+@keyframes mark-draw { to { stroke-dashoffset: 0; } }
+@keyframes mark-fade { to { opacity: 0; } }
+
+/* ---- reading -------------------------------------------------------------------------------------------------------- */
+:is(.lesson-body, .chapter-body, .reading, .story-body, .bio-body, .prose, article.lesson, .guide-body, .study-guide) {
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-panel); box-shadow: none; padding: clamp(16px, 3vw, 32px);
+}
+.formula, .math, .katex { font-family: var(--math); }
+table { border-collapse: collapse; }
+th, td { border-color: var(--line); }
+.figure-stage, .lab-stage, .stage, .exhibit-stage { background: var(--figure); }
+.home-plate { border-radius: var(--r-panel); border-width: 1px; box-shadow: none; }
+
+/* ---- footer -------------------------------------------------------------------------------------------------------- */
+footer { background: var(--surface); color: var(--muted); border-top: 1px solid var(--line); }
+footer a { color: var(--ink); }
+
+/* ---- the sheet: each page is a page of a Seyès notebook ----------------------------------------------------------
+   Blue ruling (thin every 8 px, stronger every 32 px) under the title only, fading out; the red margin runs down the
+   whole sheet. The content keeps its own column to the right of the margin. */
+#app > :is(.page, .library-page, .chapter-page):not(.home-simple) {
+  --margin-x: clamp(14px, 4vw, 56px);
+  position: relative;
+  width: min(var(--page-w), calc(100% - 48px)); margin: 28px auto 48px;
+  padding: clamp(24px, 4vw, 48px) clamp(16px, 3vw, 40px) clamp(24px, 3vw, 40px) calc(var(--margin-x) + clamp(14px, 2.4vw, 32px));
+  background-color: var(--surface);
+  background-image:
+    linear-gradient(to right, transparent calc(var(--margin-x) - 1px), var(--margin) calc(var(--margin-x) - 1px), var(--margin) calc(var(--margin-x) + 1px), transparent calc(var(--margin-x) + 1px)),
+    linear-gradient(to bottom, transparent 24px, var(--surface) 180px),
+    repeating-linear-gradient(to bottom, transparent 0 31px, var(--rule-strong) 31px 32px),
+    repeating-linear-gradient(to bottom, transparent 0 7px, var(--rule) 7px 8px);
+  background-size: 100% 100%, 100% 200px, 100% 200px, 100% 200px;
+  background-repeat: no-repeat;
+  border: 1px solid var(--line); border-radius: 4px; box-shadow: 0 1px 2px var(--shadow), 0 18px 40px -24px var(--shadow);
+}
+@media (max-width: 640px) {
+  #app > :is(.page, .library-page, .chapter-page):not(.home-simple) {
+    --margin-x: 12px;
+    width: 100%; margin: 0 0 24px; border-width: 0 0 1px; border-radius: 0; box-shadow: none;
+    padding: 20px 16px 24px 28px;
+  }
+}
+#app > :is(.page, .library-page, .chapter-page):not(.home-simple) :is(.reading, .lesson-body, .chapter-body, .story-body, .bio-body, .prose) { border: 0; box-shadow: none; padding: 0; background: none; }
+
+/* ---- chapter page ---------------------------------------------------------------------------------------------------- */
+.chapter-heading { margin: 0 0 20px; }
+.chapter-heading .breadcrumb { font-weight: 700; font-size: .95rem; }
+.chapter-heading .breadcrumb a { color: var(--accent); text-decoration-thickness: 1px; }
+.chapter-heading h1 { max-width: 24ch; margin: 2px 0 0; }
+/* the sections of a chapter: one row of tabs that scrolls sideways on a phone, never a wrapped heap */
+.chapter-tabs, .chapter-tabs ul { display: flex; flex-wrap: nowrap; }
+.chapter-tabs { align-items: flex-end; gap: 0 16px; margin: 0 0 28px; border-bottom: 1px solid var(--line); }
+.chapter-tabs ul { gap: 0; overflow-x: auto; scrollbar-width: none; flex: 1 1 auto; min-width: 0; width: auto; }
+.chapter-tabs ul::-webkit-scrollbar { display: none; }
+.chapter-tabs li { flex: none; }
+.chapter-tabs li a, .chapter-tabs ul a {
+  display: inline-flex; align-items: center; min-height: 48px; padding: 0 14px; margin-bottom: -1px; white-space: nowrap;
+  font: 700 1rem var(--ui); color: var(--muted); background: none; border: 0; border-bottom: 3px solid transparent; border-radius: 0;
+}
+.chapter-tabs li:first-child a { padding-left: 0; }
+.chapter-tabs li a:hover { color: var(--ink); }
+.chapter-tabs li a[aria-current] { color: var(--ink); background: none; border-bottom-color: var(--margin); }
+.chapter-tabs .chapter-slides { flex: none; margin: 0 0 8px auto; display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px;
+  border: 1px solid var(--line-strong); border-radius: var(--r-sm); color: var(--ink); font-weight: 700; font-size: .95rem; text-decoration: none; }
+.chapter-tabs .chapter-slides:hover { background: var(--sunken); border-color: var(--ink); }
+@media (max-width: 720px) {
+  .chapter-tabs { flex-direction: column-reverse; align-items: stretch; }
+  .chapter-tabs .chapter-slides { align-self: flex-start; margin: 0 0 12px; }
+  /* the tab row bleeds to the sheet's right edge so the scroll reads as a scroll */
+  .chapter-tabs ul { margin-right: -16px; padding-right: 16px; }
+}
+/* the one suggestion that opens a tab: a margin note, not a banner */
+.chapter-start, .sequence-page .chapter-start { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 10px;
+  max-width: 52rem; margin: 0 0 32px; padding: 0; border: 0; background: none; font-size: 1rem; }
+.chapter-start a {
+  display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 12px 14px 12px 16px;
+  font: 700 1rem/1.35 var(--ui); color: var(--ink); text-decoration: none;
+  background: var(--sunken); border: 1px solid var(--line); border-left: 4px solid var(--obj2); border-radius: 0 var(--r-sm) var(--r-sm) 0;
+  box-shadow: none; transform: none;
+}
+.chapter-start a:hover { background: var(--surface); border-color: var(--line-strong); border-left-color: var(--obj2); color: var(--ink); transform: none; box-shadow: none; }
+.chapter-start a > span:first-child { flex: 1; min-width: 0; }
+.chapter-start a > span:last-child { flex: none; font-size: 1.5rem; line-height: 1; color: var(--obj2); }
+.chapter-start a small { display: block; margin-top: 2px; font-weight: 400; color: var(--muted); font-size: .9rem; }
+:root[data-theme="nuit"] .chapter-start a { color: var(--ink); }
+.sequence-objectives section, .sequence-card { border: 1px solid var(--line); border-radius: var(--r-panel); box-shadow: none; background: var(--surface); }
+.sequence-objectives h3, .sequence-card > h3 { font-family: var(--display); font-weight: 600; text-transform: none; letter-spacing: 0; font-size: 1.3rem; }
+.sequence-number { display: inline-grid; place-items: center; min-width: 1.7em; height: 1.7em; margin-right: .35em; background: none; color: var(--accent);
+  border: 1.5px solid var(--accent); border-radius: 50%; font: 600 .85em var(--display); vertical-align: .1em; }
+.sequence-example { border: 1px solid var(--line); border-left: 4px solid var(--obj2); border-radius: 0 var(--r-sm) var(--r-sm) 0; background: var(--surface); box-shadow: none; }
+.sequence-warning { border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 0 var(--r-sm) var(--r-sm) 0; background: var(--accent-soft); box-shadow: none; }
+.sequence-example h4, .sequence-warning h4 { display: block; font: 700 .95rem var(--ui); text-transform: none; letter-spacing: 0; margin-bottom: 8px; }
+.sequence-example h4 { color: var(--obj2); }
+.sequence-warning h4 { color: var(--accent); }
+.sequence-figure { border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--figure); }
+.chapter-next a { font-weight: 700; }
+
+/* ---- home ------------------------------------------------------------------------------------------------------------ */
+h1 .home-highlight, .home-highlight { color: inherit; text-shadow: none; }
+.opening-text { font-size: 1.1rem; color: var(--ink-2); font-weight: 400; }
+.home-simple .study-entry, .home-simple .visitor-doors, .home-simple .audience-choice, .home-simple .secondary-entry, .home-simple .teacher-entry {
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-panel); box-shadow: none; padding: clamp(18px, 3vw, 30px);
+}
+.home-simple .finder label { font: 700 .95rem var(--ui); text-transform: none; letter-spacing: 0; background: none; border: 0; padding: 0; margin-bottom: 8px; }
+.home-simple .finder select, .home-simple .finder input { min-height: 52px; font-size: 1.05rem; box-shadow: none; }
+.home-simple .list-heading { border-bottom: 1px solid var(--line); }
+.home-simple .list-heading h3 { font: 600 1.25rem var(--display); text-transform: none; }
+.home-simple .chapter-list a, .home-simple .chapter-list .home-result { border-bottom: 1px solid var(--line); min-height: 56px; }
+.home-simple .chapter-list .chapter-number { font: 600 1.15rem var(--display); color: var(--accent); }
+.home-simple .chapter-list .arrow { font: 400 1.2rem var(--ui); color: var(--muted); }
+#home-resume, .home-resume { border: 1px solid var(--line); border-left: 4px solid var(--obj2); border-radius: 0 var(--r-sm) var(--r-sm) 0; background: var(--surface); color: var(--ink); padding: 10px 14px; margin: 16px 0 0; box-shadow: none; font-weight: 700; }
+#home-resume a, .home-resume a { color: var(--obj2); }
+.home-simple .door-list { border-top: 1px solid var(--line); }
+.home-simple .door-list a { border-bottom: 1px solid var(--line); }
+.home-simple .door-list a b { font: 600 1.2rem var(--display); text-transform: none; color: var(--ink); }
+.home-simple .audience-cards a { border-width: 1px; }
+.home-simple .audience-cards a b { font: 600 clamp(1.4rem, 2.4vw, 1.9rem) var(--display); text-transform: none; }
+.home-simple .audience-cards a[data-set-entry] { background: var(--surface); color: var(--ink); }
+.home-simple .audience-cards a[data-set-entry="student"] { border-left: 4px solid var(--obj2); }
+.home-simple .audience-cards a[data-set-entry="teacher"] { border-left: 4px solid var(--margin); }
+
+/* ---- hubs, home doors, class picker (browse.css keeps the layout) ------------------------------------------------- */
+:is(.hub-card, .home-card, .home-door, .class-pick, .door-cta, .res-rail .pw-pick, .recent-strip a, .rs-again a) { border-radius: var(--r-panel); }
+:is(.class-pick, .door-cta, .res-rail .pw-pick, .recent-strip a, .rs-again a) { border-radius: var(--r-sm); border-color: var(--line-strong); }
+.hub-card:hover, .home-card:hover, .hub-card:focus-visible, .home-card:focus-visible { background: var(--surface); border-color: var(--line-strong); }
+.hub-card > .icon, .home-card > .icon { color: var(--accent); }
+.hub-card-arrow { font: 400 1.5rem var(--ui); color: var(--muted); }
+.home-door-teacher { background: var(--surface); color: var(--ink); border-left: 4px solid var(--margin); }
+.class-pick { background: var(--surface); font: 700 1rem/1.25 var(--ui); overflow-wrap: anywhere; hyphens: auto; }
+.class-list { grid-template-columns: repeat(auto-fill, minmax(min(100%, 168px), 1fr)); }
+.home-simple .quiet-figure .home-plate { border: 1px solid var(--line); }
+/* the home opening is written on the ruling too, beside the margin */
+.home-simple .opening { position: relative; max-width: none; padding: 28px 16px 20px 40px;
+  background-image:
+    linear-gradient(to right, transparent 19px, var(--margin) 19px, var(--margin) 21px, transparent 21px),
+    repeating-linear-gradient(to bottom, transparent 0 31px, var(--rule-strong) 31px 32px),
+    repeating-linear-gradient(to bottom, transparent 0 7px, var(--rule) 7px 8px);
+  background-color: var(--surface); border: 1px solid var(--line); border-radius: 4px; }
+.home-simple .greeting { color: var(--muted); }
+.home-simple .greeting span:first-child { color: var(--accent); }
+.class-pick:hover, .class-pick:focus-visible { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+.res-rail .pw-pick[aria-pressed="true"] { background: var(--ink); color: var(--surface); border-color: var(--ink); box-shadow: none; }
+.res-layout .chapter-row { border-bottom: 1px solid var(--line); border-radius: 0; }
+.res-layout .chapter-row:hover, .res-layout .chapter-row:focus-visible { background: var(--sunken); }
+.res-layout .chapter-grid { border-top: 1px solid var(--line); }
+.subnav .subnav-up { border-right: 1px solid var(--line); }
+
+.lp-tile { border: 1px solid var(--line); border-radius: var(--r-panel); box-shadow: none; }
+.lp-tile:hover { border-color: var(--line-strong); transform: none; box-shadow: none; }
+.variation { border: 1px solid var(--line); border-left: 4px solid var(--obj2); border-radius: 0 var(--r-sm) var(--r-sm) 0; background: var(--sunken); }
+
+/* night: the main action is a light sheet on dark paper */
+:root[data-theme="nuit"] :is(.btn-primary, .primary), :root[data-theme="nuit"] :is(.btn-primary, .primary):hover { color: var(--bg); }
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.tool-card, .idea-card, .chapter-tile, .wonder, .discovery-card, .challenge-card, .pathway-card, .audience-cards a, .topic-card, .intuition-card) { transition: none; }
+  .burst { display: none; }
+}
+@media print {
+  body { background: #ffffff; }
+  #app > :is(.page, .library-page, .chapter-page) { background: none !important; border: 0 !important; box-shadow: none !important; width: auto !important; margin: 0 !important; padding: 0 !important; }
+}

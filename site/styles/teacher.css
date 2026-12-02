@@ -94,7 +94,7 @@ a.lp-tile:focus-visible,.lp-block:focus-visible,.lp-build:focus-visible{outline:
 .lp-tile.is-unavailable{border-style:dashed;border-color:var(--line-strong);background:var(--sunken)}
 .lp-tile.is-unavailable .lp-n,.lp-tile.is-unavailable .lp-title{color:var(--muted)}
 /* Ma séance: one row when it fits (the blocks scroll sideways when long); the total and the link wrap below otherwise */
-.teacher-page .lp-seance{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin:0 0 16px;padding:8px 12px;border:2px solid var(--line-strong);background:var(--surface)}
+.teacher-page .lp-seance{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin:0 0 16px;padding:8px 12px;border:1px solid var(--line-strong);background:var(--surface)}
 .teacher-page .lp-seance h2{margin:0;flex:none;font-size:1.1rem}
 .lp-blocks{list-style:none;margin:0;padding:0;display:flex;flex-wrap:nowrap;gap:8px;flex:1 1 0;min-width:0;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin}
 .lp-blocks li{flex:none}

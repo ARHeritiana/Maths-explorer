@@ -38,7 +38,7 @@
 .history-viewport{cursor:grab}.history-viewport a{cursor:pointer}.history-viewport.is-dragging{cursor:grabbing;user-select:none}
 .history-atlas{position:relative;width:var(--atlas-width);height:var(--atlas-height);min-height:280px;background:var(--surface)}
 .history-era-bands{position:sticky;top:0;height:3.75rem;z-index:1;background:var(--surface);border-bottom:1px solid var(--line)}
-.history-era-bands>div{position:absolute;height:3.75rem;border-left:2px solid var(--line-strong);padding:.5rem 1rem;overflow:hidden;background:var(--bg)}
+.history-era-bands>div{position:absolute;height:3.75rem;border-left:1px solid var(--line-strong);padding:.5rem 1rem;overflow:hidden;background:var(--bg)}
 .history-era-bands strong{display:block;font-family:var(--display);font-size:1.15rem}
 .history-era-bands span{display:block;font-size:.75rem;color:var(--muted)}
 .history-ruler{position:sticky;top:3.75rem;height:2.25rem;z-index:1;background:var(--surface);border-bottom:1px solid var(--line-strong)}

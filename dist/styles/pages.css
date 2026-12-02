@@ -503,7 +503,7 @@ p > .lab-jump { display: inline-flex; margin-top: 0; }
 .pack-page { max-width: var(--page-w); }
 .pack-heading p { max-width: 62ch; color: var(--ink-2); }
 .pack-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 24px; align-items: start; }
-.pack-step { border-top: 2px solid var(--line-strong); padding-top: 14px; }
+.pack-step { border-top: 1px solid var(--line-strong); padding-top: 14px; }
 .pack-step h2 { font-size: 1.1rem; margin: 0 0 12px; }
 .pack-courses, .pack-langs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
 .pack-pill { position: relative; }
@@ -707,12 +707,12 @@ details.source-course[open] { padding-bottom: 16px; }
 .cl-grid { display: grid; gap: 6px; }
 .cl-horses { grid-template-columns: repeat(5, minmax(0, 1fr)); max-width: 420px; }
 /* The horses' field: a free board; tokens sit in cells (--c, --r) and follow the pointer while dragged. */
-.cl-arena { position: relative; max-width: 440px; aspect-ratio: 8 / 7; border: 2px solid var(--line-strong); border-radius: var(--r-sm); background-color: var(--sunken); background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: 12.5% 14.2857%; }
+.cl-arena { position: relative; max-width: 440px; aspect-ratio: 8 / 7; border: 1px solid var(--line-strong); border-radius: var(--r-sm); background-color: var(--sunken); background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: 12.5% 14.2857%; }
 .cl-arena .cl-tok { position: absolute; left: calc(var(--c, 0) * 12.5%); top: calc(var(--r, 0) * 14.2857%); width: calc(12.5% - 4px); height: calc(14.2857% - 4px); min-width: 0; min-height: 0; margin: 2px; padding: 0; touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab; box-sizing: border-box; }
 .cl-arena .cl-tok.dragging { z-index: 5; cursor: grabbing; box-shadow: 0 8px 18px -8px rgba(0, 0, 0, .5); transform: scale(1.12); }
 @media (prefers-reduced-motion: no-preference) { .cl-arena .cl-tok:not(.dragging) { transition: left .22s cubic-bezier(.2,.8,.3,1), top .22s cubic-bezier(.2,.8,.3,1), background-color var(--t), border-color var(--t); } }
 .cl-eggs { grid-template-columns: repeat(auto-fill, minmax(46px, 1fr)); }
-.cl-tok { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; min-height: 48px; min-width: 48px; padding: 4px 8px; border: 2px solid var(--line-strong); border-radius: var(--r-sm); background: var(--surface); color: var(--ink); font: 700 1.05rem var(--body); cursor: pointer; transition: background-color var(--t), border-color var(--t); }
+.cl-tok { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; min-height: 48px; min-width: 48px; padding: 4px 8px; border: 1px solid var(--line-strong); border-radius: var(--r-sm); background: var(--surface); color: var(--ink); font: 700 1.05rem var(--body); cursor: pointer; transition: background-color var(--t), border-color var(--t); }
 .cl-tok small { font: 500 0.75rem var(--body); color: var(--ink-2); }
 .cl-tok[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); }
 .cl-tok[data-rank]:not([data-rank=""])::after { content: attr(data-rank); font: 700 0.75rem var(--body); color: var(--accent); }
@@ -951,7 +951,7 @@ details.source-course[open] { padding-bottom: 16px; }
 .ph-swatch:first-child { margin-inline-start:0; }
 /* braess challenge: the route cards under the town, one per route, the selected one pressed in */
 .braess-routes { display:grid; grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr)); gap:8px; }
-.braess-route { display:block; width:100%; min-height:56px; text-align:left; line-height:1.35; font-variant-numeric:tabular-nums; border:2px solid var(--line-strong); background:var(--surface); padding:6px 10px; }
+.braess-route { display:block; width:100%; min-height:56px; text-align:left; line-height:1.35; font-variant-numeric:tabular-nums; border:1px solid var(--line-strong); background:var(--surface); padding:6px 10px; }
 .braess-route-name { display:block; }
 .braess-route[aria-pressed="true"] { outline:3px solid var(--object-ink); outline-offset:2px; }
 .exhibit-metrics, .exhibit-plot { width:100%; max-width:min(100%, 880px, calc(64svh * var(--canvas-aspect, 1.5))); margin-inline:auto; box-sizing:border-box; }
@@ -1149,7 +1149,7 @@ details.source-course[open] { padding-bottom: 16px; }
 
 /* Four colour exhibit (gallery/gallery-four-colour.js): the colour palette. */
 .fc-palette { display: flex; flex-wrap: wrap; gap: 6px; flex-basis: 100%; }
-.fc-swatch { display: grid; place-items: center; width: 44px; height: 44px; border: 2px solid var(--line-strong); border-radius: 50%; background: color-mix(in srgb, var(--fc, var(--surface)) 62%, var(--surface)); color: var(--ink); font-weight: 700; }
+.fc-swatch { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--line-strong); border-radius: 50%; background: color-mix(in srgb, var(--fc, var(--surface)) 62%, var(--surface)); color: var(--ink); font-weight: 700; }
 .fc-swatch[aria-pressed="true"] { border-color: var(--ink); box-shadow: 0 0 0 3px var(--accent-soft); }
 .fc-erase { --fc: var(--surface); }
 .fc-example { flex-basis: 100%; display: grid; gap: 6px; min-width: 0; }
@@ -1292,7 +1292,7 @@ details.source-course[open] { padding-bottom: 16px; }
 
 
 /* ====================================================================================================================
-   Design v7 "Bac à sable" (15 November 2026), kept as the base the v8 comic layer (styles/comic.css, docs/DESIGN_V8.md) restyles. A mathematical playground: cream paper, plum ink, rounded shapes with
+   Design v7 "Bac à sable" (15 November 2026), kept as the base the v9 notebook layer (styles/notebook.css, docs/DESIGN_V9.md) restyles. A mathematical playground: cream paper, plum ink, rounded shapes with
    2 px ink outlines, pill buttons, no shadow, no gradient. Type: Bricolage Grotesque for headings, Atkinson Hyperlegible
    for text and interface (kept for low vision), STIX Two for mathematics. Tokens are in explorer.css; rationale in
    docs/DESIGN_V7.md. Data colours (--c1..--c8) stay: graph colourings need them.
@@ -1488,7 +1488,7 @@ input[type="range"]::-moz-range-thumb { background: var(--shape); border-color: 
 .res-layout .chapter-tile { transition: transform var(--t), border-color var(--t); }
 .res-layout .chapter-tile:hover { transform: translateY(-2px); }
 .res-layout .course-group + .course-group { margin-top: 28px; }
-.res-extra { margin-top: 32px; padding-top: 20px; border-top: 2px solid var(--line-strong); }
+.res-extra { margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--line-strong); }
 .res-extra-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
 .res-extra-head h3 { margin: 0; }
 .res-bank-cta { display: inline-flex; align-items: center; gap: 8px; }
@@ -1551,9 +1551,9 @@ input[type="range"]::-moz-range-thumb { background: var(--shape); border-color: 
 .bank-hint > summary { color: var(--ink-2); }
 .bank-sol > summary { color: var(--accent); }
 .bank-hint[open] > summary, .bank-sol[open] > summary { background: var(--sunken); }
-.bank-hint > div, .bank-sol > div { margin-top: 6px; padding: 10px 14px; border-left: 3px solid var(--line-strong); background: var(--sunken); line-height: 1.6; overflow-x: auto; }
+.bank-hint > div, .bank-sol > div { margin-top: 6px; padding: 10px 14px; border-left: 1px solid var(--line-strong); background: var(--sunken); line-height: 1.6; overflow-x: auto; }
 .bank-sol > div { border-left-color: var(--accent); }
-.bank-quick { margin-top: 36px; padding-top: 20px; border-top: 2px solid var(--line-strong); }
+.bank-quick { margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--line-strong); }
 .bank-section-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
 .bank-section-head h2 { margin: 0; }
 .bank-quick-list { columns: 2 420px; column-gap: 40px; display: block; }
@@ -1607,7 +1607,7 @@ input[type="range"]::-moz-range-thumb { background: var(--shape); border-color: 
 .bank-sections a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 16px; border: 1.5px solid var(--line-strong); color: var(--ink); text-decoration: none; font-weight: 700; }
 .bank-sections a[aria-current="page"] { background: var(--accent-soft); border-color: var(--accent); }
 .bank-sections small { color: var(--muted); }
-.bank-annals { margin-top: 28px; border-top: 2px solid var(--line-strong); }
+.bank-annals { margin-top: 28px; border-top: 1px solid var(--line-strong); }
 .bank-annals > summary { min-height: 44px; padding-block: 12px; cursor: pointer; font-weight: 800; }
 .annal-filters { grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr)); align-items: end; }
 .annal-filters label:first-child { grid-column: 1 / -1; }
@@ -1627,7 +1627,7 @@ input[type="range"]::-moz-range-thumb { background: var(--shape); border-color: 
 .annal-code { max-width: 100%; min-width: 0; overflow-x: auto; padding: 12px 16px; background: var(--sunken); color: var(--ink); text-align: left; white-space: pre; tab-size: 4; font: 0.9rem/1.65 ui-monospace, Consolas, monospace; }
 .annal-code code { font: inherit; white-space: inherit; }
 .annal-code-line::before { content: attr(data-line); display: inline-block; width: 3ch; margin-right: 2ch; color: var(--muted); text-align: right; user-select: none; }
-.annal-algorithm { max-width: 100%; overflow-x: auto; margin-block: 1rem; padding: 12px 16px; border-left: 3px solid var(--line-strong); background: var(--sunken); color: var(--ink); text-align: left; font: 0.9rem/1.65 ui-monospace, Consolas, monospace; }
+.annal-algorithm { max-width: 100%; overflow-x: auto; margin-block: 1rem; padding: 12px 16px; border-left: 1px solid var(--line-strong); background: var(--sunken); color: var(--ink); text-align: left; font: 0.9rem/1.65 ui-monospace, Consolas, monospace; }
 .annal-algorithm p { margin: 0; white-space: pre; }
 .annal-algorithm code { font: inherit; }
 @media print {
@@ -1679,13 +1679,10 @@ body:has(#object-stage:empty) :is(.learning, .workbench ~ *, #app ~ footer, main
 .error-alert b{color:var(--neg);font-size:1.3em;margin-right:6px}
 
 /* Chapter tab « Avant de commencer » (prerequisite-start.js): diagnostic questions, summary, reactivation cards. */
-.chapter-start.chapter-before a{background:var(--surface);color:var(--ink)}
-:root[data-theme="nuit"] .chapter-start.chapter-before a{color:var(--ink)}
-.chapter-start.chapter-before a:hover{color:var(--ink)}
 .diag-list,.reactivate-list{list-style:none;padding:0;margin:16px 0}
 .diag-label{margin:0 0 6px;font-weight:700}
 .diag-actions{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 18px}
-.diag-result{border:2px solid var(--line-strong);background:var(--surface);padding:12px 18px;margin:0 0 24px}
+.diag-result{border:1px solid var(--line-strong);background:var(--surface);padding:12px 18px;margin:0 0 24px}
 .diag-result ul{list-style:none;padding:0;margin:8px 0}
 .diag-result li{padding:3px 0}
 .diag-result .diag-ok span{color:var(--pos);font-weight:700}

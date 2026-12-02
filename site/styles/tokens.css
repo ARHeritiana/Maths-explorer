@@ -1,18 +1,15 @@
 /* Tokens of the site: fonts, colours of both themes (Jour, Nuit) and shapes, the one source of the look. Imported by
    explorer.css (the site) and by the standalone pages (foundation lessons, documents); the slide player keeps its own
    copy in site/slides/player.css. Font files are relative to this folder. */
-/* Maths Explorer, design v8 "Bande dessinée". See docs/DESIGN_V8.md.
-   Every page is a comic page: halftone yellow paper, white panels with thick ink outlines and solid offset shadows,
-   titles in Impact (Anton when Impact is missing), lettering in Comic Neue, mathematics in STIX Two. Red is the studied
-   object, blue the second object; a starburst only marks an event (right answer, error, limit case). Motion is limited
-   to short state changes and is removed under reduced motion. */
+/* Maths Explorer, design v9 "Seyès" (2 December 2026). See docs/DESIGN_V9.md.
+   The site is a French school notebook: white paper, blue-black ink, the red margin of the Seyès ruling as the one
+   accent (the studied object), the second object in fountain-pen blue. Text and interface in Atkinson Hyperlegible Next
+   (made for legibility, sentence case), titles and mathematics in STIX Two. Panels are ruled, not shadowed. */
 
-@font-face { font-family: "Comic Neue"; font-weight: 400; font-display: swap; src: url(../fonts/comic-neue-latin-400-normal.woff2) format("woff2"); }
-@font-face { font-family: "Comic Neue"; font-weight: 700; font-display: swap; src: url(../fonts/comic-neue-latin-700-normal.woff2) format("woff2"); }
-@font-face { font-family: "Comic Neue"; font-style: italic; font-weight: 400; font-display: swap; src: url(../fonts/comic-neue-latin-400-italic.woff2) format("woff2"); }
-@font-face { font-family: "Comic Neue"; font-style: italic; font-weight: 700; font-display: swap; src: url(../fonts/comic-neue-latin-700-italic.woff2) format("woff2"); }
-@font-face { font-family: "Anton"; font-weight: 400; font-display: swap; src: url(../fonts/anton-latin-400-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-@font-face { font-family: "Anton"; font-weight: 400; font-display: swap; src: url(../fonts/anton-latin-ext-400-normal.woff2) format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Atkinson Hyperlegible Next"; font-weight: 400; font-display: swap; src: url(../fonts/atkinson-hyperlegible-next-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: "Atkinson Hyperlegible Next"; font-weight: 700; font-display: swap; src: url(../fonts/atkinson-hyperlegible-next-latin-700-normal.woff2) format("woff2"); }
+@font-face { font-family: "Atkinson Hyperlegible Next"; font-style: italic; font-weight: 400; font-display: swap; src: url(../fonts/atkinson-hyperlegible-next-latin-400-italic.woff2) format("woff2"); }
+@font-face { font-family: "Atkinson Hyperlegible Next"; font-style: italic; font-weight: 700; font-display: swap; src: url(../fonts/atkinson-hyperlegible-next-latin-700-italic.woff2) format("woff2"); }
 @font-face { font-family: "STIX Two Text"; font-style: italic; font-weight: 400; font-display: swap; src: url(../fonts/stix-two-text-latin-400-italic.woff2) format("woff2"); }
 @font-face { font-family: "STIX Two Text"; font-weight: 600; font-display: swap; src: url(../fonts/stix-two-text-latin-600-normal.woff2) format("woff2"); }
 @font-face { font-family: "STIX Two Text"; font-weight: 700; font-display: swap; src: url(../fonts/stix-two-text-latin-700-normal.woff2) format("woff2"); }
@@ -20,37 +17,39 @@
 /* ------------------------------------------------------------------ tokens */
 :root, :root[data-theme="jour"] {
   color-scheme: light;
-  --bg: #ffe14d; --surface: #ffffff; --sunken: #fff6c2;
-  --ink: #111111; --ink-2: #2b2b2b; --muted: #3d3d3d;
-  --line: #b9a640; --line-strong: #111111; --grid: #f1e39a;
-  --accent: #b3101d; --accent-ink: #ffffff; --accent-soft: #ffe1e3;
-  --shape: #e11d2e; --sun: #1d4ed8; --on-sun: #ffffff; --figure: #ffffff;
-  --obj2: #1d4ed8; --obj3: #6b6b6b;
-  --pos: #0a6b34; --pos-soft: #dcf5e5; --neg: #9b0d4f; --neg-soft: #fde3ee;
-  --mark: #a8d4ff;
-  --dots: rgba(225, 29, 46, 0.13); --shadow: #111111;
+  --bg: #f4f6fa; --surface: #ffffff; --sunken: #eef1f7;
+  --ink: #16213e; --ink-2: #2d3954; --muted: #515c75;
+  --line: #d6dcea; --line-strong: #8792ad; --grid: #dbe3f3;
+  --accent: #c0182f; --accent-ink: #ffffff; --accent-soft: #fdebed;
+  --shape: #d92a3c; --sun: #2350c4; --on-sun: #ffffff; --figure: #ffffff;
+  --obj2: #2350c4; --obj3: #6b7287;
+  --pos: #0a6b3a; --pos-soft: #e1f4e8; --neg: #a3124d; --neg-soft: #fbe6ee;
+  --mark: #fff0a8;
+  --rule: #e1e8f6; --rule-strong: #c4d2ee; --margin: #e2475a;
+  --dots: transparent; --shadow: rgba(22, 33, 62, .08);
   --c1: #2563eb; --c2: #e8710a; --c3: #0f9d58; --c4: #c2185b; --c5: #7b1fa2; --c6: #00838f; --c7: #b8860b; --c8: #d84315;   /* data colours (graph colourings, series); not part of the interface palette */
 }
 :root[data-theme="nuit"] {
   color-scheme: dark;
-  --bg: #14130f; --surface: #23211a; --sunken: #2e2b22;
-  --ink: #fff7d6; --ink-2: #eadfb8; --muted: #d2c69d;
-  --line: #4a4535; --line-strong: #fff7d6; --grid: #26241c;
-  --accent: #ff7a83; --accent-ink: #14130f; --accent-soft: #3a1a1c;
-  --shape: #ff4d5a; --sun: #ffe14d; --on-sun: #14130f; --figure: #1b1a14;
-  --obj2: #8fb0ff; --obj3: #b8ad8a;
-  --pos: #5fd68f; --pos-soft: #163322; --neg: #ff8fb7; --neg-soft: #3a1828;
-  --mark: #5a4a00;
-  --dots: rgba(255, 225, 77, 0.07); --shadow: #000000;
+  --bg: #0f1626; --surface: #172033; --sunken: #1e2a40;
+  --ink: #e9edf6; --ink-2: #c9d1e3; --muted: #a3aec6;
+  --line: #2b3854; --line-strong: #5d6c8f; --grid: #22304b;
+  --accent: #ff7d8b; --accent-ink: #0f1626; --accent-soft: #3a1d29;
+  --shape: #ff5c6e; --sun: #8fb0ff; --on-sun: #0f1626; --figure: #131c2d;
+  --obj2: #8fb0ff; --obj3: #9aa4bb;
+  --pos: #6bd69a; --pos-soft: #15301f; --neg: #ff92b8; --neg-soft: #3a1828;
+  --mark: #4a3f0a;
+  --rule: #1f2b44; --rule-strong: #2b3a5c; --margin: #b33a4d;
+  --dots: transparent; --shadow: rgba(0, 0, 0, .35);
   --c1: #7aa2ff; --c2: #ffa94d; --c3: #5fd0a0; --c4: #ff7eb6; --c5: #c9a6ff; --c6: #4dd0e1; --c7: #ffd54f; --c8: #ff8a65;
 }
 :root {
-  /* the studied object in figures (one role for both brands: Matematika draws it in ochre, this site in comic red) */
+  /* the studied object in figures (one role for both brands: Matematika draws it in ochre, this site in margin red) */
   --object-ink: var(--accent); --object: var(--shape); --object-soft: var(--accent-soft); --object-on: var(--accent-ink);
-  --display: Impact, "Anton", "Arial Narrow", sans-serif;
-  --body: "Comic Neue", "Comic Sans MS", system-ui, sans-serif; --ui: var(--body);
+  --display: "STIX Two Text", "Times New Roman", serif;
+  --body: "Atkinson Hyperlegible Next", system-ui, -apple-system, "Segoe UI", sans-serif; --ui: var(--body);
   --math: "STIX Two Text", "Times New Roman", serif;
   --page-w: 1440px; /* one container width: pages, sub-navigation, home */
-  --r: 3px; --r-sm: 2px; --r-panel: 4px; --r-pill: 999px; --stroke: 3px; --stroke-panel: 4px; --header: 66px; --chrome: var(--header); --t: 120ms ease;
+  --r: 6px; --r-sm: 6px; --r-panel: 10px; --r-pill: 999px; --stroke: 1px; --stroke-panel: 1px; --header: 60px; --chrome: var(--header); --t: 120ms ease;
   font-size: 100%;
 }
