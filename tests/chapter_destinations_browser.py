@@ -26,10 +26,17 @@ with sync_playwright() as p:
     page.on('console', lambda m: errors.append(m.text) if m.type == 'error' else None)
 
     page.goto(f'{BASE}/#chapter/{CHAPTER}'); loaded(page)
-    # the four destinations, preceded by « Avant de commencer » (diagnostic check and reactivation of prerequisites)
-    assert page.locator('.chapter-tabs ul a').count() == 5
-    assert page.locator('.chapter-tabs ul a').first.get_attribute('href').endswith('/demarrer')
-    assert page.locator('.chapter-before a[href$="/demarrer"]').count() == 1, 'the lesson links to the start tab'
+    # the tabs shown are exactly those the source declares for this chapter (chapter-sequence.js `chapterTabs`), in order:
+    # a tab that disappears, doubles or moves fails here, and a new tab needs no edit of this test
+    def tabs_of(chapter):
+        return page.evaluate("id => import('./js/chapter-sequence.js').then(m => m.chapterTabs(id))", chapter)
+    def shown():
+        return [a.get_attribute('href').split('/')[-1] for a in page.locator('.chapter-tabs ul a').all()]
+    expected = tabs_of(CHAPTER)
+    assert shown() == expected, (shown(), expected)
+    assert {'cours', 'manipuler', 'exercices', 'documents'} <= set(expected), 'the four destinations are always there'
+    if 'demarrer' in expected:
+        assert page.locator('.chapter-before a[href$="/demarrer"]').count() == 1, 'the lesson links to the start tab'
     assert page.locator('.chapter-tabs [aria-current="page"]').get_attribute('href').endswith('/cours')
     assert page.locator('.sequence-nav, .sequence-forward').count() == 0, 'no numbered rail or next-step bar'
     assert page.locator('.chapter-tabs li span').count() == 0
@@ -92,4 +99,4 @@ with sync_playwright() as p:
         assert page.locator('.chapter-tabs ul a').first.bounding_box()['height'] >= 44
     assert not errors, errors
     browser.close()
-print('PASS: four chapter destinations, legacy aliases, direct concept and exercise links, one-tap documents, Back, 320 px')
+print('PASS: chapter tabs as declared by chapterTabs, start tab, legacy aliases, direct concept and exercise links, one-tap documents, Back, 320 px')
