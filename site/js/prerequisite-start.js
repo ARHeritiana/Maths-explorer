@@ -26,7 +26,7 @@ export function itemFor(prereq, chapter, round = 0, role = 'diag') {
     const t = TEMPLATES.find((x) => x.id === ids[(k + round) % ids.length]);
     const inst = instance(t, 1, `${role}|${chapter}|${prereq.concept}|${round}|${k}`);
     const r = convertInstance(inst);
-    if (r.item) return { item: { ...r.item, id: `${role}:${prereq.concept}:${r.item.id}` }, source: inst.chapter };
+    if (r.item) return { item: { ...r.item, id: `${role}.${prereq.concept}.${r.item.id}`.slice(0, 80) }, source: inst.chapter };
   }
   return null;
 }

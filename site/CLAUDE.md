@@ -16,11 +16,11 @@ Pick the row of your feature and open only its files. One-line descriptions are 
 | `js/hubs.js` | `hubPage`: the hub page of a section (`#practice`, `#explore`, `#read`, `#teach`), one card per tab with its sentence |
 | `styles/browse.css` | browsing layer loaded last: hub cards, the home with two doors, class picker, footer site map |
 | `js/navigation-state.js` | one validated, device-local class preference shared across home, courses, practice, slides and classroom generators |
-| `js/teacher-state.js` | device-local teacher state (`mx-teacher-*`): entry choice, chapter beside the class, recent items, favorites, automatismes settings, export/import/clear, in-memory fallback with `storageStatus()`; no UI, no network |
+| `js/teacher-state.js` | device-local teacher state (`mx-teacher-*`): entry choice, chapter beside the class, recent items (shown on the search page and, per section, on the hub pages), favorites, automatismes settings, export/import/clear, in-memory fallback with `storageStatus()`; no UI, no network |
 | `js/seance-model.js` | pure séance model (no DOM, no storage): phases with default minutes, blocks, add/remove/move/minutes/print, totals against 55 min, `cleanSeance`; stored through `teacher-state.js` key `mx-teacher-seance` |
 | `js/classroom-context.js` | the device's class and chapter offered to other pages: recents on open (`recentFor`, `noteOpen`), the "your class chapter" strip on lessons and exercises, remembered one-click automatismes defaults (`autoDefaults`); never a hidden filter, storage-safe |
 | `js/modes.js` | pure: the three modes (preparer, classe, detente) with labels and home hashes, `modeOfRoute(page,remembered)`, `showModeBar({entry,page,full})`; no longer drawn in the header (the Enseigner section holds En classe, Préparer, Détente); still drives the in-class dock |
-| `js/prepare-page.js` | `#prepare` (Préparer), loaded on demand: class and chapter selects, chapter sheet by phase (launchpad) with errors to expect (`errorsFor`), search over the shared index, the "Ma séance" builder (saved at once through `teacher-state.js`), Évaluer links; prerequisites not shown (no cheap source) |
+| `js/prepare-page.js` | `#prepare` (Préparer), loaded on demand: class and chapter selects, chapter sheet by phase (launchpad) with errors to expect (`errorsFor`), search over the shared index, the "Ma séance" builder (saved at once through `teacher-state.js`), Évaluer links; prerequisites not shown here (the chapter tab « Avant de commencer » has them) |
 | `js/prepare-model.js` | pure (no DOM): phase default from item type, block from item or phase, totals wording and print list, live-link filter |
 | `js/relax-page.js` | `#relax` (Détente), loaded on demand with its data: five pages of the day, Surprends-moi draw, collections |
 | `js/relax-model.js` | pure (no DOM): `pageOfTheDay` (seeded by date), `randomPage`, teaser from existing text, pools, live filter, collections |
@@ -117,7 +117,7 @@ Seeded and limitless: any text is a seed, the same seed gives the same series. F
 
 | File | Holds |
 |---|---|
-| `js/automatismes.js` | `#automatismes` page: class, chapters, topics, levels, number, total time, order, seed; projection stage (timer, keys, full screen), print, `.tex`, projection `.html` |
+| `js/automatismes.js` | `#automatismes` page: class, chapters (with the focus « leurs prérequis », the default, or « les chapitres eux-mêmes »), topics, levels, number, total time, order, seed; projection stage (timer, keys, full screen), print, `.tex`, projection `.html` |
 | `js/worksheets.js` | `#sheets` page: worksheet, quiz (interro) or supervised test (devoir); marking scheme, subjects A and B, student and teacher versions |
 | `js/exercises/engine.js` | seeded random numbers, exact fractions, LaTeX helpers (`polyTex`, `numTex`, `sqrtTex`...) |
 | `js/practice/grade.js` | practice items (self-correcting answers), pure: one schema and one grader per kind (`choice`, `multi`, `number`, `numbers`, `interval`, `expression`, `order`, `match`), exact rational numbers (decimal comma or point, a/b, units, tolerance), expressions equal as functions at fixed points (never a text comparison, `form` expanded or factored, `reduced` and `full` for the reduced or fully factored shape), `validateItem` (schema) and `clarityIssues` (rubric: the text explains the item entirely, a figure needs its `data`); contract in the file's header comment |
@@ -173,6 +173,9 @@ To add a generator: write `make` in the class file, give it a manifest chapter, 
 | File | Holds |
 |---|---|
 | `js/resource-library.js` | `#resources` course chooser, `chapterPage`, `bindChapter` |
+| `js/prerequisite-paths.js` | pure: the prerequisites of a chapter from the concept graph (`chapterPrerequisites`: concepts required by what it teaches plus its `reactivate` list, each placed in an earlier chapter, an inherited course or the assumed entry knowledge; never one taught later), `generatorsFor`, `prerequisiteGenerators` (starters) |
+| `js/prerequisite-data.js` | GENERATED by `build/mxbuild/content_index.py` from `content/data/prerequisites.json` (labels, requires, diagnose, teaches, reactivate) |
+| `js/prerequisite-start.js` | the chapter tab « Avant de commencer » (`#chapter/<id>/demarrer`), loaded on demand: évaluation diagnostique (one practice item per prerequisite, level 1 of its generators, summary without marks or storage), then one reactivation card per prerequisite (where it is taught, a question to get going, lesson, exercises, laboratory), the weak ones first; link to starters on these prerequisites |
 | `js/chapter-sequence.js`, `js/sequence-model.js` | chapter page tabs and progression built from the chapter deck; the tab "Chercher" shows the chapter's lab references (`labBlock`: first one mounted inline, lazily, destroyed on navigation, a link per reference) |
 | `js/visual-lessons.js` | animated companion diagrams |
 | `js/library.js` | `#library` filterable resource list; chapter detail with the "Open in the laboratory" links |

@@ -54,3 +54,12 @@
 .res-layout .chapter-row { box-shadow: none; border: 0; border-bottom: 2px solid var(--line-strong); background: transparent; transform: none; }
 .res-layout .chapter-row:hover, .res-layout .chapter-row:focus-visible { background: var(--bg); }
 .res-layout .chapter-grid { border-top: 3px solid var(--line-strong); }
+
+/* Finding a page again: pages of a section opened recently on this device (hub pages, classroom-context.js recentListHtml)
+   and the search page's empty state (recent items and favorites, resource-search.js). */
+.recent-strip{margin:28px 0 0}
+.recent-strip h2,.rs-again h3{font-size:1.05rem;margin:0 0 8px}
+.recent-strip ul,.rs-again ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}
+.recent-strip a,.rs-again a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:2px solid var(--line-strong);background:var(--surface);color:var(--ink);text-decoration:none;font-weight:700}
+.recent-strip a:hover,.rs-again a:hover,.recent-strip a:focus-visible,.rs-again a:focus-visible{background:var(--sunken)}
+.rs-again{margin:18px 0 0}

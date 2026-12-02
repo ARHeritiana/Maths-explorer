@@ -43,7 +43,7 @@ import { cartoonPress } from "./challenges/common/cartoon.js";
 import {discoveryIndex,discoveryPage,bindDiscovery,discoveryContext,isTopicRoute} from './discovery.js';
 import {historyPage,bindHistory,isHistoryRoute,mathematiciansTimelineUrl} from './history.js';
 import * as teacherState from './teacher-state.js';
-import {noteOpen,recentFor,contextStripHtml,mountContextStrip} from './classroom-context.js';
+import {noteOpen,recentFor,contextStripHtml,mountContextStrip,recentItems,recentListHtml} from './classroom-context.js';
 import {landingHash,homeHash,effectiveEntry,installEntrySwitch} from './teacher-entry.js';
 import { SECTIONS, tabOf, sectionOfPage, isHubPage } from "./site-map.js";
 import { hubPage } from "./hubs.js";
@@ -135,7 +135,7 @@ function header(page) {
   const subnav = section && !isHubPage(page) ? `<nav class="subnav" aria-label="${pair(...section.label)}"><div class="subnav-inner">${section.hub ? `<a class="subnav-up" href="${link(section.id)}" aria-label="${pair("Toute la section", "Whole section")} ${pair(...section.label)}">${pair(...section.label)}<span aria-hidden="true"> ›</span></a>` : ""}${section.tabs.map(([id, fr, en, ic]) =>
     `<a href="${destination(id)}" ${COURSE_TABS.includes(id) ? `data-course-page="${id}"` : ""} ${tab === id ? 'aria-current="page"' : ""}>${icon(ic, 18)}<span>${pair(fr, en)}</span></a>`).join("")}</div></nav>` : "";
   const entry = teacherState.getEntry();
-  return `<header class="topbar"${lang !== contentLang ? ` lang="${lang}"` : ""}><a class="brand" href="${homeHash(entry)}" aria-label="${SITE_NAME}">${brandMark}<span class="brand-name">${SITE_NAME}</span></a><button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav">${pair("Menu","Menu")}</button><nav id="primary-nav" class="mainnav" aria-label="${pair("Navigation principale", "Main navigation")}">${sectionLinks}</nav><div class="tools"><a class="icon-btn" href="#search" data-search-link aria-label="${pair("Rechercher une ressource", "Search resources")}" title="${pair("Rechercher une ressource", "Search resources")}"${route().page === "search" ? ' aria-current="page"' : ""}>${icon("magnifying-glass", 22)}</a><button class="icon-btn" data-theme-toggle aria-label="${themeLabel}" title="${themeLabel}">${icon(dark ? "sun" : "moon", 22)}</button><div class="language" role="group" aria-label="${pair("Langue", "Language")}"${lang !== contentLang ? ` aria-describedby="language-note" title="${singleEdition}"` : ""}><button data-lang="fr" aria-pressed="${lang === "fr"}" lang="fr">FR</button><button data-lang="en" aria-pressed="${lang === "en"}" lang="en">EN</button>${lang !== contentLang ? `<span id="language-note" class="sr-only">${singleEdition}</span>` : ""}</div></div></header>${subnav}`;
+  return `<header class="topbar"${lang !== contentLang ? ` lang="${lang}"` : ""}><a class="brand" href="${homeHash(entry)}" aria-label="${SITE_NAME}">${brandMark}<span class="brand-name">${SITE_NAME}</span></a><button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav">${pair("Menu","Menu")}</button><nav id="primary-nav" class="mainnav" aria-label="${pair("Navigation principale", "Main navigation")}">${sectionLinks}</nav><div class="tools"><a class="icon-btn" href="#search" data-search-link aria-keyshortcuts="/ Control+K" aria-label="${pair("Rechercher une ressource", "Search resources")}" title="${pair("Rechercher une ressource (touche /)", "Search resources (key /)")}"${route().page === "search" ? ' aria-current="page"' : ""}>${icon("magnifying-glass", 22)}</a><button class="icon-btn" data-theme-toggle aria-label="${themeLabel}" title="${themeLabel}">${icon(dark ? "sun" : "moon", 22)}</button><div class="language" role="group" aria-label="${pair("Langue", "Language")}"${lang !== contentLang ? ` aria-describedby="language-note" title="${singleEdition}"` : ""}><button data-lang="fr" aria-pressed="${lang === "fr"}" lang="fr">FR</button><button data-lang="en" aria-pressed="${lang === "en"}" lang="en">EN</button>${lang !== contentLang ? `<span id="language-note" class="sr-only">${singleEdition}</span>` : ""}</div></div></header>${subnav}`;
 }
 function footer() {
   return `<footer><span class="foot-brand">${SITE_NAME}</span><span>${storageWorks ? pair("Progression enregistrée sur cet appareil.", "Progress saved on this device.") : pair("Stockage indisponible : progression conservée pour cette session.", "Storage unavailable: progress kept for this session.")}</span><nav class="foot-links foot-map" aria-label="${pair("Plan du site", "Site map")}">${SECTIONS.map(s => `<a href="${s.hub ? link(s.id) : link(s.tabs[0][0])}">${pair(...s.label)}</a>`).join("")}</nav><nav class="foot-links" aria-label="${pair("Autres pages", "More pages")}">${effectiveEntry(teacherState.getEntry()) !== "teacher" ? `<a class="foot-switch" href="#teacher" data-set-entry="teacher">${pair("Espace professeur", "Teacher area")}</a>` : ""}<a href="#pack">${pair("Dossier sur mesure", "Custom pack")}</a><a href="#sources">${pair("Sources LaTeX", "LaTeX sources")}</a><a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.${lang}" rel="license noopener" target="_blank">${pair("Licence CC BY-NC-SA 4.0", "CC BY-NC-SA 4.0 licence")}</a></nav></footer>`;
@@ -189,7 +189,7 @@ function render() {
   document.body.dataset.page=page;
   $("#app").innerHTML =
     inChosenLanguage(() => header(page)) +
-    (page === "search" ? searchLoading() : page === "teacher" ? teacherLoading() : page === "prepare" ? modeLoading(pair("Préparer", "Prepare")) : page === "relax" ? modeLoading(pair("Détente", "Relax")) : page === "review" ? modeLoading(pair("Réviser", "Review")) : page === "basics" ? basicsPage(r.id, { t, pair, lang, assetHref }) : isHubPage(page) ? hubPage({ section: sectionOfPage(page), pair, link, course: currentCourse() }) : page === "home" ? homePage({ pair, t, link, index:discovery, last }) : page === "workshop" ? workshopMarkup(t) : page === "pack" ? packPage(t, r.id) : page === "bank" ? bankPage(t, r.id, r.tab) : page === "sources" ? sourcesPage(t) : page === "slides" ? slidesPage(t) : page === "automatismes" ? automatismesPage(t, pair) : page === "sheets" ? sheetsPage(t) : page === "resources" ? libraryPage(t, { challenges, completed, seen, last, labs })
+    (page === "search" ? searchLoading() : page === "teacher" ? teacherLoading() : page === "prepare" ? modeLoading(pair("Préparer", "Prepare")) : page === "relax" ? modeLoading(pair("Détente", "Relax")) : page === "review" ? modeLoading(pair("Réviser", "Review")) : page === "basics" ? basicsPage(r.id, { t, pair, lang, assetHref }) : isHubPage(page) ? hubPage({ section: sectionOfPage(page), pair, link, course: currentCourse(), recent: recentListHtml(recentItems({ pages: [...new Set(sectionOfPage(page).tabs.map(([id]) => id.split('/')[0]).flatMap(id => id === 'resources' ? [id, 'chapter'] : [id]))], limit: 4 }), t, { title: ['Repris récemment dans cette section', 'Recently opened in this section'] }) }) : page === "home" ? homePage({ pair, t, link, index:discovery, last }) : page === "workshop" ? workshopMarkup(t) : page === "pack" ? packPage(t, r.id) : page === "bank" ? bankPage(t, r.id, r.tab) : page === "sources" ? sourcesPage(t) : page === "slides" ? slidesPage(t) : page === "automatismes" ? automatismesPage(t, pair) : page === "sheets" ? sheetsPage(t) : page === "resources" ? libraryPage(t, { challenges, completed, seen, last, labs })
       : page === "topics" ? discoveryPage(discovery,r.id,r.tab,t)
       : page === "history" ? historyPage(r.id,r.tab,t,discovery)
       : page === "chapter" ? chapterPage(r.id, r.tab, t, labs)
@@ -230,7 +230,7 @@ function render() {
   bindCommon();
   // The device remembers what was opened (Espace professeur recents) and names the class chapter on lessons and exercises.
   if (valid) {
-    const recent = recentFor(page, r.id, r.tab, t, experiment ? t(experiment.title) : "");
+    const recent = recentFor(page, r.id, r.tab, t, experiment ? t(experiment.title) : r.id ? ($("#main h1")?.textContent || "").replace(/\s+/g, " ").trim() : "");
     if (recent) noteOpen(recent);
     if (page === "resources" || (page === "bank" && r.id !== "annales" && !r.tab)) mountContextStrip($("#main"), contextStripHtml({ page, t, course: r.id || currentCourse() }));
   }
@@ -661,6 +661,15 @@ document.addEventListener("toggle", e => {
 }, true);
 // The profile menu closes on a choice, on Escape and on a click outside.
 document.addEventListener("click", e => { const m = $(".audience-menu[open]"); if (m && (!m.contains(e.target) || e.target.closest("a"))) m.open = false; });
+// "/" or Ctrl/Cmd+K opens the search from any page (not while typing in a field): finding a resource again is one key away.
+document.addEventListener("keydown", e => {
+  const typing = e.target.closest?.("input, textarea, select, [contenteditable=''], [contenteditable='true']");
+  if ((e.key === "/" && !typing && !e.ctrlKey && !e.metaKey && !e.altKey) || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k")) {
+    e.preventDefault();
+    const box = document.querySelector(".rs-q input[type=search]");
+    if (box) box.focus(); else location.hash = "#search";
+  }
+});
 document.addEventListener("keydown", e => { const m = e.key === "Escape" && $(".audience-menu[open]"); if (m) { m.open = false; m.querySelector("summary").focus(); } });
 $("#app").addEventListener("click", e => { const a = e.target.closest?.("[data-teacher-mode]"); if (a) teacherState.setMode(a.dataset.teacherMode); });
 // A teacher who chose the dashboard lands on it when opening the site without a destination.
