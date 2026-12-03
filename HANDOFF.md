@@ -1,5 +1,16 @@
 # Handoff
 
+## Arithmétique: Euclid's algorithm and the extended algorithm (3 December 2026, owner request)
+
+- Three laboratory experiments, section « L’algorithme d’Euclide » (`site/js/lab/experiments/euclid.js`, models `euclid.js`,
+  `bezout.js`, `modular.js`): the rectangle cut into squares, the line ax + by = c with its integer points from the extended
+  table, the multiplication dial modulo n and the inverse. Linked from seconde-01, expertes-06, -07, -08 and the shared and
+  exploration arithmetic chapters (`manifest.json` `labs`), and from the decks expertes-07 and seconde-01 (`WIDGETS`).
+- Exercises: `site/js/exercises/templates-euclid.js`, eight generators (extended table, number of divisions and Fibonacci
+  pairs, all Bézout pairs, sign error to find, modular inverse four-choice, true/false; Seconde: irreducible fraction,
+  gcd by subtractions). Same change made in Matematika (with its Malagasy links there).
+- Lecture PDFs not rebuilt here (no xelatex); the new deck slides are laboratory widgets only.
+
 ## Prerequisites before each chapter; finding pages again (2 December 2026)
 
 Owner request: starters work on prerequisites; an évaluation diagnostique checks the student's state before the sequence;
