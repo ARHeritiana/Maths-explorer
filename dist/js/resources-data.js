@@ -145,7 +145,8 @@ export const resourceCatalog = {
         }
       ],
       "labs": [
-        "euler-primes/hunt"
+        "euler-primes/hunt",
+        "euclid"
       ]
     },
     {
@@ -4596,7 +4597,9 @@ export const resourceCatalog = {
           "englishBytes": 102338
         }
       ],
-      "labs": []
+      "labs": [
+        "modular"
+      ]
     },
     {
       "id": "expertes-07",
@@ -4674,7 +4677,11 @@ export const resourceCatalog = {
           "englishBytes": 108268
         }
       ],
-      "labs": []
+      "labs": [
+        "euclid",
+        "bezout",
+        "modular/inverse"
+      ]
     },
     {
       "id": "expertes-08",
@@ -4754,7 +4761,8 @@ export const resourceCatalog = {
       ],
       "labs": [
         "fermat/f5",
-        "euler-primes"
+        "euler-primes",
+        "modular/prime"
       ]
     },
     {

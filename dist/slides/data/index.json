@@ -7,7 +7,7 @@
    "Arithmétique",
    "Arithmetic"
   ],
-  "slides": 34,
+  "slides": 35,
   "kind": "authored",
   "languages": [
    "fr",
@@ -16,15 +16,15 @@
   "editions": {
    "fr": {
     "path": "slides/data/seconde-01.json",
-    "bytes": 30525,
-    "sha256": "5844f849615a83219170449dbf783a2cf79d59c076a2a620e63e626abf8385cf",
-    "slides": 34
+    "bytes": 30976,
+    "sha256": "e55865cce62ed03846fc12c18396b97555aab2992a1fa47ad4d8cd63a505a34b",
+    "slides": 35
    },
    "en": {
     "path": "slides/data/seconde-01.json",
-    "bytes": 30525,
-    "sha256": "5844f849615a83219170449dbf783a2cf79d59c076a2a620e63e626abf8385cf",
-    "slides": 34
+    "bytes": 30976,
+    "sha256": "e55865cce62ed03846fc12c18396b97555aab2992a1fa47ad4d8cd63a505a34b",
+    "slides": 35
    }
   }
  },
@@ -1312,7 +1312,7 @@
    "PGCD, théorèmes de Bézout et de Gauss",
    "GCD, Bézout's and Gauss's theorems"
   ],
-  "slides": 21,
+  "slides": 24,
   "kind": "extracted",
   "languages": [
    "fr",
@@ -1321,15 +1321,15 @@
   "editions": {
    "fr": {
     "path": "slides/data/expertes-07.json",
-    "bytes": 15220,
-    "sha256": "dfafe07809fd789bcf7237d6a4598a22feffb31097e3bcfc9bedf7086d4f10c6",
-    "slides": 21
+    "bytes": 16985,
+    "sha256": "73e14e8aba3963d1c4eb7fcf5e466ab2df90754294b6126720dea3ce06bf1533",
+    "slides": 24
    },
    "en": {
     "path": "slides/data/expertes-07.json",
-    "bytes": 15220,
-    "sha256": "dfafe07809fd789bcf7237d6a4598a22feffb31097e3bcfc9bedf7086d4f10c6",
-    "slides": 21
+    "bytes": 16985,
+    "sha256": "73e14e8aba3963d1c4eb7fcf5e466ab2df90754294b6126720dea3ce06bf1533",
+    "slides": 24
    }
   }
  },

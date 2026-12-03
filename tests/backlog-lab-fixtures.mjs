@@ -7,6 +7,10 @@ const midpoint=(f,a,b,n=400000)=>{let t=0;const h=(b-a)/n;for(let i=0;i<n;i++)t+
 const discFraction=()=>midpoint(x=>Math.sqrt(1-x*x),0,1)/1;   // area of a quarter disc = pi/4, fraction of the square [0,1]^2
 const ruin=(U,L)=>{const h=new Map();for(let i=-L;i<=U;i++)h.set(i,i===U?1:0);for(let k=0;k<20000;k++)for(let i=-L+1;i<U;i++)h.set(i,(h.get(i-1)+h.get(i+1))/2);return h.get(0);};
 export const BACKLOG_CHECKS={
+ 'euclid/count':({a,b})=>cutSquares(a,b),
+ // the u of the extended table is the one with |u| <= b/2 and a u = 1 modulo b (13 u = 1 mod 8)
+ 'bezout/read':({a,b})=>{for(let u=-Math.floor(b/2);u<=Math.floor(b/2);u++)if(((a*u-1)%b+b)%b===0)return u;return NaN;},
+ 'modular/inverse':({a,n})=>searchInverse(a,n),
  'fair-division/read':s=>s.values[0][0]/s.values[0].reduce((a,b)=>a+b,0),
  'fair-goods/read':s=>s.values[0].reduce((sum,v,i)=>sum+(s.owners[i]===0?v:0),0),
  'secretary/read':({n,skip})=>{const ps=permutations(Array.from({length:n},(_,i)=>i+1));let hits=0;for(const p of ps){let found=n-1;for(let i=skip;i<n;i++)if(p.slice(0,i).every(v=>v<p[i])){found=i;break;}hits+=p[found]===n;}return hits/ps.length;},
@@ -35,7 +39,13 @@ export const BACKLOG_CHECKS={
  'monte-carlo-integral/read':()=>midpoint(x=>Math.exp(-x*x),0,2),
  'monte-carlo-walk/read':({upper,lower})=>ruin(upper,lower),
 };
+// Euclid section: the gcd by subtraction only (Euclid's own form), squares counted by cutting them one at a time, the Bézout u
+// found by search among residues, the inverse modulo n by search.
+const subGcd=(a,b)=>{while(a!==b){if(a>b)a-=b;else b-=a;}return a;};
+const cutSquares=(w,h)=>{let n=0;while(w>0&&h>0){if(w>=h)w-=h;else h-=w;n++;}return n;};
+const searchInverse=(a,n)=>{for(let k=0;k<n;k++)if((a*k)%n===1)return k;return null;};
 export const BACKLOG_WITNESSES={
+ 'euclid/six':{a:30,b:18},'bezout/find':{x:2,y:-3},'bezout/next':{x:-1,y:2},'modular/shuffle':{a:3},'modular/prime':{n:7},
  'monte-carlo-pi/run':{runs:1000},'monte-carlo-lake/run':{runs:1000},'monte-carlo-lake/shape':{shape:'ell',runs:200},
  'monte-carlo-integral/run':{runs:1000},'monte-carlo-integral/spike':{runs:100},'monte-carlo-walk/run':{runs:1000},'monte-carlo-walk/rare':{upper:8},
  'fair-division/cuts':{cut1:1/3,cut2:2/3},
@@ -54,6 +64,12 @@ export const BACKLOG_WITNESSES={
  'banach-tarski-model/move':{owners:[1,1,0,0,0,0,0,0,0,0,0,0]},
 };
 export const BACKLOG_PREDICTIONS={
+ // the last square of the greedy cutting has side gcd(a, b) for every rectangle up to 30 x 30 (gcd by subtraction)
+ 'euclid':{truth:()=>{for(let a=1;a<=30;a++)for(let b=1;b<=30;b++){let w=a,h=b,last=0;while(w>0&&h>0){if(w>=h){last=h;w-=h;}else{last=w;h-=w;}}if(last!==subGcd(a,b))return false;}return true;},expected:true,words:/plus grand diviseur commun/},
+ // 6x + 4y = 3: no integer point in a large box (parity)
+ 'bezout':{truth:()=>{for(let x=-50;x<=50;x++)for(let y=-50;y<=50;y++)if(6*x+4*y===3)return 'found';return 'none';},expected:'none',words:/toujours pair/},
+ // the images of 4k mod 10 are the even remainders only
+ 'modular':{truth:()=>[...new Set(Array.from({length:10},(_,k)=>(4*k)%10))].every(j=>j%2===0),expected:true,words:/impairs n’en reçoivent aucune/},
  'monte-carlo-pi':{truth:()=>Math.abs(discFraction()-.785)<.005,expected:true,words:/π\/4/},
  'monte-carlo-lake':{truth:()=>100*36/100===36,expected:true,words:/36 km²/},
  'monte-carlo-integral':{truth:()=>Math.abs(midpoint(x=>Math.sin(Math.PI*x)**2,0,1)-.5)<1e-6,expected:true,words:/^0,5$/},
