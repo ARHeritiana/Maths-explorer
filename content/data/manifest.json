@@ -19276,8 +19276,8 @@
           "Curriculum coverage matrix · teacher"
         ],
         "sourcePages": [
-          210,
-          216
+          220,
+          226
         ],
         "editions": {
           "fr": {
@@ -19303,8 +19303,8 @@
           "Annual schedule and time slots · teacher"
         ],
         "sourcePages": [
-          217,
-          234
+          227,
+          244
         ],
         "editions": {
           "fr": {
@@ -23000,7 +23000,7 @@
           {
             "kind": "teacher",
             "source": "premiere-prof.pdf",
-            "start": 210,
+            "start": 220,
             "path": "resources/premiere-revision/matrix.pdf",
             "editions": {
               "fr": {
@@ -23025,7 +23025,7 @@
           {
             "kind": "teacher",
             "source": "premiere-prof.pdf",
-            "start": 217,
+            "start": 227,
             "path": "resources/premiere-revision/schedule.pdf",
             "editions": {
               "fr": {

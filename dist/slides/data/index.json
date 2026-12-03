@@ -500,7 +500,7 @@
    "Calcul vectoriel et produit scalaire",
    "Vectors and the scalar product"
   ],
-  "slides": 23,
+  "slides": 36,
   "kind": "extracted",
   "languages": [
    "fr",
@@ -509,14 +509,14 @@
   "editions": {
    "fr": {
     "path": "slides/data/premiere-03.json",
-    "bytes": 10980,
-    "sha256": "9e6c332a6d369d2ff2e229cd4e07f63c90ee42bf982d2671a821222298f006df",
-    "slides": 23
+    "bytes": 34756,
+    "sha256": "2842b3f3d465b0dd2de3b84ce1ae5fbb696460656d213eaafd2bece2b5134193",
+    "slides": 36
    },
    "en": {
     "path": "slides/data/premiere-03.json",
-    "bytes": 10980,
-    "sha256": "9e6c332a6d369d2ff2e229cd4e07f63c90ee42bf982d2671a821222298f006df",
+    "bytes": 34756,
+    "sha256": "2842b3f3d465b0dd2de3b84ce1ae5fbb696460656d213eaafd2bece2b5134193",
     "slides": 23
    }
   }
