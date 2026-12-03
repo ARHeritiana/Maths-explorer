@@ -602,7 +602,7 @@
    "Calcul vectoriel et produit scalaire",
    "Vectors and the scalar product"
   ],
-  "slides": 23,
+  "slides": 36,
   "kind": "extracted",
   "languages": [
    "fr",
@@ -610,21 +610,21 @@
   ],
   "editions": {
    "fr": {
-    "pages": 22,
+    "pages": 41,
     "pdf": "premiere-03-fr.pdf",
-    "bytes": 196761,
+    "bytes": 231887,
     "source": "premiere-03-fr-source.zip",
-    "sourceBytes": 15418,
-    "sourceSha256": "aad3be9f752df9619a126d5885c00db5e2f9ca664a84246ea5e8b9674dc2e1c5",
-    "sha256": "62c42a183d7046f71f904b3bf9142e360c0e63ef532bf4eb2dea8710b4d489d3"
+    "sourceBytes": 20008,
+    "sourceSha256": "72067a46f00c74aec85f007f253afdc0938f9fc24e6b4d77e55e097d5431003d",
+    "sha256": "c1e0781396551490d2c7ea35f0b6e846c46e8013b686e3f371325e0641338d2c"
    },
    "en": {
     "pages": 22,
     "pdf": "premiere-03-en.pdf",
     "bytes": 196825,
     "source": "premiere-03-en-source.zip",
-    "sourceBytes": 15237,
-    "sourceSha256": "10f7e9d4b146866a9cb9ffa10da15faba59f865d6ee5696867e0bd1e5cfdb561",
+    "sourceBytes": 15146,
+    "sourceSha256": "d024e72423c15a62cb67bf08b380a3d3a337988934dbfddf7220a9d04063f375",
     "sha256": "28a41ec9c299ff7022fb97b4832fa42095e05650b90a61a8fe7eb51b6f85e16e"
    }
   }

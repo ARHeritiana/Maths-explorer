@@ -225,14 +225,14 @@
   "editions": {
    "fr": {
     "path": "slides/export/premiere-03.html",
-    "bytes": 203707,
-    "sha256": "3d5cf7f1c151603db1c98266c5014719308052c45611eb8407c6168e1e189b98",
-    "slides": 23
+    "bytes": 237633,
+    "sha256": "720bf2835b4dff44568ae3b75a9f204d661a99c5c92439dbf0904232e486ec60",
+    "slides": 36
    },
    "en": {
     "path": "slides/export/premiere-03.html",
-    "bytes": 203707,
-    "sha256": "3d5cf7f1c151603db1c98266c5014719308052c45611eb8407c6168e1e189b98",
+    "bytes": 237633,
+    "sha256": "720bf2835b4dff44568ae3b75a9f204d661a99c5c92439dbf0904232e486ec60",
     "slides": 23
    }
   }
