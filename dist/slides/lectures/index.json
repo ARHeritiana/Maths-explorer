@@ -7,7 +7,7 @@
    "Arithmétique",
    "Arithmetic"
   ],
-  "slides": 34,
+  "slides": 35,
   "kind": "authored",
   "languages": [
    "fr",
@@ -17,20 +17,20 @@
    "fr": {
     "pages": 54,
     "pdf": "seconde-01-fr.pdf",
-    "bytes": 238402,
+    "bytes": 238401,
     "source": "seconde-01-fr-source.zip",
     "sourceBytes": 12128,
     "sourceSha256": "0a916498b47c8174209244e888e307f539c92e203e0d0af66189e2e0598c73ad",
-    "sha256": "24549efce3b2b1806610cd1d28732abce045bfa16f54305a465ca3dc6285ed96"
+    "sha256": "854c1929b45a1dd3f509f796cda89131f6c0e533e86694a7604d33c8acd5da15"
    },
    "en": {
     "pages": 51,
     "pdf": "seconde-01-en.pdf",
-    "bytes": 233717,
+    "bytes": 233714,
     "source": "seconde-01-en-source.zip",
     "sourceBytes": 11599,
     "sourceSha256": "d8b131806b1b12d4d8dc33c2e2da60fa514eadce1092a57ddf3b5a44032b5050",
-    "sha256": "fc490480f6ea7e9155324bafa75f858f47c40ce87ebc90f429f44d630ed27245"
+    "sha256": "4995c03f4b3b9e83d02e964d7046b2019fc833d248ca07a27c41f6670a38d9e9"
    }
   }
  },
@@ -52,20 +52,20 @@
    "fr": {
     "pages": 38,
     "pdf": "seconde-02-fr.pdf",
-    "bytes": 221318,
+    "bytes": 221245,
     "source": "seconde-02-fr-source.zip",
-    "sourceBytes": 19355,
-    "sourceSha256": "d9a8a4e79f9130176238f712622813795d80bb1e1915e19aff928760f2261e7d",
-    "sha256": "444a699414c2dbf66686bbc28ec534e9ca5bc1c9520929b52ec4f60444ae26b0"
+    "sourceBytes": 19273,
+    "sourceSha256": "88fc13137888ddaa691b01da4a44fa179b6a000b399b9984b47b1d9c299b3eaf",
+    "sha256": "d25b83ce58af24e0afb196c8fce46b872be24c29e71b7c19b8e818a3947e30fb"
    },
    "en": {
     "pages": 38,
     "pdf": "seconde-02-en.pdf",
-    "bytes": 221659,
+    "bytes": 221586,
     "source": "seconde-02-en-source.zip",
-    "sourceBytes": 19241,
-    "sourceSha256": "6cc7756d318c4bc696626b6e7b13826b9f7615a5471976e1a2e95c39652b2c6d",
-    "sha256": "325f2ff0381fe749559e1de10eb0481130cb7811e577d834eb936f00ac50896e"
+    "sourceBytes": 19179,
+    "sourceSha256": "0f90fc79b321206045d5d71261e34020c5aadea8aea3acfa89586100a27127e9",
+    "sha256": "e13612cc9315690bd2d85838d81d1fb928b4aaf6429fc0ded6e31c9fca67de42"
    }
   }
  },
@@ -87,20 +87,20 @@
    "fr": {
     "pages": 38,
     "pdf": "seconde-03-fr.pdf",
-    "bytes": 219015,
+    "bytes": 218954,
     "source": "seconde-03-fr-source.zip",
-    "sourceBytes": 14627,
-    "sourceSha256": "4db892794dea94f4798eaf38bd99eb3a0fac5f3610ad6fb4de424a287d868f5b",
-    "sha256": "36c7d0e3d2820bb4f6571d5403ff8e1627733babbb2f81f0fc9459db402f459a"
+    "sourceBytes": 14582,
+    "sourceSha256": "65ddb20aa73064b847d2bff61a5c9b75992ae1c7f73f7701bff6b8245ea752f2",
+    "sha256": "13d023de0625abc673dd6c892594fcd5dae7060281fbef4796de4db6c6ff0d4e"
    },
    "en": {
     "pages": 37,
     "pdf": "seconde-03-en.pdf",
-    "bytes": 217251,
+    "bytes": 217185,
     "source": "seconde-03-en-source.zip",
-    "sourceBytes": 14434,
-    "sourceSha256": "31cf5f378339caac8e194c0e90e27b2a3206b9485d0e31c2e36b0e45465b3c1b",
-    "sha256": "e891ce7fede8c46275a523b33f1ebd7eb0a06341a1c726d49b9d12bf261c637e"
+    "sourceBytes": 14392,
+    "sourceSha256": "96832f3b78167ee8b511119c0d75f262a9e1025fd5bbc34f0a05f8e3cf73a1ef",
+    "sha256": "e1bcf26acc90815a1ebdc91b439140db966c12565c4bbde4e6f33766e5ccb74f"
    }
   }
  },
@@ -122,20 +122,20 @@
    "fr": {
     "pages": 33,
     "pdf": "seconde-04-fr.pdf",
-    "bytes": 210568,
+    "bytes": 210566,
     "source": "seconde-04-fr-source.zip",
-    "sourceBytes": 13644,
-    "sourceSha256": "0212d1b00943610f28773a2eec23b8b5eefd40d8845820ea1f9a1152b208a476",
-    "sha256": "6fab915eeccf20a32f19893d1d03cabe3f2d16c9a465ef50c2dbce7b5e87a7b5"
+    "sourceBytes": 13685,
+    "sourceSha256": "61cae69803f89f18004ae58e05826aabfb9d948625ba6e86db9d1a69252ddfca",
+    "sha256": "7adb0b28383043d9b8d67162de001f7212f33105dde1d291587a0beac5c82d31"
    },
    "en": {
     "pages": 33,
     "pdf": "seconde-04-en.pdf",
-    "bytes": 210227,
+    "bytes": 210226,
     "source": "seconde-04-en-source.zip",
-    "sourceBytes": 13366,
-    "sourceSha256": "013ced21e4b5d8f5f727e0cdea2e6b21140710e7017d1238bc79458df329384b",
-    "sha256": "30ee1ed55dabad66419ec8e845aca082110a2a9520a9643f7f38dd9fb580988d"
+    "sourceBytes": 13405,
+    "sourceSha256": "9cc2d74badb3c25c3b31160200bb3887067384ea5b3dbee199b44c9b26d68ee0",
+    "sha256": "296b809cd25611aea99f367ac71fb059b00f33ea782786add964d7fc07fd6581"
    }
   }
  },
@@ -157,20 +157,20 @@
    "fr": {
     "pages": 13,
     "pdf": "seconde-05-fr.pdf",
-    "bytes": 178540,
+    "bytes": 178475,
     "source": "seconde-05-fr-source.zip",
     "sourceBytes": 8469,
     "sourceSha256": "84caebea47d4016cfb08d7672cf13b855fc18e81cd9dfa4668f6b07b09a94771",
-    "sha256": "2073429b2494855ce69322791754253b5598068f74dfb62aabac241be841f020"
+    "sha256": "b560f7629143d59c27eb79965c88952a6e274f6825432cdcf3fb921c2d7bcb48"
    },
    "en": {
     "pages": 12,
     "pdf": "seconde-05-en.pdf",
-    "bytes": 177950,
+    "bytes": 177886,
     "source": "seconde-05-en-source.zip",
     "sourceBytes": 8366,
     "sourceSha256": "6bff447f340d56e9248e2b9700aa4a86992cd043226f5004e54211d0ffb5dc41",
-    "sha256": "8b55f2fb33b9c3afd2d55b0223f62ef0e6d8b45d26ddc773430454e24bfaf13c"
+    "sha256": "68e1ac5819563db17bb4e437138a4252745cc87e7b20f53d8b3354ef1577071d"
    }
   }
  },
@@ -192,20 +192,20 @@
    "fr": {
     "pages": 44,
     "pdf": "seconde-06-fr.pdf",
-    "bytes": 258306,
+    "bytes": 257986,
     "source": "seconde-06-fr-source.zip",
-    "sourceBytes": 50877,
-    "sourceSha256": "6d4d49988a064e619963765034edc92068a260a52681de81a2e95fb782c2337c",
-    "sha256": "1731d8ffd542c92c1e094efabb7c5d1384cc1bbc49e99f7a346bf56a8faf9cde"
+    "sourceBytes": 50756,
+    "sourceSha256": "9b7faa8e1801583667f7fe5affd5e107f331c2d3f032a639dc091389b81a2874",
+    "sha256": "404132e616b895e5b8fc4c5789b26422e2d2b415dd8d1850dc5ad71ce3fe8125"
    },
    "en": {
     "pages": 44,
     "pdf": "seconde-06-en.pdf",
-    "bytes": 258247,
+    "bytes": 257920,
     "source": "seconde-06-en-source.zip",
-    "sourceBytes": 50752,
-    "sourceSha256": "94358da7806c88806ba9dbde6069c83e5141791f8c9b2226d3be56da436e00dc",
-    "sha256": "ecfa0233a4ef908991274e9c3500dd71d1051bcdc6ca8daa88028a21ab802891"
+    "sourceBytes": 50642,
+    "sourceSha256": "151b5f1675fb9b9e5edd9f88ab88d87221a63182c3d497dfef24afa956c67436",
+    "sha256": "58d3e8e87f6c26fba32d82e23d4f3439e1f2831c826f697be8685a0f6db70dd9"
    }
   }
  },
@@ -227,20 +227,20 @@
    "fr": {
     "pages": 41,
     "pdf": "seconde-07-fr.pdf",
-    "bytes": 243672,
+    "bytes": 243448,
     "source": "seconde-07-fr-source.zip",
-    "sourceBytes": 36127,
-    "sourceSha256": "d2254a4f3a56eaad157dde409b47619e0ee3ad71b2af8a890a1a641352f2f899",
-    "sha256": "b693b14213eaa88383c44431106b0adda5e77115ca5c4a186bd7449e75e3d8b4"
+    "sourceBytes": 36048,
+    "sourceSha256": "1c5ea1040df30318210715ab956b1afb49b56a97fb2d840e564f23f28afb8949",
+    "sha256": "e55ba51cea2726d971e1769337f3bc157af13beaf5d1772ac31fbbf54f17e8d3"
    },
    "en": {
     "pages": 41,
     "pdf": "seconde-07-en.pdf",
-    "bytes": 248298,
+    "bytes": 248103,
     "source": "seconde-07-en-source.zip",
-    "sourceBytes": 41439,
-    "sourceSha256": "75b6df9910b0457e75dc57378d4bfef3e6accfe7ee7ea08211abd05494ebe258",
-    "sha256": "f2da4adf2942c7ad2323f5b6152276c86dde2c425197b802a2e8768851ccf51e"
+    "sourceBytes": 41380,
+    "sourceSha256": "eb3f638c8dcc8e2f60a1706181717f1c8d9f57e81814efd96cbcf915e9d2c80a",
+    "sha256": "1d311d56cd22703d674954b1d78a89abd63df9a62c397cbb372e98893bc7b3b4"
    }
   }
  },
@@ -262,20 +262,20 @@
    "fr": {
     "pages": 76,
     "pdf": "seconde-08-fr.pdf",
-    "bytes": 264077,
+    "bytes": 263985,
     "source": "seconde-08-fr-source.zip",
     "sourceBytes": 12663,
     "sourceSha256": "ddf681220330ec6ca8d0d0ac66af4029da6afacaaa261e8d046b47987867966f",
-    "sha256": "4d781cb9e5938798191d2f72b0a4e7bf9fd2f954d83918a02565c97ee31cae4a"
+    "sha256": "bb248b6b0be872488d7af2e37cdef97636445cd95620290d7bd09e80c608eea7"
    },
    "en": {
     "pages": 76,
     "pdf": "seconde-08-en.pdf",
-    "bytes": 263595,
+    "bytes": 263512,
     "source": "seconde-08-en-source.zip",
     "sourceBytes": 12395,
     "sourceSha256": "ffde94e2c0417a5d8d20873ecbef34786e2e76f57c8aa0892db4dbd8f3966713",
-    "sha256": "bd3549bd873ec8cf5a7f882a09c26afde8105a0ce1ac9e1987211a75723cc06f"
+    "sha256": "f7c0e427a538e0e1b03cb002b145920316b10168983825cc6ac6f794370865c3"
    }
   }
  },
@@ -297,20 +297,20 @@
    "fr": {
     "pages": 25,
     "pdf": "seconde-09-fr.pdf",
-    "bytes": 189949,
+    "bytes": 189886,
     "source": "seconde-09-fr-source.zip",
     "sourceBytes": 8815,
     "sourceSha256": "9c9ebc522ca080d12a1064fbc273e33c96a762407935ec8b6794933bd83c9aa0",
-    "sha256": "a0dc300b336dadd6b74b1b0d31ae7797d4b2b95dddcaf19f21cee60ef41768d7"
+    "sha256": "ab5f218d726673c017093552a6cf2ad53187a5cbd6bfe6a3133a6cffcd874d1a"
    },
    "en": {
     "pages": 25,
     "pdf": "seconde-09-en.pdf",
-    "bytes": 189248,
+    "bytes": 189185,
     "source": "seconde-09-en-source.zip",
     "sourceBytes": 8666,
     "sourceSha256": "f5c357c2be838c9a10a59da42ab85c8fbd60a505f334b97160971232aeb7c0cb",
-    "sha256": "0873884bd2cb0d95fdf4468f3c51bb7784a6674370688d791a42d4c581a082ab"
+    "sha256": "072c18e6507486055854e8a07c9d4e95d522fa9fe7092594e28688c3ba0a0f44"
    }
   }
  },
@@ -332,20 +332,20 @@
    "fr": {
     "pages": 45,
     "pdf": "seconde-10-fr.pdf",
-    "bytes": 221763,
+    "bytes": 221706,
     "source": "seconde-10-fr-source.zip",
     "sourceBytes": 10538,
     "sourceSha256": "7deb5e6b1d804089cf893bb13fae06769d8e6d0ae6487730cca67dd76030c9b4",
-    "sha256": "08474892da228f45f0313a3c04f5aefe0f7bde1b46e28f2dd0b635dbe511aaa8"
+    "sha256": "a15a6a36d7def6aada766b392e934499254a1c111ed48b4214fdd2a615779f3c"
    },
    "en": {
     "pages": 45,
     "pdf": "seconde-10-en.pdf",
-    "bytes": 221777,
+    "bytes": 221722,
     "source": "seconde-10-en-source.zip",
     "sourceBytes": 10293,
     "sourceSha256": "63e46f7afff2cfe809d96fbfeb762a3de896481a22884c649922919b0bf9a2bc",
-    "sha256": "65c6dafe74c5aaca22ccb90e7a239251d2c111f338dea4f2b7c9f5142abd766c"
+    "sha256": "07b07685384dcc1f736209c88301c5b42d652e250dedfedc8c6a7fe243623b16"
    }
   }
  },
@@ -367,20 +367,20 @@
    "fr": {
     "pages": 23,
     "pdf": "seconde-11-fr.pdf",
-    "bytes": 192536,
+    "bytes": 192469,
     "source": "seconde-11-fr-source.zip",
     "sourceBytes": 9282,
     "sourceSha256": "7b779861a9642184ed60018536dd4da3b4fab3f805bdbfd581b62a05373ada8a",
-    "sha256": "6098427fad01e1ad8846556efa09c0b3da8d50a71e756cb9a20f25f66831eb52"
+    "sha256": "667b4ef1b944ba77b6b31c1e3af53187bb4070d1cf4d5d306c04b45a7cd163ad"
    },
    "en": {
     "pages": 23,
     "pdf": "seconde-11-en.pdf",
-    "bytes": 192270,
+    "bytes": 192215,
     "source": "seconde-11-en-source.zip",
     "sourceBytes": 9113,
     "sourceSha256": "de13beb40b01bde38bba119595866e19aef835288b67c580a334ec72079a9756",
-    "sha256": "f8667c9e6cf9a85d2c9dd85295ec6b45268a3e2d407d28a536e3c1fa218f3a39"
+    "sha256": "f68a967f7cc07fb674a1ccbfde8886d7aaa545ed7d599f2d248d3ae95b4b20c9"
    }
   }
  },
@@ -402,20 +402,20 @@
    "fr": {
     "pages": 10,
     "pdf": "seconde-12-fr.pdf",
-    "bytes": 182990,
+    "bytes": 182841,
     "source": "seconde-12-fr-source.zip",
-    "sourceBytes": 17222,
-    "sourceSha256": "de52db1abcb28732f71ade070bf972a4679b1a16849f60bfb7f724b8b67b2ac6",
-    "sha256": "0c8b797391d240ccbcf5bef64c7b02c5ad3ec3c99f7ae92c8903cbdcd1423dac"
+    "sourceBytes": 17182,
+    "sourceSha256": "0121c6d5ee624ffc0cf3ed2528d7649d45c1f343bc498f9d3c1c2c5dcc9d8ae1",
+    "sha256": "ffcc80135430fbaf0ef259c14a883ac8ba5009577f30a99720248658bcefd8d7"
    },
    "en": {
     "pages": 10,
     "pdf": "seconde-12-en.pdf",
-    "bytes": 182371,
+    "bytes": 182227,
     "source": "seconde-12-en-source.zip",
-    "sourceBytes": 17121,
-    "sourceSha256": "0a366ad8d163c1193a743ba5a7741d129aeddd8b5a906a4a1fb37afcb1499e26",
-    "sha256": "0d24769c0c1d366eb0844882092b99ce44e3e3412d3500f574c2f7d641e86d60"
+    "sourceBytes": 17085,
+    "sourceSha256": "7f939dbf0d1c2ea109ead06b22e7e93b94b2896501cd45bf38a66e1dd339ebef",
+    "sha256": "5b54cd6dd327f8c7da01da5369f2a89f802eb299148ebb62a1515585485681ed"
    }
   }
  },
@@ -437,20 +437,20 @@
    "fr": {
     "pages": 17,
     "pdf": "seconde-13-fr.pdf",
-    "bytes": 186104,
+    "bytes": 186038,
     "source": "seconde-13-fr-source.zip",
     "sourceBytes": 8586,
     "sourceSha256": "e40de5473f3fa8d06bd78d34e3335e3fee90b792b7e928280556da4bb34a2fbd",
-    "sha256": "e2c8abc661cf3f2e8142f1d042d4c472bc26fc0ca40b9be289d1c3c10ee22576"
+    "sha256": "411bf21f57c3c0ecf0f3592877d552d5dcea3bebe985bee2538ef9dc76f5eb9a"
    },
    "en": {
     "pages": 17,
     "pdf": "seconde-13-en.pdf",
-    "bytes": 185623,
+    "bytes": 185558,
     "source": "seconde-13-en-source.zip",
     "sourceBytes": 8484,
     "sourceSha256": "d5e60a1ce7b9a33fc6723200bc03ea9b650b26488f232225e34d17540c2aac6c",
-    "sha256": "89ecc732806e7cdcef06b09b4bb66fbd1e393391aaa492899709f3c2afb8befa"
+    "sha256": "2e79f78d40c222ef19d4356dbc8ec6abbf5c4c1a2e6bcae1415f63c95ba66af9"
    }
   }
  },
@@ -472,20 +472,20 @@
    "fr": {
     "pages": 35,
     "pdf": "seconde-14-fr.pdf",
-    "bytes": 218100,
+    "bytes": 218045,
     "source": "seconde-14-fr-source.zip",
-    "sourceBytes": 13753,
-    "sourceSha256": "d08840284b3a9e0910333ad859cecca8703c143173687de2dba23cc8ea20d2d0",
-    "sha256": "5ca35f4ec1b718a51e62383d45ceb25b66a3f555c7f3d679cbc65921c9359018"
+    "sourceBytes": 13695,
+    "sourceSha256": "2e03d0ca48e669508f553801d09e937221bc75468a61b3fa52348fdfb93276b6",
+    "sha256": "45ead8eb6960a293920dfe2080f9bf4d1c3e80140d072180113a2179252485b1"
    },
    "en": {
     "pages": 35,
     "pdf": "seconde-14-en.pdf",
-    "bytes": 217858,
+    "bytes": 217794,
     "source": "seconde-14-en-source.zip",
-    "sourceBytes": 13545,
-    "sourceSha256": "7670441f80ba18164b012f28bb8b3e99c43bd135f19207e1f4bc4dd8c8502ca4",
-    "sha256": "0797b819eb95be0df87efcd62317f52b8f870b2a3173f84565e5a8d11db58d9c"
+    "sourceBytes": 13501,
+    "sourceSha256": "c6e16e484818039930bba57de663f1330eab2f06b621c6e43fca484d6588bb22",
+    "sha256": "b524d8c29d7c8ed48daf87b04f7030cefb8ebe3e844cb7fcc9ce5bdeb55e6258"
    }
   }
  },
@@ -507,20 +507,20 @@
    "fr": {
     "pages": 12,
     "pdf": "seconde-15-fr.pdf",
-    "bytes": 184583,
+    "bytes": 184508,
     "source": "seconde-15-fr-source.zip",
     "sourceBytes": 8873,
     "sourceSha256": "5947b22458f84ca1ef5a2c7cbd8e11c820360e68bf7f6245fc33c5cc776c376f",
-    "sha256": "2fbdf0f693c9ae2ecf430d5119221a6ff45f19b14f1a526c7d71fa6648f8f037"
+    "sha256": "5315c81c493af0ea77c0bbf98c2f3890b2c9d0632b9551dd24b90eb0482b9e8c"
    },
    "en": {
     "pages": 12,
     "pdf": "seconde-15-en.pdf",
-    "bytes": 184475,
+    "bytes": 184393,
     "source": "seconde-15-en-source.zip",
     "sourceBytes": 8756,
     "sourceSha256": "7bb71cbd4f8e1f8084da544026544b88a5ddc85aa678a88e2ffd23f5804fba16",
-    "sha256": "4cd69a56613f9d8cb329787d6a999fd7c411994c9dccebb2df4943b7bc9907a8"
+    "sha256": "f709c881acf2e3773aa290ba24b51069c298a64fcd9a5b056c2a1f21889f2598"
    }
   }
  },
@@ -542,20 +542,20 @@
    "fr": {
     "pages": 22,
     "pdf": "premiere-01-fr.pdf",
-    "bytes": 201059,
+    "bytes": 200934,
     "source": "premiere-01-fr-source.zip",
-    "sourceBytes": 19812,
-    "sourceSha256": "b17215a22141eec4e4e1314d8b82976067e963c4313f87cd4d9db62cead31504",
-    "sha256": "bfe7a1d4daf46424e36b63f43112a29b25fbd2d8dd7891c7767d09cf1e9dee27"
+    "sourceBytes": 19758,
+    "sourceSha256": "4273eae45f16965e9ddb765ce802f7b94a7013c3eca7e4802a107e3d5027fcd8",
+    "sha256": "ac690801d98c0b95fd9ecb4d8788322275107fe0f5b9aadc7c46b6326b85681f"
    },
    "en": {
     "pages": 22,
     "pdf": "premiere-01-en.pdf",
-    "bytes": 200801,
+    "bytes": 200682,
     "source": "premiere-01-en-source.zip",
-    "sourceBytes": 19753,
-    "sourceSha256": "a1f81f3abb539c549d43585d5dd68e61a58438911493a52f636ec55f74363c98",
-    "sha256": "00629465f0aeafaa3fa514a0fd1b98c8881b6a2ece157fd011dabcac1e2c9a61"
+    "sourceBytes": 19713,
+    "sourceSha256": "b641ee2292a820434eb42316fe13c59eaba914ec0f0eafaf8e4652683c0385c2",
+    "sha256": "fcd74581861c4808f3a2b43b9e9f1bdf965f35fa900b0eef56dfcb81a67b36cf"
    }
   }
  },
@@ -577,20 +577,20 @@
    "fr": {
     "pages": 34,
     "pdf": "premiere-02-fr.pdf",
-    "bytes": 227538,
+    "bytes": 227381,
     "source": "premiere-02-fr-source.zip",
-    "sourceBytes": 28034,
-    "sourceSha256": "f2f7f211738f7899656ea15eb2a2c40ad1ca0f971b6dc97fd8629aff830a6e75",
-    "sha256": "726e98b933ff1c7625c8bb0c15eafaf95a51c395a3452cd7c336808b07c7ddeb"
+    "sourceBytes": 27993,
+    "sourceSha256": "bb94fd3e55c79455b948a7ec063b10094e0251061c4a1c4b90f85522434e5adf",
+    "sha256": "22043003044bd8b98d09e8b21c3a24fffbc0a594d78375531b46c51635826062"
    },
    "en": {
     "pages": 33,
     "pdf": "premiere-02-en.pdf",
-    "bytes": 225110,
+    "bytes": 224970,
     "source": "premiere-02-en-source.zip",
-    "sourceBytes": 27666,
-    "sourceSha256": "7840749746cd71e15acc131cefb4c2150a98d0612be0cf043016bd6252735136",
-    "sha256": "280b313cc222a0655c65aed882a4ab2923bfebeaa81443a08840ea9d3631f58a"
+    "sourceBytes": 27632,
+    "sourceSha256": "c344e0b33351078277e00ae8da3511967311eb5fc92bd8c093593f6616d8ee16",
+    "sha256": "f12f1e951f9e18e9beac5aaa9cc4b5fdb9206fa248a650267b5b375b6ace4381"
    }
   }
  },
@@ -612,20 +612,20 @@
    "fr": {
     "pages": 41,
     "pdf": "premiere-03-fr.pdf",
-    "bytes": 231887,
+    "bytes": 231832,
     "source": "premiere-03-fr-source.zip",
-    "sourceBytes": 20008,
-    "sourceSha256": "72067a46f00c74aec85f007f253afdc0938f9fc24e6b4d77e55e097d5431003d",
-    "sha256": "c1e0781396551490d2c7ea35f0b6e846c46e8013b686e3f371325e0641338d2c"
+    "sourceBytes": 20100,
+    "sourceSha256": "85ee58bb910fb59ce8b6aa075dfb90f4948e87ba12c7ecd120d96df42187d47c",
+    "sha256": "f9aee2c70c56a6b0d634904e4c94e5fea8c081f5e9a91e803dcc6b718fdbe901"
    },
    "en": {
     "pages": 22,
     "pdf": "premiere-03-en.pdf",
-    "bytes": 196825,
+    "bytes": 196743,
     "source": "premiere-03-en-source.zip",
-    "sourceBytes": 15146,
-    "sourceSha256": "d024e72423c15a62cb67bf08b380a3d3a337988934dbfddf7220a9d04063f375",
-    "sha256": "28a41ec9c299ff7022fb97b4832fa42095e05650b90a61a8fe7eb51b6f85e16e"
+    "sourceBytes": 15205,
+    "sourceSha256": "14465f390698767ad8e551315acc419e68936ebffff47f063f9048e3499e6253",
+    "sha256": "58f7d1663d3d7772b40cd4b113ded29c26a81b414d811fd307ca219ef8a9ece1"
    }
   }
  },
@@ -637,7 +637,7 @@
    "Dérivation : du taux à la tangente",
    "Differentiation: rates and tangents"
   ],
-  "slides": 20,
+  "slides": 55,
   "kind": "extracted",
   "languages": [
    "fr",
@@ -645,22 +645,22 @@
   ],
   "editions": {
    "fr": {
-    "pages": 18,
+    "pages": 63,
     "pdf": "premiere-04-fr.pdf",
-    "bytes": 194406,
+    "bytes": 258267,
     "source": "premiere-04-fr-source.zip",
-    "sourceBytes": 19631,
-    "sourceSha256": "5fc91e85bdec5f9dbadf913fe2ef868262129c2b44ef5c8f79c9583ae8210eda",
-    "sha256": "b3e3503e203913893ff1f9bf84d5d06c83cfb5aaff7cd4a4f8b771d0fab038df"
+    "sourceBytes": 23095,
+    "sourceSha256": "c783e3f99803af3b52c2c50434f87f00b488212ad258726b65d312bca565ab7b",
+    "sha256": "7ef6785a44951e19359fe29e2a3b804989cbc0bc1e33fce061557d389cd93310"
    },
    "en": {
     "pages": 18,
     "pdf": "premiere-04-en.pdf",
-    "bytes": 194390,
+    "bytes": 194271,
     "source": "premiere-04-en-source.zip",
-    "sourceBytes": 19437,
-    "sourceSha256": "9d805b758495fec276a9f3815cae1ddeb0ef1bfc7d35c855e1606fafdd07d214",
-    "sha256": "bbe96482604d1e0b814f63403225970e9870785a8e683ea21ff233e5ae9fd262"
+    "sourceBytes": 19415,
+    "sourceSha256": "46f839c919fd7aa5f58e77a2d3959fc9c522b0e4108f4d7fe5c67fdad40e06b8",
+    "sha256": "b837b54ff4202565258a64b7b5f921ae3ab43243c62bd70ce7da417cb1cd0857"
    }
   }
  },
@@ -672,7 +672,7 @@
    "Probabilités conditionnelles et indépendance",
    "Conditional probability and independence"
   ],
-  "slides": 24,
+  "slides": 67,
   "kind": "extracted",
   "languages": [
    "fr",
@@ -680,22 +680,22 @@
   ],
   "editions": {
    "fr": {
-    "pages": 22,
+    "pages": 76,
     "pdf": "premiere-05-fr.pdf",
-    "bytes": 195758,
+    "bytes": 267232,
     "source": "premiere-05-fr-source.zip",
-    "sourceBytes": 13001,
-    "sourceSha256": "a9b5e167de7d9b1ed4b4f44774c4c7ea7cc49198c4aa6b5071be525e5936acf1",
-    "sha256": "2ffe7070a2ef3174cd217682c0152a8694d3b1a4816334effd1cb0397a07ab4e"
+    "sourceBytes": 16602,
+    "sourceSha256": "cdd76dc63815566ae7e3f61eefe6e73b5ef8821882bc560d3b6614145eb4bbdf",
+    "sha256": "9a37c21c1bc50a72331dbfba7db421a14b0a601c63c958ef360d041ce8c4a76a"
    },
    "en": {
     "pages": 22,
     "pdf": "premiere-05-en.pdf",
-    "bytes": 195140,
+    "bytes": 195028,
     "source": "premiere-05-en-source.zip",
-    "sourceBytes": 12793,
-    "sourceSha256": "deef2adcf90e5680a5c45b17b9a4eccb07f5794d48cee0f4c63de5e3e53a6127",
-    "sha256": "462baa8163fc271f6b0bf9a25da741acd0eb1e5d07e03675a9e214c0d8f8737a"
+    "sourceBytes": 12775,
+    "sourceSha256": "fa4fd32dbd5468c57a43239492460c618c517746b7b58441471ac60025df7154",
+    "sha256": "e5a3f9cc7867b1fbcac28098e1b68e0be016217a377754b433711186ccb3ce57"
    }
   }
  },
@@ -717,20 +717,20 @@
    "fr": {
     "pages": 22,
     "pdf": "premiere-06-fr.pdf",
-    "bytes": 201442,
+    "bytes": 201313,
     "source": "premiere-06-fr-source.zip",
-    "sourceBytes": 20778,
-    "sourceSha256": "6a989ccb91b1934427094b53cc7bda56fb27ff052c7e12586a87794d2092b540",
-    "sha256": "00b10ede42e7417a7af4af8c8944af69e2b5035a3771c507005cab45f005b85e"
+    "sourceBytes": 20739,
+    "sourceSha256": "cb4891616a44fe0520f70befc491474a32b62a6af81fe7e3e60e19752de18a96",
+    "sha256": "68b644335ca4f40094c7178c7dacce93b4af7b96c26259aa8d1ed35ff2dfcf61"
    },
    "en": {
     "pages": 22,
     "pdf": "premiere-06-en.pdf",
-    "bytes": 201056,
+    "bytes": 200934,
     "source": "premiere-06-en-source.zip",
-    "sourceBytes": 20659,
-    "sourceSha256": "9b4a6c81ba460f52a47e8598d07ea1a23430028d2968aa538e01c16137dd6bf3",
-    "sha256": "b7a347e4cab481d3136bdcd6b12ec8f743900ae4f3f07071f2e9178b03c578cf"
+    "sourceBytes": 20627,
+    "sourceSha256": "c866e2ea27191d5bcbabc587f3d02a01c8453dec1b1a3ccdb30636be7942d769",
+    "sha256": "206b2f9f061ae64ef886ed1af570e040990e8fe494ce09e11b3577b33665ab55"
    }
   }
  },
@@ -752,20 +752,20 @@
    "fr": {
     "pages": 18,
     "pdf": "premiere-07-fr.pdf",
-    "bytes": 190996,
+    "bytes": 190876,
     "source": "premiere-07-fr-source.zip",
-    "sourceBytes": 14195,
-    "sourceSha256": "b05db120b1514620193e0352c08dc49f6eda0873b34bcd6b1b3be7ec19289315",
-    "sha256": "1e411615e126071e9462ae238688be6c4787e526beb0cb2b7a61d48e27469d27"
+    "sourceBytes": 14142,
+    "sourceSha256": "ab159fe9f1848726dca6ea01108285c76c0ef7305fd18f7aaf5e9662607874fc",
+    "sha256": "291fa838a3429549d6ffe358fb453ab991ae7a59a066d4d3059ec3e2d06204d5"
    },
    "en": {
     "pages": 18,
     "pdf": "premiere-07-en.pdf",
-    "bytes": 190720,
+    "bytes": 190608,
     "source": "premiere-07-en-source.zip",
-    "sourceBytes": 13981,
-    "sourceSha256": "0ce08a2f1b3f2328226977b0db5baf2f16169d06f9ff60819771f41915495bfb",
-    "sha256": "2fa493f72d21e095db649ca7abbd7a601c2ad9da9eaa3e054b2427b2384c853f"
+    "sourceBytes": 13950,
+    "sourceSha256": "4e1ef818f1aae0a9475da1c99377ebfc6823bec7b822f564bb7349eb75361489",
+    "sha256": "6fd1aa86d57c6e2cc5e12693ef86005a5628f37fc023e7e3f27b2c1d10c955ec"
    }
   }
  },
@@ -787,20 +787,20 @@
    "fr": {
     "pages": 22,
     "pdf": "premiere-08-fr.pdf",
-    "bytes": 197862,
+    "bytes": 197748,
     "source": "premiere-08-fr-source.zip",
-    "sourceBytes": 16980,
-    "sourceSha256": "55274dc42e09b6ecadceba8b3cbb29c1f61432cfddfaa06d6c202c78d9ce9c32",
-    "sha256": "5b34c699e43f47fa5395e2b1844832d38684473ccd3dd440cc721fe58deef188"
+    "sourceBytes": 16944,
+    "sourceSha256": "1b0f1b6434594f3b8956e15f83774c468aae43bb2a0c46462b0165769e6c690d",
+    "sha256": "8c5f9a297abeb1e116e59e5ef127975b59c4f3d845a4ec627b106295d6fc4591"
    },
    "en": {
     "pages": 22,
     "pdf": "premiere-08-en.pdf",
-    "bytes": 197519,
+    "bytes": 197397,
     "source": "premiere-08-en-source.zip",
-    "sourceBytes": 16889,
-    "sourceSha256": "8aa700d9f53c56855ef99b19c4cdfed9f8d5e8ac12561068f4223889b5b53852",
-    "sha256": "10abbd931458ff5fecb1def711422628592254e0fc17d87d4abf8715eb6252b2"
+    "sourceBytes": 16870,
+    "sourceSha256": "3e330e9fb3c279ac58b5524c122dd5a29113c425f2fe8d96d029823fad430af3",
+    "sha256": "f5e7a7ca8c8a86e14f9f4db7dbf932e3aeebc3774171b079bfcc834a5d8d33d3"
    }
   }
  },
@@ -812,7 +812,7 @@
    "Fonction exponentielle et modèles continus",
    "The exponential function and continuous models"
   ],
-  "slides": 24,
+  "slides": 68,
   "kind": "extracted",
   "languages": [
    "fr",
@@ -820,22 +820,22 @@
   ],
   "editions": {
    "fr": {
-    "pages": 22,
+    "pages": 76,
     "pdf": "premiere-09-fr.pdf",
-    "bytes": 211981,
+    "bytes": 287543,
     "source": "premiere-09-fr-source.zip",
-    "sourceBytes": 30311,
-    "sourceSha256": "032980ea1212400226ed39ddd0c37d328133136f2f12ed1ce9530315e00f7e52",
-    "sha256": "0064212329a5eab8a828b13a29ac32a62cac6f7237de48db8f5421d1412297a4"
+    "sourceBytes": 34056,
+    "sourceSha256": "977eaceacc6a2ae765630c26093963b848265c43470e88ec0139b1edfae5c5a7",
+    "sha256": "40a731386407dfc818e375e0f8b6b3d033115d7a0f0c29e8f0a149767f2b3d46"
    },
    "en": {
     "pages": 22,
     "pdf": "premiere-09-en.pdf",
-    "bytes": 210499,
+    "bytes": 210315,
     "source": "premiere-09-en-source.zip",
-    "sourceBytes": 28769,
-    "sourceSha256": "f439beccab4aa67c46b84d9d3a05dc2d788525ccbc4ff748e092186a7aac7a50",
-    "sha256": "5c99ee4d6550006885980872315c176b2e76358e80888bd90e1aa7633ff8f83a"
+    "sourceBytes": 28715,
+    "sourceSha256": "c492fadc584f2909367fcf35b0fc87083b68d83f165a701e726f53ec437015f7",
+    "sha256": "e2888fa4f6506ff8a7b138d740f8e056b50f2f7c15e6ca8b0de543383cc0e2ff"
    }
   }
  },
@@ -857,685 +857,20 @@
    "fr": {
     "pages": 22,
     "pdf": "premiere-10-fr.pdf",
-    "bytes": 195293,
+    "bytes": 195190,
     "source": "premiere-10-fr-source.zip",
-    "sourceBytes": 15918,
-    "sourceSha256": "0fcb3151378f7e77c310f16f0ab2e145249959b74954adee44d3f5128f4e88a5",
-    "sha256": "835819dda2c8062e505d48f0018b2e1a124a216225c3b0c08907719f2d457a1f"
+    "sourceBytes": 15894,
+    "sourceSha256": "f244d30b882b1d120cab1f55e433194890c935e8cb6bd45b0609c081e980a376",
+    "sha256": "bf6e88fd2f8a8c65561ad518034eda4820fa23044cd513b52f27369d43a70d55"
    },
    "en": {
     "pages": 22,
     "pdf": "premiere-10-en.pdf",
-    "bytes": 195183,
+    "bytes": 195088,
     "source": "premiere-10-en-source.zip",
-    "sourceBytes": 15809,
-    "sourceSha256": "df1adfdf3eccffd8e603d386e9cbb8ef87d00146057707e03aa7b9a48f39f5ee",
-    "sha256": "38e374d3ede1c3e1387d4f960761d05715d4cc601c59bec5418d58d8fac23c7d"
-   }
-  }
- },
- {
-  "id": "expertes-01",
-  "course": "expertes",
-  "number": 1,
-  "title": [
-   "Nombres complexes : point de vue algébrique",
-   "Complex numbers: the algebraic point of view"
-  ],
-  "slides": 22,
-  "kind": "extracted",
-  "languages": [
-   "fr",
-   "en"
-  ],
-  "editions": {
-   "fr": {
-    "pages": 27,
-    "pdf": "expertes-01-fr.pdf",
-    "bytes": 206119,
-    "source": "expertes-01-fr-source.zip",
-    "sourceBytes": 9658,
-    "sourceSha256": "ed846a2017f65240af4c6c9fef4ffffc2d722da3e6f5753326b1de6b3f1c552e",
-    "sha256": "2ea376ad72cb648ecbee10f96c9fa491a745301f2335daa73a8b7ab048793180"
-   },
-   "en": {
-    "pages": 26,
-    "pdf": "expertes-01-en.pdf",
-    "bytes": 205223,
-    "source": "expertes-01-en-source.zip",
-    "sourceBytes": 9441,
-    "sourceSha256": "45acbb58d5a7505f50330eb119cb9b5a81d551ed3d00b3e2e3dc23867fa8cd9a",
-    "sha256": "6dd3a4e9f6a39ec9d96e7238b80cf444ae229906b80ded0a837b8c56103bfc74"
-   }
-  }
- },
- {
-  "id": "expertes-02",
-  "course": "expertes",
-  "number": 2,
-  "title": [
-   "Nombres complexes : point de vue géométrique",
-   "Complex numbers: the geometric point of view"
-  ],
-  "slides": 24,
-  "kind": "extracted",
-  "languages": [
-   "fr",
-   "en"
-  ],
-  "editions": {
-   "fr": {
-    "pages": 26,
-    "pdf": "expertes-02-fr.pdf",
-    "bytes": 208880,
-    "source": "expertes-02-fr-source.zip",
-    "sourceBytes": 13674,
-    "sourceSha256": "aca04d8ef471815108b64c21bcf13a21846a6323534c922543d38addcb0d42ef",
-    "sha256": "41200410b620785363cb68cd0e6c95f1eaca020b93eaddf228e6ac424141ca7a"
-   },
-   "en": {
-    "pages": 26,
-    "pdf": "expertes-02-en.pdf",
-    "bytes": 208787,
-    "source": "expertes-02-en-source.zip",
-    "sourceBytes": 13525,
-    "sourceSha256": "30cd329f683c6911d827d0d26cca5a918dc0e4f6c3b95230956354a5fe5cc24e",
-    "sha256": "f41a24e76d1283d671851f93f4fabccc928d81b82fb280cda31e027a5617b1a9"
-   }
-  }
- },
- {
-  "id": "expertes-03",
-  "course": "expertes",
-  "number": 3,
-  "title": [
-   "Nombres complexes et trigonométrie",
-   "Complex numbers and trigonometry"
-  ],
-  "slides": 22,
-  "kind": "extracted",
-  "languages": [
-   "fr",
-   "en"
-  ],
-  "editions": {
-   "fr": {
-    "pages": 22,
-    "pdf": "expertes-03-fr.pdf",
-    "bytes": 197857,
-    "source": "expertes-03-fr-source.zip",
-    "sourceBytes": 9133,
-    "sourceSha256": "224bb60140cebe7c73a28de386b232fb6cb2c7f87539af209df367e53c3e5546",
-    "sha256": "853ebf0b1bbd616830d25efd8f4c95ed231768c3bae201cc45ae4e43328f278f"
-   },
-   "en": {
-    "pages": 22,
-    "pdf": "expertes-03-en.pdf",
-    "bytes": 197092,
-    "source": "expertes-03-en-source.zip",
-    "sourceBytes": 9020,
-    "sourceSha256": "8e591bacaab505657c1871aaeed6ba563c55e91178bfd35d33c2b52a550a3417",
-    "sha256": "90393e4d619c6f87b28bd730270f54061d753f4cefb89516ea6400b6ad404772"
-   }
-  }
- },
- {
-  "id": "expertes-04",
-  "course": "expertes",
-  "number": 4,
-  "title": [
-   "Équations polynomiales",
-   "Polynomial equations"
-  ],
-  "slides": 19,
-  "kind": "extracted",
-  "languages": [
-   "fr",
-   "en"
-  ],
-  "editions": {
-   "fr": {
-    "pages": 22,
-    "pdf": "expertes-04-fr.pdf",
-    "bytes": 198276,
-    "source": "expertes-04-fr-source.zip",
-    "sourceBytes": 9086,
-    "sourceSha256": "2a23d3728dcb39c2dc5c6eeae32733274c507d92f7aec99b26ae9d810aff356e",
-    "sha256": "5c053d716cef54e9df9302c650dc12304f65a90e0eb2470b35e90ca8123c7315"
-   },
-   "en": {
-    "pages": 22,
-    "pdf": "expertes-04-en.pdf",
-    "bytes": 197880,
-    "source": "expertes-04-en-source.zip",
-    "sourceBytes": 8932,
-    "sourceSha256": "d468435906d845397816a7ab4378a1318faa1d7fcf352d51879c5e5cc1a44a6d",
-    "sha256": "bf6e346685dde69281dcf3b254b9a3741d99d2d78196c1653bd8c530c9ab52f9"
-   }
-  }
- },
- {
-  "id": "expertes-05",
-  "course": "expertes",
-  "number": 5,
-  "title": [
-   "Nombres complexes et géométrie",
-   "Complex numbers and geometry"
-  ],
-  "slides": 15,
-  "kind": "extracted",
-  "languages": [
-   "fr",
-   "en"
-  ],
-  "editions": {
-   "fr": {
-    "pages": 17,
-    "pdf": "expertes-05-fr.pdf",
-    "bytes": 195691,
-    "source": "expertes-05-fr-source.zip",
-    "sourceBytes": 11712,
-    "sourceSha256": "ef72817a9bf24104bd58413364f6140534cd0495c294e8c1ca5630bd0a09bd13",
-    "sha256": "f10b56b7b767ef0af7fd5b84e95cd6eb6049eb1220c8d47a95b12440737318ed"
-   },
-   "en": {
-    "pages": 17,
-    "pdf": "expertes-05-en.pdf",
-    "bytes": 194748,
-    "source": "expertes-05-en-source.zip",
-    "sourceBytes": 11553,
-    "sourceSha256": "3c7dab0a5290a1ba771ee72906e3f845c624c6ae465f95c4ac3cd455b14dd4d7",
-    "sha256": "d256341771dede4398f73f5ac63ba2a7468eabde8e9b02d225699aee444923ab"
-   }
-  }
- },
- {
-  "id": "expertes-06",
-  "course": "expertes",
-  "number": 6,
-  "title": [
-   "Divisibilité et congruences",
-   "Divisibility and congruences"
-  ],
-  "slides": 19,
-  "kind": "extracted",
-  "languages": [
-   "fr",
-   "en"
-  ],
-  "editions": {
-   "fr": {
-    "pages": 21,
-    "pdf": "expertes-06-fr.pdf",
-    "bytes": 195203,
-    "source": "expertes-06-fr-source.zip",
-    "sourceBytes": 8992,
-    "sourceSha256": "1da3b671ba02fd70846b57073e254e5db42318b35887cbc6807d0de33263bb59",
-    "sha256": "e9fcd60176e849432043b5fb5cb7bf93ddf71783d11d2b04a1300401404691cc"
-   },
-   "en": {
-    "pages": 21,
-    "pdf": "expertes-06-en.pdf",
-    "bytes": 194601,
-    "source": "expertes-06-en-source.zip",
-    "sourceBytes": 8832,
-    "sourceSha256": "0cc35e802f48623a3cf090992085431dff8a019af4f56f401e5031db95b7be11",
-    "sha256": "ae2db1d9deb34ed5abda782e99819c98b11632fa0c99a16c5d65e8f1df3cbe9d"
-   }
-  }
- },
- {
-  "id": "expertes-07",
-  "course": "expertes",
-  "number": 7,
-  "title": [
-   "PGCD, théorèmes de Bézout et de Gauss",
-   "GCD, Bézout's and Gauss's theorems"
-  ],
-  "slides": 21,
-  "kind": "extracted",
-  "languages": [
-   "fr",
-   "en"
-  ],
-  "editions": {
-   "fr": {
-    "pages": 25,
-    "pdf": "expertes-07-fr.pdf",
-    "bytes": 202108,
-    "source": "expertes-07-fr-source.zip",
-    "sourceBytes": 9257,
-    "sourceSha256": "4e574958c41235ee625e7979167c94f818d9c1dfc912c505a53a7f845639ab37",
-    "sha256": "b2e30b3cb103c0991459f5e7270c048d92684bcd571b27cdd97710fa5a1eea01"
-   },
-   "en": {
-    "pages": 25,
-    "pdf": "expertes-07-en.pdf",
-    "bytes": 201290,
-    "source": "expertes-07-en-source.zip",
-    "sourceBytes": 9109,
-    "sourceSha256": "9f9bc93ced5e33edfacf5366069668fef05b15d946c194d6bef0fdbfb4fbd266",
-    "sha256": "0428ec63473528ea86e5c1fe6a871f8ba0e0d7bf0310f00ac29315cf8879adbc"
-   }
-  }
- },
- {
-  "id": "expertes-08",
-  "course": "expertes",
-  "number": 8,
-  "title": [
-   "Nombres premiers et petit théorème de Fermat",
-   "Prime numbers and Fermat's little theorem"
-  ],
-  "slides": 22,
-  "kind": "extracted",
-  "languages": [
-   "fr",
-   "en"
-  ],
-  "editions": {
-   "fr": {
-    "pages": 26,
-    "pdf": "expertes-08-fr.pdf",
-    "bytes": 208460,
-    "source": "expertes-08-fr-source.zip",
-    "sourceBytes": 9576,
-    "sourceSha256": "f7fd7c51c4e43cd1913b5980498f11994d22d0444e0435ea489d0b3578f38e87",
-    "sha256": "e6aa7c203bbf436d9f7af5793b0cad269691dcb21ca55cf959cc9e237c70f4b8"
-   },
-   "en": {
-    "pages": 26,
-    "pdf": "expertes-08-en.pdf",
-    "bytes": 208076,
-    "source": "expertes-08-en-source.zip",
-    "sourceBytes": 9433,
-    "sourceSha256": "b2a9ba09d00bee73648f4b4a8b85abedc9a0abd20bbe6aea1f75543b9617e88e",
-    "sha256": "3a36bb21d193b32bb6865a3452ef2cad0ad0f0d7e62296d0c795d505d753799c"
-   }
-  }
- },
- {
-  "id": "expertes-09",
-  "course": "expertes",
-  "number": 9,
-  "title": [
-   "Matrices",
-   "Matrices"
-  ],
-  "slides": 22,
-  "kind": "extracted",
-  "languages": [
-   "fr",
-   "en"
-  ],
-  "editions": {
-   "fr": {
-    "pages": 23,
-    "pdf": "expertes-09-fr.pdf",
-    "bytes": 198911,
-    "source": "expertes-09-fr-source.zip",
-    "sourceBytes": 9254,
-    "sourceSha256": "7037ba35325aab10437b9af0add15db9e9567663143d60b0d72bf8fbba18214a",
-    "sha256": "c6058e3d9465d934be67efffe16399f724d7ed68e9d25a0d8398dda52b206c2e"
-   },
-   "en": {
-    "pages": 23,
-    "pdf": "expertes-09-en.pdf",
-    "bytes": 199152,
-    "source": "expertes-09-en-source.zip",
-    "sourceBytes": 9107,
-    "sourceSha256": "bf149b4f1ca043805724e4d8a7815c9bd1b8e035b182c00ab7b6c5c37f2cb56d",
-    "sha256": "af1bf91eae1117f391f447de1586f931f0790c1dba0924ecdb5033d019a92433"
-   }
-  }
- },
- {
-  "id": "expertes-10",
-  "course": "expertes",
-  "number": 10,
-  "title": [
-   "Graphes",
-   "Graphs"
-  ],
-  "slides": 14,
-  "kind": "extracted",
-  "languages": [
-   "fr",
-   "en"
-  ],
-  "editions": {
-   "fr": {
-    "pages": 17,
-    "pdf": "expertes-10-fr.pdf",
-    "bytes": 191677,
-    "source": "expertes-10-fr-source.zip",
-    "sourceBytes": 11316,
-    "sourceSha256": "330a6c418126ca3c620b063f2a46af7b8ed8e68e0bce4a3e27c67e06b5ccc8a7",
-    "sha256": "75792c449708203f0c27cecb8d09af79b56d108927e5e62e3ae1e2efc525fb64"
-   },
-   "en": {
-    "pages": 17,
-    "pdf": "expertes-10-en.pdf",
-    "bytes": 190968,
-    "source": "expertes-10-en-source.zip",
-    "sourceBytes": 11144,
-    "sourceSha256": "986ebfeaf099fcd9238f93781830614a54a6b9715bc359122b5798eb5bbd2a1a",
-    "sha256": "3fde8904682136e6639e6543e87c0af93d4ca936c7f86b953f4eafde5a088cfa"
-   }
-  }
- },
- {
-  "id": "expertes-11",
-  "course": "expertes",
-  "number": 11,
-  "title": [
-   "Suites de matrices et chaînes de Markov",
-   "Matrix sequences and Markov chains"
-  ],
-  "slides": 19,
-  "kind": "extracted",
-  "languages": [
-   "fr",
-   "en"
-  ],
-  "editions": {
-   "fr": {
-    "pages": 21,
-    "pdf": "expertes-11-fr.pdf",
-    "bytes": 198900,
-    "source": "expertes-11-fr-source.zip",
-    "sourceBytes": 9279,
-    "sourceSha256": "ffe0991c14aa08f689886a7fba964c40611b53e0903b219eba68fcbe7ece1f66",
-    "sha256": "8b9825b715235c987cfaef1383033a13244bd8529480b74a3c10b457d1884fc4"
-   },
-   "en": {
-    "pages": 21,
-    "pdf": "expertes-11-en.pdf",
-    "bytes": 197608,
-    "source": "expertes-11-en-source.zip",
-    "sourceBytes": 9116,
-    "sourceSha256": "ba922701ee9d8a8d584dac2bdb550fef0da2bd71f8e18758b1b3f5462b774491",
-    "sha256": "51c3b3b90c1960c8108a0eee7fc431898f8fd10e011867caa3dbbe4f263bc5ed"
-   }
-  }
- },
- {
-  "id": "stmg-01",
-  "course": "stmg",
-  "number": 1,
-  "title": [
-   "Suites numériques",
-   "Sequences"
-  ],
-  "slides": 39,
-  "kind": "extracted",
-  "languages": [
-   "fr",
-   "en"
-  ],
-  "editions": {
-   "fr": {
-    "pages": 39,
-    "pdf": "stmg-01-fr.pdf",
-    "bytes": 220611,
-    "source": "stmg-01-fr-source.zip",
-    "sourceBytes": 16700,
-    "sourceSha256": "8ce3b662056c5b17c8379a6ac0c7e19aeac558b4685a06b2ce2be4ef58387662",
-    "sha256": "793897634221491a321cd4179114e80704e67bb33d641a6e8ee57c71cb23522d"
-   },
-   "en": {
-    "pages": 39,
-    "pdf": "stmg-01-en.pdf",
-    "bytes": 219139,
-    "source": "stmg-01-en-source.zip",
-    "sourceBytes": 16495,
-    "sourceSha256": "ef2f66d1b1b213530ccfb8c369a3f7ef8096bb87ad08f9355e6976ea990fe819",
-    "sha256": "8b72bc49eb36b45fba4df670026d4e142123e7600ddb11cd9a68451595735aba"
-   }
-  }
- },
- {
-  "id": "stmg-02",
-  "course": "stmg",
-  "number": 2,
-  "title": [
-   "Fonctions exponentielles",
-   "Exponential functions"
-  ],
-  "slides": 46,
-  "kind": "extracted",
-  "languages": [
-   "fr",
-   "en"
-  ],
-  "editions": {
-   "fr": {
-    "pages": 45,
-    "pdf": "stmg-02-fr.pdf",
-    "bytes": 253671,
-    "source": "stmg-02-fr-source.zip",
-    "sourceBytes": 41630,
-    "sourceSha256": "e6ce6a78738161f92936f3b3ed77619d13fc3ebe9cc5e28ad7ff75fb0beb7bb0",
-    "sha256": "65bf9790c5a8d6d643c0697f6165e8a5781bdd19f0935ce3b12459fe59c696d1"
-   },
-   "en": {
-    "pages": 45,
-    "pdf": "stmg-02-en.pdf",
-    "bytes": 256544,
-    "source": "stmg-02-en-source.zip",
-    "sourceBytes": 42464,
-    "sourceSha256": "b30499a6f07eff950cdc5dc3a8ce0ca2a395ad49b4bcc2a5585bd4a17d28a5ea",
-    "sha256": "e83777511bbbd9a6f56cfd12b3243baf8d8655bb84b78f2a5138e88c09a0c6c1"
-   }
-  }
- },
- {
-  "id": "stmg-03",
-  "course": "stmg",
-  "number": 3,
-  "title": [
-   "Fonction logarithme décimal",
-   "The common logarithm"
-  ],
-  "slides": 46,
-  "kind": "extracted",
-  "languages": [
-   "fr",
-   "en"
-  ],
-  "editions": {
-   "fr": {
-    "pages": 45,
-    "pdf": "stmg-03-fr.pdf",
-    "bytes": 227594,
-    "source": "stmg-03-fr-source.zip",
-    "sourceBytes": 17530,
-    "sourceSha256": "65b716586db1ee8bfbf77fd667714a4e56fa2662d5262717b3f6ad956f5d2911",
-    "sha256": "34ef59d5ad262013bb84c0e1850a6cf868b591deea87e485e07871ab3147ed11"
-   },
-   "en": {
-    "pages": 45,
-    "pdf": "stmg-03-en.pdf",
-    "bytes": 225867,
-    "source": "stmg-03-en-source.zip",
-    "sourceBytes": 17356,
-    "sourceSha256": "4298e32ce3af72bfc2a5b1dfc3a97f24974855b020c2a01f621de8e8a7b8da2f",
-    "sha256": "75eb996d9866e8accb36aafc9b827396183973cea8b24097757ef44697d965f7"
-   }
-  }
- },
- {
-  "id": "stmg-04",
-  "course": "stmg",
-  "number": 4,
-  "title": [
-   "Fonction inverse",
-   "The reciprocal function"
-  ],
-  "slides": 46,
-  "kind": "extracted",
-  "languages": [
-   "fr",
-   "en"
-  ],
-  "editions": {
-   "fr": {
-    "pages": 44,
-    "pdf": "stmg-04-fr.pdf",
-    "bytes": 232543,
-    "source": "stmg-04-fr-source.zip",
-    "sourceBytes": 23349,
-    "sourceSha256": "c7dc11ea1bc758c6457a7d9d8a283979ccb55a068dd003dcad049b73efa4f6a8",
-    "sha256": "b664728aecd6c766d9ef20eeef47402659171ed84889bba679e7f7ad5d189aa1"
-   },
-   "en": {
-    "pages": 44,
-    "pdf": "stmg-04-en.pdf",
-    "bytes": 228428,
-    "source": "stmg-04-en-source.zip",
-    "sourceBytes": 20215,
-    "sourceSha256": "7c7e4f3faff47391d00536b5a49dc686efb70bc9713f60141bd7bdc4d4c27c7a",
-    "sha256": "7e9d1115b900974962a32dec44ac3d892609f059c27d2153cc28cb9672905212"
-   }
-  }
- },
- {
-  "id": "stmg-05",
-  "course": "stmg",
-  "number": 5,
-  "title": [
-   "Statistiques à deux variables quantitatives",
-   "Bivariate statistics"
-  ],
-  "slides": 44,
-  "kind": "extracted",
-  "languages": [
-   "fr",
-   "en"
-  ],
-  "editions": {
-   "fr": {
-    "pages": 43,
-    "pdf": "stmg-05-fr.pdf",
-    "bytes": 231021,
-    "source": "stmg-05-fr-source.zip",
-    "sourceBytes": 27186,
-    "sourceSha256": "19066b12f2f2f2098dadfcd1d00a8c94daffb970a1be9c5633335aff2a7bb078",
-    "sha256": "f35ad1713afa0d307d7e17f00913ccfbb0b5de085b97a9e7d4ff49fc3dd6c14b"
-   },
-   "en": {
-    "pages": 43,
-    "pdf": "stmg-05-en.pdf",
-    "bytes": 229727,
-    "source": "stmg-05-en-source.zip",
-    "sourceBytes": 26958,
-    "sourceSha256": "1420e4df81407ac7a76096fa1e40132a27a58b1d60225a35577f4391779d165e",
-    "sha256": "288617e7b8cb9124caf758b9cd3e12f4770e95a34da3b8b1209cb9c46d490b53"
-   }
-  }
- },
- {
-  "id": "stmg-06",
-  "course": "stmg",
-  "number": 6,
-  "title": [
-   "Probabilités conditionnelles",
-   "Conditional probability"
-  ],
-  "slides": 46,
-  "kind": "extracted",
-  "languages": [
-   "fr",
-   "en"
-  ],
-  "editions": {
-   "fr": {
-    "pages": 44,
-    "pdf": "stmg-06-fr.pdf",
-    "bytes": 223686,
-    "source": "stmg-06-fr-source.zip",
-    "sourceBytes": 17712,
-    "sourceSha256": "a485ccc9601e91dbfc5aefe468bcb8374e875367c62403711b342b222b1eb327",
-    "sha256": "f626fc2dbe7bdbc884cfbd3ffcc7d0071c546e800e777a2e180f1022184e77f1"
-   },
-   "en": {
-    "pages": 44,
-    "pdf": "stmg-06-en.pdf",
-    "bytes": 221927,
-    "source": "stmg-06-en-source.zip",
-    "sourceBytes": 17486,
-    "sourceSha256": "decfe1faef1997f1da2a9aff30fbee94c75ff782d0f0f927f7e6a01faf37d117",
-    "sha256": "b9a22f8283b86a1855b92d07134a108de577bc0c2c034ea2adb5c5ebc33ec68f"
-   }
-  }
- },
- {
-  "id": "stmg-07",
-  "course": "stmg",
-  "number": 7,
-  "title": [
-   "Variables aléatoires discrètes et loi binomiale",
-   "Discrete random variables and the binomial distribution"
-  ],
-  "slides": 30,
-  "kind": "extracted",
-  "languages": [
-   "fr",
-   "en"
-  ],
-  "editions": {
-   "fr": {
-    "pages": 28,
-    "pdf": "stmg-07-fr.pdf",
-    "bytes": 202083,
-    "source": "stmg-07-fr-source.zip",
-    "sourceBytes": 12350,
-    "sourceSha256": "2e199571c8971f20cfde4716d22cc2bcf5c041ec3b3e900c16809b8cb9a8e0e8",
-    "sha256": "f524535321131f7e65f0bc184fc3ffda271159dbd6b82d08088719f1cd85a249"
-   },
-   "en": {
-    "pages": 28,
-    "pdf": "stmg-07-en.pdf",
-    "bytes": 200730,
-    "source": "stmg-07-en-source.zip",
-    "sourceBytes": 12197,
-    "sourceSha256": "b1a607048f59443549724103e900cfdcee7476e7d8cb3e5405d3e3e55533c99e",
-    "sha256": "e1b8d9962cbe16cd43ff620d6355ec30900e6c20b2f8b3f4d1232c70f24da468"
-   }
-  }
- },
- {
-  "id": "stmg-08",
-  "course": "stmg",
-  "number": 8,
-  "title": [
-   "Révisions et consolidation",
-   "Revision and consolidation"
-  ],
-  "slides": 23,
-  "kind": "extracted",
-  "languages": [
-   "fr",
-   "en"
-  ],
-  "editions": {
-   "fr": {
-    "pages": 28,
-    "pdf": "stmg-08-fr.pdf",
-    "bytes": 206189,
-    "source": "stmg-08-fr-source.zip",
-    "sourceBytes": 16561,
-    "sourceSha256": "e0712560980948b1e7f73d6eab9c8a19b193ddb26b14e0fc68fcb95ef1d32fdf",
-    "sha256": "264296ef365852923fb7c2ac7b6fb3a574c43dad3c218e818cad2ec9447e461e"
-   },
-   "en": {
-    "pages": 28,
-    "pdf": "stmg-08-en.pdf",
-    "bytes": 205938,
-    "source": "stmg-08-en-source.zip",
-    "sourceBytes": 16427,
-    "sourceSha256": "7855ea9408a8cfcb90de8cb043ad5e5f6f2ec369a000b0e2fff68dc100b61f53",
-    "sha256": "a36d63a7dbe27a85b1f8542d223e43d1b55d06fe9a36bd7025300541fa2f16f3"
+    "sourceBytes": 15796,
+    "sourceSha256": "34989e1d7d93e1b3a8faf61860ecbeee953e46816c1d0ca791283a15582f8596",
+    "sha256": "015a9b7eb919871c584b80b0365deb6a826ec857158551056c1c80d2436999ef"
    }
   }
  },
@@ -1557,20 +892,20 @@
    "fr": {
     "pages": 14,
     "pdf": "terminale-01-fr.pdf",
-    "bytes": 184041,
+    "bytes": 184039,
     "source": "terminale-01-fr-source.zip",
     "sourceBytes": 8832,
     "sourceSha256": "59ff38c7d208eaef8e5af11e309452f79db71410595a1d0d0a241f7f0642220c",
-    "sha256": "665e26c1eaa02f2484fd45a89276bc5381aa78238594e17c0a5c5247dcdbd030"
+    "sha256": "1ac5e552be9d4efe9be32c3339702386647ad9c1f59cf480fe91d04e42200e77"
    },
    "en": {
     "pages": 14,
     "pdf": "terminale-01-en.pdf",
-    "bytes": 183039,
+    "bytes": 183041,
     "source": "terminale-01-en-source.zip",
     "sourceBytes": 8739,
     "sourceSha256": "ce5cad5677e673f3d590e4abc03ee7c428c83a61b4c773729490907e8af5cbc4",
-    "sha256": "f5d78da5e87cb736b787bdab02777bd0f3903de95588f2418b75b94bc34e8d05"
+    "sha256": "3229de660bbd3747e362ce4610fc2ef72fa4fcee2a092ba06574204b134c3b7f"
    }
   }
  },
@@ -1592,20 +927,20 @@
    "fr": {
     "pages": 14,
     "pdf": "terminale-02-fr.pdf",
-    "bytes": 183673,
+    "bytes": 183668,
     "source": "terminale-02-fr-source.zip",
-    "sourceBytes": 11581,
-    "sourceSha256": "caa7d9a900c1ec367d5ea73b7f6177172b0be64515c1d9f1c312705a0302bb85",
-    "sha256": "41e0bdc2da6d503013b2a257b707d86cd0940b18c2d9d9d7c405b795b8eff424"
+    "sourceBytes": 11618,
+    "sourceSha256": "ae262d768e82ff40b1686e1b45c184176ce8d5d665095590a74fdd95f75ab2bc",
+    "sha256": "6ba7075f29a73e0ad596e3c4d860e2219f449e5a8ec1412cb53b341864fc8001"
    },
    "en": {
     "pages": 13,
     "pdf": "terminale-02-en.pdf",
-    "bytes": 182564,
+    "bytes": 182551,
     "source": "terminale-02-en-source.zip",
-    "sourceBytes": 11460,
-    "sourceSha256": "ad01d8ccba8ab8385fbcc50eafa16f31bca55fbb7454060be4035bc8572aa90b",
-    "sha256": "91c3a1e1bbf403ad196bbf4f049f1f24c3631581d2df8b2d20c1f4fa1dc6d581"
+    "sourceBytes": 11497,
+    "sourceSha256": "d133eb25cbb64ab66122e7f148494d028ce0a176e90a14ac82aa2dee0424806b",
+    "sha256": "27d60e68c07cec64333030d34b6a73d8eb79530155517b02f648049780fb61c8"
    }
   }
  },
@@ -1627,20 +962,20 @@
    "fr": {
     "pages": 16,
     "pdf": "terminale-03-fr.pdf",
-    "bytes": 190195,
+    "bytes": 190180,
     "source": "terminale-03-fr-source.zip",
-    "sourceBytes": 14887,
-    "sourceSha256": "cdf2f777143c91f76c2a86e389657ff4f1b7c0a78a9799fc168019b9e181f0c9",
-    "sha256": "2d22af28638f74b612203b8725641cbd451efb1ede662efd744f4b873dc1cd36"
+    "sourceBytes": 14923,
+    "sourceSha256": "2805f85a5fc0a843856278bead721d90020a80c728632ac78e8b2a08bcb83083",
+    "sha256": "7499b0076c6519135f174b8c6e78c105aa9a26ee2a88eb17af72ead69087a705"
    },
    "en": {
     "pages": 16,
     "pdf": "terminale-03-en.pdf",
-    "bytes": 189955,
+    "bytes": 189937,
     "source": "terminale-03-en-source.zip",
-    "sourceBytes": 14803,
-    "sourceSha256": "aeb1e31ae270ce2a7a3a3711d093501e0c0581ce58ad1d353fbcc15c60d7b57a",
-    "sha256": "4f6f7daeea8db57e9839f9e888a270094325f3a4f2b2a35323739117cce3f0e3"
+    "sourceBytes": 14839,
+    "sourceSha256": "5701562d3c336750381886b19d4441d063ed6c1d75895f1fad53c761b069ed3d",
+    "sha256": "3a77494968f1f8be20b2bc50b35da3f929dc7c28b827be75448bfe26037995b6"
    }
   }
  },
@@ -1662,20 +997,20 @@
    "fr": {
     "pages": 16,
     "pdf": "terminale-04-fr.pdf",
-    "bytes": 185837,
+    "bytes": 185835,
     "source": "terminale-04-fr-source.zip",
     "sourceBytes": 8806,
     "sourceSha256": "03d8ab3e6b0d47b88d5d40ea6e0ebd96a184c293cddb1eb6279b9de1676a8cf3",
-    "sha256": "65f7bc9275200f147a2b00810d7c9851140787178953054a67f3febf7e79c10f"
+    "sha256": "896413db56528e63757279c82b2cf9972d51f4e3bca61ad09933908c470984e8"
    },
    "en": {
     "pages": 16,
     "pdf": "terminale-04-en.pdf",
-    "bytes": 185738,
+    "bytes": 185739,
     "source": "terminale-04-en-source.zip",
     "sourceBytes": 8706,
     "sourceSha256": "74e10c554eb02af6eb4be6460b44c01e640468354cd0c4f3682d5e1a8f697618",
-    "sha256": "8acb3de28c3348a4f36bfa518f12c64553941f9a54dc348372062272fabe805b"
+    "sha256": "398b089e12618887d5d5aaca24189972468b414c17e1b478f70077333ff2146e"
    }
   }
  },
@@ -1697,20 +1032,20 @@
    "fr": {
     "pages": 16,
     "pdf": "terminale-05-fr.pdf",
-    "bytes": 182236,
+    "bytes": 182237,
     "source": "terminale-05-fr-source.zip",
     "sourceBytes": 8644,
     "sourceSha256": "14f06a54eb4aabf37536a6c953621556fc0124408a0e4e9691457a3afccafeba",
-    "sha256": "00770ed1fd9ab94e8975a624d69ae70c931d11263f4e1d364b5eb514dd32ff4b"
+    "sha256": "d35c8a8b94640400cf03a8a99d56b6af16ce4d585b4043b5133d66f184e82c1d"
    },
    "en": {
     "pages": 16,
     "pdf": "terminale-05-en.pdf",
-    "bytes": 182471,
+    "bytes": 182472,
     "source": "terminale-05-en-source.zip",
     "sourceBytes": 8533,
     "sourceSha256": "2f92819feb060bbdec8fdbb76b0e170f22a645b6ac0672b7608c64d8e0e363dc",
-    "sha256": "398bace89022df09967e21e00e50e26831fb423edee55d30b5aa19c75138b4f7"
+    "sha256": "985293df7c87ab0c26ef3aca1fa09888c55b907809e34b3024d216a34dd312f6"
    }
   }
  },
@@ -1732,20 +1067,20 @@
    "fr": {
     "pages": 16,
     "pdf": "terminale-06-fr.pdf",
-    "bytes": 190367,
+    "bytes": 190373,
     "source": "terminale-06-fr-source.zip",
-    "sourceBytes": 14086,
-    "sourceSha256": "cb1b103cd38f970f20e0ed57365ea77a8a4d2be8693672da9c40edaa161b5af2",
-    "sha256": "ec3600edb82b1387793766e522c21f4113f9f2b0500553a6a9154f6eb0ea480a"
+    "sourceBytes": 14145,
+    "sourceSha256": "7cf9dfa93c9f8fb539e346f375ad138ba6c82b376af64ff7186e54bab62d2c31",
+    "sha256": "ce67e3e987c1b814f9e862c4a2d63d97861a48619f9702907285df0e9dc5a816"
    },
    "en": {
     "pages": 16,
     "pdf": "terminale-06-en.pdf",
-    "bytes": 190235,
+    "bytes": 190236,
     "source": "terminale-06-en-source.zip",
-    "sourceBytes": 13961,
-    "sourceSha256": "fafde04b5b57fa7b7637914b8e346acd6d78ae9073b861f72c92a5fcb15bc42a",
-    "sha256": "d18061e1e8dc4b58039c2cc55ed8afc2156c180360ed5f4ab3c75083b458016e"
+    "sourceBytes": 14020,
+    "sourceSha256": "97a5c47f07d4351d258f680ef5804bef42f2f2ffea7ef4ccb75b84ad7e99d050",
+    "sha256": "484609404e5aa4332652ce010a8f6dc7ffd33dcca5f56a439d4e94f119625473"
    }
   }
  },
@@ -1771,16 +1106,16 @@
     "source": "terminale-07-fr-source.zip",
     "sourceBytes": 9052,
     "sourceSha256": "af707eb37fc30f28a545de171aa77e2b1b52945419be1d04b7bd6dbbbf8d8a49",
-    "sha256": "d0145edbf614db6dcbada962109ec6963607868381808881dfaa770f191bc2ec"
+    "sha256": "4005f857da38c68721c8a9559cf82310d2eadfabe80e96dcd1537d970df20d73"
    },
    "en": {
     "pages": 14,
     "pdf": "terminale-07-en.pdf",
-    "bytes": 184398,
+    "bytes": 184399,
     "source": "terminale-07-en-source.zip",
     "sourceBytes": 8956,
     "sourceSha256": "758b37f8832dd105f09968293de24fc1227bf5334802ef29d2e76af897e80f5b",
-    "sha256": "5122b201a86f9d4589d4ab8248e744596ffae2cbe601bd3a2a6d2a84c1fa6e47"
+    "sha256": "59d4934cb66de4baf349f086b473a920cb3ad31614e6988817f2a312538c634f"
    }
   }
  },
@@ -1802,20 +1137,20 @@
    "fr": {
     "pages": 15,
     "pdf": "terminale-08-fr.pdf",
-    "bytes": 190461,
+    "bytes": 190464,
     "source": "terminale-08-fr-source.zip",
-    "sourceBytes": 16082,
-    "sourceSha256": "4c5bb317eab831f2ebf7e8a88ce6cc576d83878a4884327a44f0aa0989287ffc",
-    "sha256": "bfbb6e08bd6cdf3b829fa8eb3c580889c71ba2a981f9772424e1f402523f54f1"
+    "sourceBytes": 16124,
+    "sourceSha256": "45178a2de46bb0369f991b46c24fafca3e201e51373712f3e40cc4a563942c45",
+    "sha256": "fb18b389af7f1c30a51cff5a25d9e6707c7f8a23732b40b1316aa9cd314b83a9"
    },
    "en": {
     "pages": 14,
     "pdf": "terminale-08-en.pdf",
-    "bytes": 188556,
+    "bytes": 188558,
     "source": "terminale-08-en-source.zip",
-    "sourceBytes": 15999,
-    "sourceSha256": "7b53f5aa3a0a5b22538497a51f3d6034bb8870aba22fd25b40619bcb5e5b3a8f",
-    "sha256": "f2a2387962766ad9c5f6c7d2c2ce156e1a5d051a78a570b3dc33b8273719c72e"
+    "sourceBytes": 16041,
+    "sourceSha256": "5d5a2bf8318d7c10c3a0d8b8aa28d2a069b89f69355a4b743486ec8a60d15de4",
+    "sha256": "2b646576de61ba96d98c988d54706c33e94c4bb836f462534dcfa2453370e24d"
    }
   }
  },
@@ -1837,20 +1172,20 @@
    "fr": {
     "pages": 17,
     "pdf": "terminale-09-fr.pdf",
-    "bytes": 190497,
+    "bytes": 190506,
     "source": "terminale-09-fr-source.zip",
     "sourceBytes": 8715,
     "sourceSha256": "2d2363d54fe483aca5a7da5f46e472a40114a6fd2bd2b5782bb0032c89a797b6",
-    "sha256": "0e3aa0b716d401406ea5b118f59b863afef0b5c00cec1c098f7265ef48301eee"
+    "sha256": "864aa26d4974454192681b883128cc18e8fc367dc20d762945bef7717ba0b7cb"
    },
    "en": {
     "pages": 17,
     "pdf": "terminale-09-en.pdf",
-    "bytes": 190477,
+    "bytes": 190474,
     "source": "terminale-09-en-source.zip",
     "sourceBytes": 8581,
     "sourceSha256": "b0582f15ac73f82bb551929844e9155bcc378d002fc1030b66cbb9c2788553da",
-    "sha256": "1749e08ba23f6bb213551e277dff1c587f0d0e35afe4c3c421da4122554b84bb"
+    "sha256": "275a7813512edc72736999873bfb3f0bc50ebf7f58a6fa501b25446189a97192"
    }
   }
  },
@@ -1872,20 +1207,20 @@
    "fr": {
     "pages": 15,
     "pdf": "terminale-10-fr.pdf",
-    "bytes": 184660,
+    "bytes": 184661,
     "source": "terminale-10-fr-source.zip",
     "sourceBytes": 8793,
     "sourceSha256": "085496d7d1dda1cf2ca5003357c29701e4c13226d68ad7a0dfd2fbe5a2f52287",
-    "sha256": "8cd8b7ee33b803a8fb488f3cca323049c05da25e824ca2c3b06c2dea0758812a"
+    "sha256": "fb3accc709b584ea53988bcac86137f2c6e38368b7addc34d7925a81292ed5c2"
    },
    "en": {
     "pages": 15,
     "pdf": "terminale-10-en.pdf",
-    "bytes": 184045,
+    "bytes": 184042,
     "source": "terminale-10-en-source.zip",
     "sourceBytes": 8669,
     "sourceSha256": "c6801f964ed0f3187ecbc3c15d0122f9b202a86278b24e2b0a87c570202aa334",
-    "sha256": "de6e41315dda270ff9b3ce2bfa4b418c11a0ceafa3129ae5e4c2b72e8137e0bf"
+    "sha256": "ba1d51f59a5f490f81212ad0e85329a83a074589b5c4754ca079278e5d0011fd"
    }
   }
  },
@@ -1907,20 +1242,20 @@
    "fr": {
     "pages": 17,
     "pdf": "terminale-11-fr.pdf",
-    "bytes": 192035,
+    "bytes": 192030,
     "source": "terminale-11-fr-source.zip",
-    "sourceBytes": 14038,
-    "sourceSha256": "21b7021b0c9c2b1c072c04fe004ea9cec6fbf5a20f914369d760bf29ed01e96d",
-    "sha256": "b0441a0cbae2ea4717b97e003f338c56e1fed529ce87c75ac7f9585d6f607c55"
+    "sourceBytes": 14078,
+    "sourceSha256": "483d9f3c62c7418da3c55343f4482d79bad90c24c5866eb620aadf6b58f716e8",
+    "sha256": "d860b381bb20704bf1a0ef78562f5d5fc30ee45c1d1ef2db2886051be2ef460f"
    },
    "en": {
     "pages": 17,
     "pdf": "terminale-11-en.pdf",
     "bytes": 191432,
     "source": "terminale-11-en-source.zip",
-    "sourceBytes": 13925,
-    "sourceSha256": "8c0214ecfde026b3eaa040ebe7d3e552aef4ec9950bf620d64714b52239e8bf6",
-    "sha256": "55b989de8ec7da3d8794cf48a49c3556edd7b0d5ce85fc34aa8955f745da7f25"
+    "sourceBytes": 13965,
+    "sourceSha256": "bf5d508fcd2e21485d19d894256615c3ee7be0eed4fbad0b78f1f9442786f67b",
+    "sha256": "190f3f469cbbc3f94b850df93d0aaf9f3aa77921634f1ff7315d10a0d18228bc"
    }
   }
  },
@@ -1942,20 +1277,20 @@
    "fr": {
     "pages": 17,
     "pdf": "terminale-12-fr.pdf",
-    "bytes": 191080,
+    "bytes": 191082,
     "source": "terminale-12-fr-source.zip",
     "sourceBytes": 8785,
     "sourceSha256": "0cee1deb630f1c535fe9aea7382fa2cc8275a937b0a4ad63bfe959cfbdf9bc05",
-    "sha256": "373d7bc3f0aaeeba4823415594a48f2c9cb6932662d6b5413937abd034a6a8cf"
+    "sha256": "2839e221ee2befd1aa601167b0439bb875fa446d0775645e48c5b40af0afd395"
    },
    "en": {
     "pages": 17,
     "pdf": "terminale-12-en.pdf",
-    "bytes": 190928,
+    "bytes": 190935,
     "source": "terminale-12-en-source.zip",
     "sourceBytes": 8681,
     "sourceSha256": "146b512dc2e259c9437f91025092e8564b93b29aa97c29a60580f0ab4a30d6eb",
-    "sha256": "a225dbbf615fd1bf42e49def4ba6885992484f751debb8abb8a6efb03638889c"
+    "sha256": "585f1f53439ff5f7c8229def7590178e8f4c63589715400f62517782ee4ac8b6"
    }
   }
  },
@@ -1977,20 +1312,20 @@
    "fr": {
     "pages": 14,
     "pdf": "terminale-13-fr.pdf",
-    "bytes": 183788,
+    "bytes": 183779,
     "source": "terminale-13-fr-source.zip",
     "sourceBytes": 8554,
     "sourceSha256": "c558b2035aa59fceb72db66986781f7d6446c0fa06ffccec5509f285180592a1",
-    "sha256": "bb8dab3b4ef9dff2a2c1ce60665f826c955d6a0752cc2b49250060e3868054ee"
+    "sha256": "3d00d0d287a573a20b6218d4b06e474a7f129ff998fbe530743d0c369bfc02f0"
    },
    "en": {
     "pages": 14,
     "pdf": "terminale-13-en.pdf",
-    "bytes": 183745,
+    "bytes": 183744,
     "source": "terminale-13-en-source.zip",
     "sourceBytes": 8405,
     "sourceSha256": "6ba3d6c9ff6ffc142a11329366d6206a4d17f583a66a737b2729df32c892bac8",
-    "sha256": "8dfb0f24a92eb17ed3298c8286eb88b9cc6bf4c20f1c677527fabc320017e089"
+    "sha256": "d92d5e6857c1f521226fe18d5a7dac62572874a571dd88b2d0e9f090f092eca3"
    }
   }
  },
@@ -2012,20 +1347,685 @@
    "fr": {
     "pages": 13,
     "pdf": "terminale-14-fr.pdf",
-    "bytes": 184260,
+    "bytes": 184241,
     "source": "terminale-14-fr-source.zip",
-    "sourceBytes": 13938,
-    "sourceSha256": "473f75f5b089bf0ba06a105ff4b5ae70f508c723792fda0758aea16d41682844",
-    "sha256": "960971fac9b0ff899a6e3769ebba1863454de213fc81b96c840eb55298377b69"
+    "sourceBytes": 13971,
+    "sourceSha256": "76d2490974d13a0631042f769aaac82b606aebea959414249c138eaffe5b29b7",
+    "sha256": "5ceb25f309ea58063fc9aab62f8552a06f5ade9dfaeb93d8ec77cbdee68c2ac2"
    },
    "en": {
     "pages": 13,
     "pdf": "terminale-14-en.pdf",
-    "bytes": 184454,
+    "bytes": 184438,
     "source": "terminale-14-en-source.zip",
-    "sourceBytes": 13834,
-    "sourceSha256": "1490619a1496b8d6ad7ac2ca956bba46bc55a1ead2f6640be5b0ec8ebfad3010",
-    "sha256": "bee38c276152bb12e14e04de693b591b67aa8106711cb2c1e83d8a0d5a3ac813"
+    "sourceBytes": 13867,
+    "sourceSha256": "5ee82d0462f6fd6f005898938f248cf9727d0f20ebec46e7be4e1e558c651c3c",
+    "sha256": "fbae4c4d40a3b0bb42920ca5533f69053049daff91203d08340df4460df80d8c"
+   }
+  }
+ },
+ {
+  "id": "expertes-01",
+  "course": "expertes",
+  "number": 1,
+  "title": [
+   "Nombres complexes : point de vue algébrique",
+   "Complex numbers: the algebraic point of view"
+  ],
+  "slides": 22,
+  "kind": "extracted",
+  "languages": [
+   "fr",
+   "en"
+  ],
+  "editions": {
+   "fr": {
+    "pages": 27,
+    "pdf": "expertes-01-fr.pdf",
+    "bytes": 206007,
+    "source": "expertes-01-fr-source.zip",
+    "sourceBytes": 9658,
+    "sourceSha256": "ed846a2017f65240af4c6c9fef4ffffc2d722da3e6f5753326b1de6b3f1c552e",
+    "sha256": "afb0dbc7e7bd002de8866edc2a271e42026549adfeac2961349ccad79bcd6265"
+   },
+   "en": {
+    "pages": 26,
+    "pdf": "expertes-01-en.pdf",
+    "bytes": 205098,
+    "source": "expertes-01-en-source.zip",
+    "sourceBytes": 9441,
+    "sourceSha256": "45acbb58d5a7505f50330eb119cb9b5a81d551ed3d00b3e2e3dc23867fa8cd9a",
+    "sha256": "ad033a526a666df6a2ba21e0a9e05d58b24d3ea24380c1016bb73da6229384da"
+   }
+  }
+ },
+ {
+  "id": "expertes-02",
+  "course": "expertes",
+  "number": 2,
+  "title": [
+   "Nombres complexes : point de vue géométrique",
+   "Complex numbers: the geometric point of view"
+  ],
+  "slides": 24,
+  "kind": "extracted",
+  "languages": [
+   "fr",
+   "en"
+  ],
+  "editions": {
+   "fr": {
+    "pages": 26,
+    "pdf": "expertes-02-fr.pdf",
+    "bytes": 208749,
+    "source": "expertes-02-fr-source.zip",
+    "sourceBytes": 13647,
+    "sourceSha256": "f03af827f1197b7607cb941e3c7786d4d67aa8f4ea3b0c2b58d3a85147af39d1",
+    "sha256": "487e38f8ad1045eab6d6a298c0bcf91ca7e7cf16ea87dd7fa4f55ac20f442afb"
+   },
+   "en": {
+    "pages": 26,
+    "pdf": "expertes-02-en.pdf",
+    "bytes": 208668,
+    "source": "expertes-02-en-source.zip",
+    "sourceBytes": 13504,
+    "sourceSha256": "ac2dfc5361fe7d370ef2a4b49115887afb70aefdfb7034a0d50741c6cd78cfcb",
+    "sha256": "9b830433a31c5ca6b1b1ce19d12712a165a5ef4f9ccb88341a6e80534b5cd36d"
+   }
+  }
+ },
+ {
+  "id": "expertes-03",
+  "course": "expertes",
+  "number": 3,
+  "title": [
+   "Nombres complexes et trigonométrie",
+   "Complex numbers and trigonometry"
+  ],
+  "slides": 22,
+  "kind": "extracted",
+  "languages": [
+   "fr",
+   "en"
+  ],
+  "editions": {
+   "fr": {
+    "pages": 22,
+    "pdf": "expertes-03-fr.pdf",
+    "bytes": 197734,
+    "source": "expertes-03-fr-source.zip",
+    "sourceBytes": 9133,
+    "sourceSha256": "224bb60140cebe7c73a28de386b232fb6cb2c7f87539af209df367e53c3e5546",
+    "sha256": "40838c67078b7d4cb9757d0cc24f25ab1d364a34903e7999383af0bd23ac813d"
+   },
+   "en": {
+    "pages": 22,
+    "pdf": "expertes-03-en.pdf",
+    "bytes": 196998,
+    "source": "expertes-03-en-source.zip",
+    "sourceBytes": 9020,
+    "sourceSha256": "8e591bacaab505657c1871aaeed6ba563c55e91178bfd35d33c2b52a550a3417",
+    "sha256": "35620b850fe202616e98089066aafa79c580ec5fa7c20d98efa5f7b3fed68f11"
+   }
+  }
+ },
+ {
+  "id": "expertes-04",
+  "course": "expertes",
+  "number": 4,
+  "title": [
+   "Équations polynomiales",
+   "Polynomial equations"
+  ],
+  "slides": 19,
+  "kind": "extracted",
+  "languages": [
+   "fr",
+   "en"
+  ],
+  "editions": {
+   "fr": {
+    "pages": 22,
+    "pdf": "expertes-04-fr.pdf",
+    "bytes": 198182,
+    "source": "expertes-04-fr-source.zip",
+    "sourceBytes": 9086,
+    "sourceSha256": "2a23d3728dcb39c2dc5c6eeae32733274c507d92f7aec99b26ae9d810aff356e",
+    "sha256": "d986015f1b8cb3a7fdc56cf532249d8056de534d21623d8a990c7932df98cbfa"
+   },
+   "en": {
+    "pages": 22,
+    "pdf": "expertes-04-en.pdf",
+    "bytes": 197788,
+    "source": "expertes-04-en-source.zip",
+    "sourceBytes": 8932,
+    "sourceSha256": "d468435906d845397816a7ab4378a1318faa1d7fcf352d51879c5e5cc1a44a6d",
+    "sha256": "da8e410574338a6b80df96f92c321163d3e40cd7840b565f4bb7f9c451948e69"
+   }
+  }
+ },
+ {
+  "id": "expertes-05",
+  "course": "expertes",
+  "number": 5,
+  "title": [
+   "Nombres complexes et géométrie",
+   "Complex numbers and geometry"
+  ],
+  "slides": 15,
+  "kind": "extracted",
+  "languages": [
+   "fr",
+   "en"
+  ],
+  "editions": {
+   "fr": {
+    "pages": 17,
+    "pdf": "expertes-05-fr.pdf",
+    "bytes": 195563,
+    "source": "expertes-05-fr-source.zip",
+    "sourceBytes": 11689,
+    "sourceSha256": "86a84a17eddd0813fb2362038b5c4cf777fef735a7558005ad89f37ecd69b4b1",
+    "sha256": "54f5124e67a79e16412f0853b28fda8a0fd8fc308be5eed69732e913a51f4f8d"
+   },
+   "en": {
+    "pages": 17,
+    "pdf": "expertes-05-en.pdf",
+    "bytes": 194634,
+    "source": "expertes-05-en-source.zip",
+    "sourceBytes": 11540,
+    "sourceSha256": "1a17e9b8f1e3c859d1037636ea5be1419d35e8780e2f5a452c321b3be328b416",
+    "sha256": "02ea98511618e1bee653676274d1435cb6322ebcfd94a0be8e2dd0ea7bb36c55"
+   }
+  }
+ },
+ {
+  "id": "expertes-06",
+  "course": "expertes",
+  "number": 6,
+  "title": [
+   "Divisibilité et congruences",
+   "Divisibility and congruences"
+  ],
+  "slides": 19,
+  "kind": "extracted",
+  "languages": [
+   "fr",
+   "en"
+  ],
+  "editions": {
+   "fr": {
+    "pages": 21,
+    "pdf": "expertes-06-fr.pdf",
+    "bytes": 195107,
+    "source": "expertes-06-fr-source.zip",
+    "sourceBytes": 8992,
+    "sourceSha256": "1da3b671ba02fd70846b57073e254e5db42318b35887cbc6807d0de33263bb59",
+    "sha256": "733d823ed8d271796956cbde3a8f8a0efa49b1829fa30eb56e23fdadab380b35"
+   },
+   "en": {
+    "pages": 21,
+    "pdf": "expertes-06-en.pdf",
+    "bytes": 194521,
+    "source": "expertes-06-en-source.zip",
+    "sourceBytes": 8832,
+    "sourceSha256": "0cc35e802f48623a3cf090992085431dff8a019af4f56f401e5031db95b7be11",
+    "sha256": "4872b904960add976870fabf4d091b71166d964c4a116c96c802f6419334b422"
+   }
+  }
+ },
+ {
+  "id": "expertes-07",
+  "course": "expertes",
+  "number": 7,
+  "title": [
+   "PGCD, théorèmes de Bézout et de Gauss",
+   "GCD, Bézout's and Gauss's theorems"
+  ],
+  "slides": 24,
+  "kind": "extracted",
+  "languages": [
+   "fr",
+   "en"
+  ],
+  "editions": {
+   "fr": {
+    "pages": 25,
+    "pdf": "expertes-07-fr.pdf",
+    "bytes": 202008,
+    "source": "expertes-07-fr-source.zip",
+    "sourceBytes": 9257,
+    "sourceSha256": "4e574958c41235ee625e7979167c94f818d9c1dfc912c505a53a7f845639ab37",
+    "sha256": "7daf083e46ed18695d4501aba8b8e689db6100a7a865d534e2425d3bf29bbc8f"
+   },
+   "en": {
+    "pages": 25,
+    "pdf": "expertes-07-en.pdf",
+    "bytes": 201203,
+    "source": "expertes-07-en-source.zip",
+    "sourceBytes": 9109,
+    "sourceSha256": "9f9bc93ced5e33edfacf5366069668fef05b15d946c194d6bef0fdbfb4fbd266",
+    "sha256": "d4e84c979097fc87cdc919f1e49b89b31362c3d6cee6aaa35e741c3d07cab300"
+   }
+  }
+ },
+ {
+  "id": "expertes-08",
+  "course": "expertes",
+  "number": 8,
+  "title": [
+   "Nombres premiers et petit théorème de Fermat",
+   "Prime numbers and Fermat's little theorem"
+  ],
+  "slides": 22,
+  "kind": "extracted",
+  "languages": [
+   "fr",
+   "en"
+  ],
+  "editions": {
+   "fr": {
+    "pages": 26,
+    "pdf": "expertes-08-fr.pdf",
+    "bytes": 208349,
+    "source": "expertes-08-fr-source.zip",
+    "sourceBytes": 9576,
+    "sourceSha256": "f7fd7c51c4e43cd1913b5980498f11994d22d0444e0435ea489d0b3578f38e87",
+    "sha256": "9d89fd9030fa9d253bd125d325f751b5f5a7f49e8a61632ab2ce1b18774340f7"
+   },
+   "en": {
+    "pages": 26,
+    "pdf": "expertes-08-en.pdf",
+    "bytes": 207973,
+    "source": "expertes-08-en-source.zip",
+    "sourceBytes": 9433,
+    "sourceSha256": "b2a9ba09d00bee73648f4b4a8b85abedc9a0abd20bbe6aea1f75543b9617e88e",
+    "sha256": "0504cfb8e8c5340b000f49fd9a380dc8cabc7111e97bec0e95dd0ddeb28850ff"
+   }
+  }
+ },
+ {
+  "id": "expertes-09",
+  "course": "expertes",
+  "number": 9,
+  "title": [
+   "Matrices",
+   "Matrices"
+  ],
+  "slides": 22,
+  "kind": "extracted",
+  "languages": [
+   "fr",
+   "en"
+  ],
+  "editions": {
+   "fr": {
+    "pages": 23,
+    "pdf": "expertes-09-fr.pdf",
+    "bytes": 198830,
+    "source": "expertes-09-fr-source.zip",
+    "sourceBytes": 9254,
+    "sourceSha256": "7037ba35325aab10437b9af0add15db9e9567663143d60b0d72bf8fbba18214a",
+    "sha256": "02be5321f12e9d82a1662491c6ec90a2e17850dc570ec32418ab197edaa17807"
+   },
+   "en": {
+    "pages": 23,
+    "pdf": "expertes-09-en.pdf",
+    "bytes": 199078,
+    "source": "expertes-09-en-source.zip",
+    "sourceBytes": 9107,
+    "sourceSha256": "bf149b4f1ca043805724e4d8a7815c9bd1b8e035b182c00ab7b6c5c37f2cb56d",
+    "sha256": "ac9e295b082d94235fde3e81773bad588b0c6dbda43d6cd770cd8c3cbf5cd899"
+   }
+  }
+ },
+ {
+  "id": "expertes-10",
+  "course": "expertes",
+  "number": 10,
+  "title": [
+   "Graphes",
+   "Graphs"
+  ],
+  "slides": 14,
+  "kind": "extracted",
+  "languages": [
+   "fr",
+   "en"
+  ],
+  "editions": {
+   "fr": {
+    "pages": 17,
+    "pdf": "expertes-10-fr.pdf",
+    "bytes": 191582,
+    "source": "expertes-10-fr-source.zip",
+    "sourceBytes": 11287,
+    "sourceSha256": "9e4b704a26cdd893ecd5635a6b268da11cb2db418ef54dd80cc5d170c0b28bd1",
+    "sha256": "8cc403261c10a690beb7f50db36bfde6540211037afbbbf2a6c47741907f4bf7"
+   },
+   "en": {
+    "pages": 17,
+    "pdf": "expertes-10-en.pdf",
+    "bytes": 190877,
+    "source": "expertes-10-en-source.zip",
+    "sourceBytes": 11127,
+    "sourceSha256": "2bf1250b4aa13e6d3060e69ecbfab4b0a48aa869e5038e34128ceee765678123",
+    "sha256": "e3b2456e148a1a0c166be58cd1cbf02790cc0c42583dd304a0f81384385c623b"
+   }
+  }
+ },
+ {
+  "id": "expertes-11",
+  "course": "expertes",
+  "number": 11,
+  "title": [
+   "Suites de matrices et chaînes de Markov",
+   "Matrix sequences and Markov chains"
+  ],
+  "slides": 19,
+  "kind": "extracted",
+  "languages": [
+   "fr",
+   "en"
+  ],
+  "editions": {
+   "fr": {
+    "pages": 21,
+    "pdf": "expertes-11-fr.pdf",
+    "bytes": 198791,
+    "source": "expertes-11-fr-source.zip",
+    "sourceBytes": 9279,
+    "sourceSha256": "ffe0991c14aa08f689886a7fba964c40611b53e0903b219eba68fcbe7ece1f66",
+    "sha256": "9a1d001734d5bb4dbfecc1b1f2d166622b8721ecde701291990a8ac71ff13006"
+   },
+   "en": {
+    "pages": 21,
+    "pdf": "expertes-11-en.pdf",
+    "bytes": 197504,
+    "source": "expertes-11-en-source.zip",
+    "sourceBytes": 9116,
+    "sourceSha256": "ba922701ee9d8a8d584dac2bdb550fef0da2bd71f8e18758b1b3f5462b774491",
+    "sha256": "7fdbc410a23b644491b0c414855f5bfc6dcf4a442b2fa30ba81d43aacb3f4ff2"
+   }
+  }
+ },
+ {
+  "id": "stmg-01",
+  "course": "stmg",
+  "number": 1,
+  "title": [
+   "Suites numériques",
+   "Sequences"
+  ],
+  "slides": 39,
+  "kind": "extracted",
+  "languages": [
+   "fr",
+   "en"
+  ],
+  "editions": {
+   "fr": {
+    "pages": 39,
+    "pdf": "stmg-01-fr.pdf",
+    "bytes": 220495,
+    "source": "stmg-01-fr-source.zip",
+    "sourceBytes": 16670,
+    "sourceSha256": "a29a1c86dd8f4516e2fc432bd3d9e4287a8d05054744f604aa22da36cc71a879",
+    "sha256": "083a953721540bd0d6ee0072558183e46159579985c79269f3759f768543e9c1"
+   },
+   "en": {
+    "pages": 39,
+    "pdf": "stmg-01-en.pdf",
+    "bytes": 219048,
+    "source": "stmg-01-en-source.zip",
+    "sourceBytes": 16474,
+    "sourceSha256": "4b171bf71883bf534d5508bb68641a88f0d143ce7effdd675bdf84e738f9db72",
+    "sha256": "2518ca3c33c7956b40e42f01dc8bb54c8b41c36d1239cfb5a9b9b29ac662b9d0"
+   }
+  }
+ },
+ {
+  "id": "stmg-02",
+  "course": "stmg",
+  "number": 2,
+  "title": [
+   "Fonctions exponentielles",
+   "Exponential functions"
+  ],
+  "slides": 46,
+  "kind": "extracted",
+  "languages": [
+   "fr",
+   "en"
+  ],
+  "editions": {
+   "fr": {
+    "pages": 45,
+    "pdf": "stmg-02-fr.pdf",
+    "bytes": 253353,
+    "source": "stmg-02-fr-source.zip",
+    "sourceBytes": 41561,
+    "sourceSha256": "a1af38bbf6cc081b4571c58926644de7ceeb257a5c92d49feb709ebc8d0a68a7",
+    "sha256": "f5a3fef99bcc934c77376c6b9ab77acadb2c8ff9157af1594b21e9633310b9b6"
+   },
+   "en": {
+    "pages": 45,
+    "pdf": "stmg-02-en.pdf",
+    "bytes": 256241,
+    "source": "stmg-02-en-source.zip",
+    "sourceBytes": 42417,
+    "sourceSha256": "36a25df3fda8e8be199b5ee836993db2acefb3539884e293b4de409f9b5b4d76",
+    "sha256": "d467c4b3e80660812a9b1f7a467c8dcab9dd90855fc6206ac369b5b4d850bc64"
+   }
+  }
+ },
+ {
+  "id": "stmg-03",
+  "course": "stmg",
+  "number": 3,
+  "title": [
+   "Fonction logarithme décimal",
+   "The common logarithm"
+  ],
+  "slides": 46,
+  "kind": "extracted",
+  "languages": [
+   "fr",
+   "en"
+  ],
+  "editions": {
+   "fr": {
+    "pages": 45,
+    "pdf": "stmg-03-fr.pdf",
+    "bytes": 227468,
+    "source": "stmg-03-fr-source.zip",
+    "sourceBytes": 17504,
+    "sourceSha256": "bd4e2453ddbe7dffd9f7fb886b551bae93a1364269402d1418f362e8fa64a084",
+    "sha256": "630a4d58552020acc2a800ac3df558391838c3379bdedccddd23ed569d32eba5"
+   },
+   "en": {
+    "pages": 45,
+    "pdf": "stmg-03-en.pdf",
+    "bytes": 225771,
+    "source": "stmg-03-en-source.zip",
+    "sourceBytes": 17339,
+    "sourceSha256": "b02c2c56252e496ee79386e3c5f09fc67ba37d3eb084ec6ffde200851a34cdf0",
+    "sha256": "e8056d68ed845999174e8ceef888df5549e8da948e53d72fb58e3ad568a68124"
+   }
+  }
+ },
+ {
+  "id": "stmg-04",
+  "course": "stmg",
+  "number": 4,
+  "title": [
+   "Fonction inverse",
+   "The reciprocal function"
+  ],
+  "slides": 46,
+  "kind": "extracted",
+  "languages": [
+   "fr",
+   "en"
+  ],
+  "editions": {
+   "fr": {
+    "pages": 44,
+    "pdf": "stmg-04-fr.pdf",
+    "bytes": 232331,
+    "source": "stmg-04-fr-source.zip",
+    "sourceBytes": 23310,
+    "sourceSha256": "a6789f4c320abcff463825971057f2b3c2c8507ce8839d514ceb6e2d1c6a1393",
+    "sha256": "d3c7be2bd523f2be0cf2cd4cba239812b948925b032d8a5c5521634cb0373cf1"
+   },
+   "en": {
+    "pages": 44,
+    "pdf": "stmg-04-en.pdf",
+    "bytes": 228274,
+    "source": "stmg-04-en-source.zip",
+    "sourceBytes": 20187,
+    "sourceSha256": "12d67256cd033b65b96953f84e3b41ea0f3aea743517d02567207dfae24cedcb",
+    "sha256": "c357900242e48a240015e3d2a060b8f3e0600d9beb314fcf10f7bb3819f5ae08"
+   }
+  }
+ },
+ {
+  "id": "stmg-05",
+  "course": "stmg",
+  "number": 5,
+  "title": [
+   "Statistiques à deux variables quantitatives",
+   "Bivariate statistics"
+  ],
+  "slides": 44,
+  "kind": "extracted",
+  "languages": [
+   "fr",
+   "en"
+  ],
+  "editions": {
+   "fr": {
+    "pages": 43,
+    "pdf": "stmg-05-fr.pdf",
+    "bytes": 230850,
+    "source": "stmg-05-fr-source.zip",
+    "sourceBytes": 27130,
+    "sourceSha256": "e995cc572aac58b76c24d1fe03273548fc9c5ffd6d7061f47b41d423f712a287",
+    "sha256": "2a217b675864a619c8b881a71f5ad3d5d4be9089219ca26d8fc53969711c40e6"
+   },
+   "en": {
+    "pages": 43,
+    "pdf": "stmg-05-en.pdf",
+    "bytes": 229587,
+    "source": "stmg-05-en-source.zip",
+    "sourceBytes": 26920,
+    "sourceSha256": "f99b52ff9296a3a6e12b753cb10e836addcaa2c9b60d192ff482f1395b901ef5",
+    "sha256": "88eaf9c934de2da14ef6066ce46e62379906ee28174f7e33ccf174029b42f2b0"
+   }
+  }
+ },
+ {
+  "id": "stmg-06",
+  "course": "stmg",
+  "number": 6,
+  "title": [
+   "Probabilités conditionnelles",
+   "Conditional probability"
+  ],
+  "slides": 46,
+  "kind": "extracted",
+  "languages": [
+   "fr",
+   "en"
+  ],
+  "editions": {
+   "fr": {
+    "pages": 44,
+    "pdf": "stmg-06-fr.pdf",
+    "bytes": 223608,
+    "source": "stmg-06-fr-source.zip",
+    "sourceBytes": 17671,
+    "sourceSha256": "a51191f875bd5a4701b7854573a68fd91d95e8d8f3c0fd6dbefa662ff0fef020",
+    "sha256": "968f40ed204f011b4ca11733be7896578c17441f55c0dc4c296ae3cf0571d599"
+   },
+   "en": {
+    "pages": 44,
+    "pdf": "stmg-06-en.pdf",
+    "bytes": 221852,
+    "source": "stmg-06-en-source.zip",
+    "sourceBytes": 17441,
+    "sourceSha256": "1e81342bbbf58f45ed2f1a7efee1970574e6ba8e65d007e560735962f3768b81",
+    "sha256": "b00722ab4db3186ccfe44265de08a95375c606665773e8cebc2ef81d266ffedc"
+   }
+  }
+ },
+ {
+  "id": "stmg-07",
+  "course": "stmg",
+  "number": 7,
+  "title": [
+   "Variables aléatoires discrètes et loi binomiale",
+   "Discrete random variables and the binomial distribution"
+  ],
+  "slides": 30,
+  "kind": "extracted",
+  "languages": [
+   "fr",
+   "en"
+  ],
+  "editions": {
+   "fr": {
+    "pages": 28,
+    "pdf": "stmg-07-fr.pdf",
+    "bytes": 201977,
+    "source": "stmg-07-fr-source.zip",
+    "sourceBytes": 12317,
+    "sourceSha256": "2483fd290a0ca8a22aac6f8d19f6cb134d12f52c1c69d90a30c9ab323ff6d419",
+    "sha256": "a3b30a3579af8a5a5159c79f15051df55c3f3cab8c87ffb034735effa8ffae60"
+   },
+   "en": {
+    "pages": 28,
+    "pdf": "stmg-07-en.pdf",
+    "bytes": 200635,
+    "source": "stmg-07-en-source.zip",
+    "sourceBytes": 12174,
+    "sourceSha256": "2c6a359b823fb89f1e4514165863743aba26c8b2b9347f40e94e689c426cfa31",
+    "sha256": "2cd79282461145d41ec2da7411945742b532129804ec1d6f92fdea2b31bd5496"
+   }
+  }
+ },
+ {
+  "id": "stmg-08",
+  "course": "stmg",
+  "number": 8,
+  "title": [
+   "Révisions et consolidation",
+   "Revision and consolidation"
+  ],
+  "slides": 23,
+  "kind": "extracted",
+  "languages": [
+   "fr",
+   "en"
+  ],
+  "editions": {
+   "fr": {
+    "pages": 28,
+    "pdf": "stmg-08-fr.pdf",
+    "bytes": 206041,
+    "source": "stmg-08-fr-source.zip",
+    "sourceBytes": 16531,
+    "sourceSha256": "23ed89e4e7ceeb1f6e4f7555323f641a09ea124829caf87056447bc522b49093",
+    "sha256": "c5161a5498b2c66f8ad874c73a6b20bbeedadbd580cc56e3359a1f2eec6b0a76"
+   },
+   "en": {
+    "pages": 28,
+    "pdf": "stmg-08-en.pdf",
+    "bytes": 205812,
+    "source": "stmg-08-en-source.zip",
+    "sourceBytes": 16404,
+    "sourceSha256": "380c23092ea7597cf169027380bcaa3755426e38120477e9f96fb1ab9c1261c1",
+    "sha256": "6501649ab0e76c1db06221017fa2194d9080a1ad597889b9fcd38512507218cb"
    }
   }
  }

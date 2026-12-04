@@ -2222,8 +2222,8 @@ export const resourceCatalog = {
           "editions": {
             "fr": {
               "path": "resources/premiere-01/chapter.pdf",
-              "bytes": 109665,
-              "sha256": "94d1d66409ed144d856df46b62472ce5211e1dfc1e163d4b0d6b9c514a58634c",
+              "bytes": 110053,
+              "sha256": "fcf619128b467e778db881a3cbc78f84ea4d4cca9db9a5d49751356918cde321",
               "pages": 10,
               "start": 7,
               "end": 16
@@ -2238,7 +2238,7 @@ export const resourceCatalog = {
             }
           },
           "pages": 10,
-          "bytes": 109665,
+          "bytes": 110053,
           "end": 16,
           "englishPath": "resources/premiere-01/chapter-en.pdf",
           "englishPages": 10,
@@ -2252,8 +2252,8 @@ export const resourceCatalog = {
           "editions": {
             "fr": {
               "path": "resources/premiere-01/teacher.pdf",
-              "bytes": 130069,
-              "sha256": "5cac7d95be56dc1ec4cb80aaa05b5817ecdb127190fbdf286c93e91ae455fbe3",
+              "bytes": 130515,
+              "sha256": "454b2c0d5c89be3ffeb5b294866ace8c2686818e83c2ea9f0755b451b96e4c07",
               "pages": 13,
               "start": 7,
               "end": 19
@@ -2268,7 +2268,7 @@ export const resourceCatalog = {
             }
           },
           "pages": 13,
-          "bytes": 130069,
+          "bytes": 130515,
           "end": 19,
           "englishPath": "resources/premiere-01/teacher-en.pdf",
           "englishPages": 13,
@@ -2303,8 +2303,8 @@ export const resourceCatalog = {
           "editions": {
             "fr": {
               "path": "resources/premiere-02/chapter.pdf",
-              "bytes": 101335,
-              "sha256": "c5a059167ce28fc3d24d657014e1c471046fdde0b04be4c92460438c15b6f7b8",
+              "bytes": 101669,
+              "sha256": "de2a2bd7983a58ffb0eff85403f45d760f7638df05aa3f8a0aeb88d6443e544f",
               "pages": 10,
               "start": 16,
               "end": 25
@@ -2319,7 +2319,7 @@ export const resourceCatalog = {
             }
           },
           "pages": 10,
-          "bytes": 101335,
+          "bytes": 101669,
           "end": 25,
           "englishPath": "resources/premiere-02/chapter-en.pdf",
           "englishPages": 10,
@@ -2333,8 +2333,8 @@ export const resourceCatalog = {
           "editions": {
             "fr": {
               "path": "resources/premiere-02/teacher.pdf",
-              "bytes": 121723,
-              "sha256": "9ed7b770f1d679b87824da734aa79086a98ba20104fe065b0866cc9f14a3cf93",
+              "bytes": 122075,
+              "sha256": "5f2655ed04be1c119b532ed3a402c1bd770ed139e64d5a4aeb80b3eaaf37860a",
               "pages": 13,
               "start": 19,
               "end": 31
@@ -2349,7 +2349,7 @@ export const resourceCatalog = {
             }
           },
           "pages": 13,
-          "bytes": 121723,
+          "bytes": 122075,
           "end": 31,
           "englishPath": "resources/premiere-02/teacher-en.pdf",
           "englishPages": 13,
@@ -2382,8 +2382,8 @@ export const resourceCatalog = {
           "editions": {
             "fr": {
               "path": "resources/premiere-03/chapter.pdf",
-              "bytes": 145427,
-              "sha256": "c04fc5067edac77687da02c50e3306eb4864a3ec62c65a294826ece2bd245fed",
+              "bytes": 145903,
+              "sha256": "2df21b6fbade88030c7c7634a40c4f9c4a7c160d119faa9cbc1a1d5d2c2d48d4",
               "pages": 17,
               "start": 24,
               "end": 40
@@ -2398,7 +2398,7 @@ export const resourceCatalog = {
             }
           },
           "pages": 17,
-          "bytes": 145427,
+          "bytes": 145903,
           "end": 40,
           "englishPath": "resources/premiere-03/chapter-en.pdf",
           "englishPages": 10,
@@ -2412,8 +2412,8 @@ export const resourceCatalog = {
           "editions": {
             "fr": {
               "path": "resources/premiere-03/teacher.pdf",
-              "bytes": 176089,
-              "sha256": "8b96c11cdac0d99a36e8443a971c9fbd49e2786e74ea364442dd2efd33aa8a9a",
+              "bytes": 176728,
+              "sha256": "6f62a3eddcb6a9bda2db8177d5a89290107e6e3ca100c7fa0d69a605ab7651d0",
               "pages": 21,
               "start": 30,
               "end": 50
@@ -2428,7 +2428,7 @@ export const resourceCatalog = {
             }
           },
           "pages": 21,
-          "bytes": 176089,
+          "bytes": 176728,
           "end": 50,
           "englishPath": "resources/premiere-03/teacher-en.pdf",
           "englishPages": 13,
@@ -2461,11 +2461,11 @@ export const resourceCatalog = {
           "editions": {
             "fr": {
               "path": "resources/premiere-04/chapter.pdf",
-              "bytes": 99978,
-              "sha256": "a858c6a969b05c2e890bddc31f078a30d9310841244b360aef1ea7bd609db573",
-              "pages": 10,
+              "bytes": 133020,
+              "sha256": "f1090f0f41b62268b50229c46f0cedccaeb975ad521990a9f47d64eed9d4c9ae",
+              "pages": 15,
               "start": 33,
-              "end": 42
+              "end": 47
             },
             "en": {
               "path": "resources/premiere-04/chapter-en.pdf",
@@ -2476,9 +2476,9 @@ export const resourceCatalog = {
               "end": 41
             }
           },
-          "pages": 10,
-          "bytes": 99978,
-          "end": 42,
+          "pages": 15,
+          "bytes": 133020,
+          "end": 47,
           "englishPath": "resources/premiere-04/chapter-en.pdf",
           "englishPages": 9,
           "englishBytes": 186359
@@ -2491,11 +2491,11 @@ export const resourceCatalog = {
           "editions": {
             "fr": {
               "path": "resources/premiere-04/teacher.pdf",
-              "bytes": 119538,
-              "sha256": "a4e1224eb27cccc67edf1e4742dbad2d0f71e8a0f66ac433d2148e3191c77af3",
-              "pages": 13,
+              "bytes": 152368,
+              "sha256": "c5b47b13c670d873fbd7e5b98d75e6cf8a3e4c4623a8951a8d598bb70511f15f",
+              "pages": 18,
               "start": 42,
-              "end": 54
+              "end": 59
             },
             "en": {
               "path": "resources/premiere-04/teacher-en.pdf",
@@ -2506,9 +2506,9 @@ export const resourceCatalog = {
               "end": 53
             }
           },
-          "pages": 13,
-          "bytes": 119538,
-          "end": 54,
+          "pages": 18,
+          "bytes": 152368,
+          "end": 59,
           "englishPath": "resources/premiere-04/teacher-en.pdf",
           "englishPages": 12,
           "englishBytes": 203783
@@ -2540,11 +2540,11 @@ export const resourceCatalog = {
           "editions": {
             "fr": {
               "path": "resources/premiere-05/chapter.pdf",
-              "bytes": 107652,
-              "sha256": "4fcf68bd01a25ca1c138dee81c8873168a8887a4af73454f9f0dc1e7e37f83ac",
-              "pages": 12,
+              "bytes": 139587,
+              "sha256": "23b31d6f3a094b4f1ff0ac0e14a3d8108b1e6a46673d6fd23028b9eb34206543",
+              "pages": 17,
               "start": 41,
-              "end": 52
+              "end": 57
             },
             "en": {
               "path": "resources/premiere-05/chapter-en.pdf",
@@ -2555,9 +2555,9 @@ export const resourceCatalog = {
               "end": 50
             }
           },
-          "pages": 12,
-          "bytes": 107652,
-          "end": 52,
+          "pages": 17,
+          "bytes": 139587,
+          "end": 57,
           "englishPath": "resources/premiere-05/chapter-en.pdf",
           "englishPages": 10,
           "englishBytes": 191829
@@ -2570,11 +2570,11 @@ export const resourceCatalog = {
           "editions": {
             "fr": {
               "path": "resources/premiere-05/teacher.pdf",
-              "bytes": 128566,
-              "sha256": "2644c7e9d2e95ea2b9d65199de679fed6a07aeb582632b2f1eb1529769081a4a",
-              "pages": 15,
+              "bytes": 160517,
+              "sha256": "58e115251e6c83ae3957f661f2d0d8fe06d111fdfd88e3c97fde58ddae06a483",
+              "pages": 20,
               "start": 53,
-              "end": 67
+              "end": 72
             },
             "en": {
               "path": "resources/premiere-05/teacher-en.pdf",
@@ -2585,9 +2585,9 @@ export const resourceCatalog = {
               "end": 65
             }
           },
-          "pages": 15,
-          "bytes": 128566,
-          "end": 67,
+          "pages": 20,
+          "bytes": 160517,
+          "end": 72,
           "englishPath": "resources/premiere-05/teacher-en.pdf",
           "englishPages": 13,
           "englishBytes": 209562
@@ -2595,7 +2595,8 @@ export const resourceCatalog = {
       ],
       "labs": [
         "probability",
-        "bertrand"
+        "bertrand",
+        "screening"
       ]
     },
     {
@@ -2620,8 +2621,8 @@ export const resourceCatalog = {
           "editions": {
             "fr": {
               "path": "resources/premiere-06/chapter.pdf",
-              "bytes": 109427,
-              "sha256": "18f4d30055d4ba02238ced84662d6b4f0adb1dec339396782bc0a3e6e6ae5369",
+              "bytes": 109751,
+              "sha256": "0437f48022614bc86fb30f4d98627891378523228f8dc1b55ad3779f8d585a35",
               "pages": 12,
               "start": 50,
               "end": 61
@@ -2636,7 +2637,7 @@ export const resourceCatalog = {
             }
           },
           "pages": 12,
-          "bytes": 109427,
+          "bytes": 109751,
           "end": 61,
           "englishPath": "resources/premiere-06/chapter-en.pdf",
           "englishPages": 10,
@@ -2650,8 +2651,8 @@ export const resourceCatalog = {
           "editions": {
             "fr": {
               "path": "resources/premiere-06/teacher.pdf",
-              "bytes": 129915,
-              "sha256": "580b644228dd3e0d21d2b2e4300d9a54af2ee2a80e202cbf457ef6944cd7f909",
+              "bytes": 130398,
+              "sha256": "8aec3338c31dc10b58d788cb5162dd8ed6acbd16d4e5892b32e1337ad7074bc9",
               "pages": 15,
               "start": 65,
               "end": 79
@@ -2666,7 +2667,7 @@ export const resourceCatalog = {
             }
           },
           "pages": 15,
-          "bytes": 129915,
+          "bytes": 130398,
           "end": 79,
           "englishPath": "resources/premiere-06/teacher-en.pdf",
           "englishPages": 13,
@@ -2700,8 +2701,8 @@ export const resourceCatalog = {
           "editions": {
             "fr": {
               "path": "resources/premiere-07/chapter.pdf",
-              "bytes": 100286,
-              "sha256": "35aa45dd4ab03a2e20fee33d6f121d734df01f57774704d6a80c233facc3711b",
+              "bytes": 100766,
+              "sha256": "445fcc18733e076dac5477c4e7d53449ff21e5905cf2126593cf1b650ac2a0b7",
               "pages": 10,
               "start": 59,
               "end": 68
@@ -2716,7 +2717,7 @@ export const resourceCatalog = {
             }
           },
           "pages": 10,
-          "bytes": 100286,
+          "bytes": 100766,
           "end": 68,
           "englishPath": "resources/premiere-07/chapter-en.pdf",
           "englishPages": 9,
@@ -2730,8 +2731,8 @@ export const resourceCatalog = {
           "editions": {
             "fr": {
               "path": "resources/premiere-07/teacher.pdf",
-              "bytes": 119799,
-              "sha256": "c00433acc00c0a2372e406b6775f068086f4c913b976d2d7177dd7ce2fa295f7",
+              "bytes": 120267,
+              "sha256": "43812d705b7277dd1144244da5c8687f2905e817fbad2f13480af018d8a73497",
               "pages": 13,
               "start": 77,
               "end": 89
@@ -2746,7 +2747,7 @@ export const resourceCatalog = {
             }
           },
           "pages": 13,
-          "bytes": 119799,
+          "bytes": 120267,
           "end": 89,
           "englishPath": "resources/premiere-07/teacher-en.pdf",
           "englishPages": 11,
@@ -2780,8 +2781,8 @@ export const resourceCatalog = {
           "editions": {
             "fr": {
               "path": "resources/premiere-08/chapter.pdf",
-              "bytes": 107331,
-              "sha256": "17c7c04067731f457f27190ab2cd73d07c790a44975a0d5999653382549da86c",
+              "bytes": 107699,
+              "sha256": "eaff6edbe774d03fb799b3cda6fac15067066fd477f1f4eecf8bc4f0287ead0e",
               "pages": 10,
               "start": 67,
               "end": 76
@@ -2796,7 +2797,7 @@ export const resourceCatalog = {
             }
           },
           "pages": 10,
-          "bytes": 107331,
+          "bytes": 107699,
           "end": 76,
           "englishPath": "resources/premiere-08/chapter-en.pdf",
           "englishPages": 10,
@@ -2810,8 +2811,8 @@ export const resourceCatalog = {
           "editions": {
             "fr": {
               "path": "resources/premiere-08/teacher.pdf",
-              "bytes": 129442,
-              "sha256": "df57667d7777c83956daf2c014d27ec0184abf8f13b37ee85a18a51b0eb131d2",
+              "bytes": 129857,
+              "sha256": "0bfc2d9e87819c060abc3dd8eb999d2d8bc475a4367526369dafe94def4ebdaf",
               "pages": 13,
               "start": 88,
               "end": 100
@@ -2826,7 +2827,7 @@ export const resourceCatalog = {
             }
           },
           "pages": 13,
-          "bytes": 129442,
+          "bytes": 129857,
           "end": 100,
           "englishPath": "resources/premiere-08/teacher-en.pdf",
           "englishPages": 13,
@@ -2859,11 +2860,11 @@ export const resourceCatalog = {
           "editions": {
             "fr": {
               "path": "resources/premiere-09/chapter.pdf",
-              "bytes": 111245,
-              "sha256": "23882896bdbe177b8a5ab9794714f7322da2b5c83a240c9a5317e71881cd68a3",
-              "pages": 11,
+              "bytes": 145994,
+              "sha256": "6077d7aff02c4cecb62c4b6efb73fc2ff6c322930edc8cb5144f32f0c5034076",
+              "pages": 16,
               "start": 76,
-              "end": 86
+              "end": 91
             },
             "en": {
               "path": "resources/premiere-09/chapter-en.pdf",
@@ -2874,9 +2875,9 @@ export const resourceCatalog = {
               "end": 86
             }
           },
-          "pages": 11,
-          "bytes": 111245,
-          "end": 86,
+          "pages": 16,
+          "bytes": 145994,
+          "end": 91,
           "englishPath": "resources/premiere-09/chapter-en.pdf",
           "englishPages": 11,
           "englishBytes": 200239
@@ -2889,11 +2890,11 @@ export const resourceCatalog = {
           "editions": {
             "fr": {
               "path": "resources/premiere-09/teacher.pdf",
-              "bytes": 131246,
-              "sha256": "f859c579385f308c23ac626ebb9cf182b1861e4da922de4804ae7293a53f651e",
-              "pages": 14,
+              "bytes": 165368,
+              "sha256": "727749715b6e6a1066791aede8998216536f3a4531ceb15df946ebf2369c02ca",
+              "pages": 19,
               "start": 100,
-              "end": 113
+              "end": 118
             },
             "en": {
               "path": "resources/premiere-09/teacher-en.pdf",
@@ -2904,16 +2905,17 @@ export const resourceCatalog = {
               "end": 113
             }
           },
-          "pages": 14,
-          "bytes": 131246,
-          "end": 113,
+          "pages": 19,
+          "bytes": 165368,
+          "end": 118,
           "englishPath": "resources/premiere-09/teacher-en.pdf",
           "englishPages": 14,
           "englishBytes": 222372
         }
       ],
       "labs": [
-        "exponential/sequence"
+        "exponential/sequence",
+        "euler-exp"
       ]
     },
     {
@@ -2939,8 +2941,8 @@ export const resourceCatalog = {
           "editions": {
             "fr": {
               "path": "resources/premiere-10/chapter.pdf",
-              "bytes": 104527,
-              "sha256": "1040313032d6cbaf3ccb08bbfed925a0ca79375ee46b42d99dd3bb1fbeb6c72e",
+              "bytes": 104897,
+              "sha256": "34eee3afda2b421bb3c6cbae92abbdef4910477b51a0030912cbcb8c5b7068fa",
               "pages": 12,
               "start": 85,
               "end": 96
@@ -2955,7 +2957,7 @@ export const resourceCatalog = {
             }
           },
           "pages": 12,
-          "bytes": 104527,
+          "bytes": 104897,
           "end": 96,
           "englishPath": "resources/premiere-10/chapter-en.pdf",
           "englishPages": 11,
@@ -2969,8 +2971,8 @@ export const resourceCatalog = {
           "editions": {
             "fr": {
               "path": "resources/premiere-10/teacher.pdf",
-              "bytes": 125135,
-              "sha256": "75b1d3ac4b17dd9a4265eb837e23c0a09dba2d294d0bd42e31ca7c827513a276",
+              "bytes": 125489,
+              "sha256": "4b83fc66083d085c0a1eec053e94e080d0efc1ba36a02b1f272ec365ff4de312",
               "pages": 15,
               "start": 112,
               "end": 126
@@ -2985,7 +2987,7 @@ export const resourceCatalog = {
             }
           },
           "pages": 15,
-          "bytes": 125135,
+          "bytes": 125489,
           "end": 126,
           "englishPath": "resources/premiere-10/teacher-en.pdf",
           "englishPages": 14,
@@ -5657,8 +5659,8 @@ export const resourceCatalog = {
           "editions": {
             "fr": {
               "path": "resources/premiere-methods-eleve.pdf",
-              "bytes": 81832,
-              "sha256": "9e88b3c55deea59676d5a6e3b70e9595fea80c5f4d37e8f84986c0538241976d",
+              "bytes": 82445,
+              "sha256": "7acdea427bcfe16a459c78b0c7360b806dcadef107e6353358f327a4d3f2a90b",
               "pages": 4,
               "start": 94,
               "end": 97
@@ -5673,7 +5675,7 @@ export const resourceCatalog = {
             }
           },
           "pages": 4,
-          "bytes": 81832,
+          "bytes": 82445,
           "end": 97,
           "englishPath": "resources/premiere-methods-eleve-en.pdf",
           "englishPages": 4,
@@ -5687,8 +5689,8 @@ export const resourceCatalog = {
           "editions": {
             "fr": {
               "path": "resources/premiere-methods-prof.pdf",
-              "bytes": 83694,
-              "sha256": "8d8a788a9ee8d3c7ed90a42b53f85137f6f9af5201e6d653e6f97d716aa3e9ad",
+              "bytes": 84294,
+              "sha256": "bce02e24cbab978601a29592b5b6eeef382574eeb50d524ca44913b68588ef8c",
               "pages": 4,
               "start": 124,
               "end": 127
@@ -5703,7 +5705,7 @@ export const resourceCatalog = {
             }
           },
           "pages": 4,
-          "bytes": 83694,
+          "bytes": 84294,
           "end": 127,
           "englishPath": "resources/premiere-methods-prof-en.pdf",
           "englishPages": 4,
@@ -5728,8 +5730,8 @@ export const resourceCatalog = {
           "editions": {
             "fr": {
               "path": "resources/premiere-fluency-eleve.pdf",
-              "bytes": 91867,
-              "sha256": "8b93b65411b30acdd8d48046d93fe0364de601c9fc38708cbafb7e994e481161",
+              "bytes": 92239,
+              "sha256": "97d3231b267dd466901c1b6f37fe138fe13e67e22a90ff551ce76838ec9fcd95",
               "pages": 9,
               "start": 98,
               "end": 106
@@ -5744,7 +5746,7 @@ export const resourceCatalog = {
             }
           },
           "pages": 9,
-          "bytes": 91867,
+          "bytes": 92239,
           "end": 106,
           "englishPath": "resources/premiere-fluency-eleve-en.pdf",
           "englishPages": 8,
@@ -5758,8 +5760,8 @@ export const resourceCatalog = {
           "editions": {
             "fr": {
               "path": "resources/premiere-fluency-prof.pdf",
-              "bytes": 132432,
-              "sha256": "3ec926a8a95f15a2c8d509c81e18f122845923655bae46a0a7e6a27fa7c80c01",
+              "bytes": 133074,
+              "sha256": "9bde56ba1f2859167b239b46d77cec8f20a417627f3ec5b6b72407247144a828",
               "pages": 15,
               "start": 128,
               "end": 142
@@ -5774,7 +5776,7 @@ export const resourceCatalog = {
             }
           },
           "pages": 15,
-          "bytes": 132432,
+          "bytes": 133074,
           "end": 142,
           "englishPath": "resources/premiere-fluency-prof-en.pdf",
           "englishPages": 13,
@@ -5799,8 +5801,8 @@ export const resourceCatalog = {
           "editions": {
             "fr": {
               "path": "resources/premiere-assessments-eleve.pdf",
-              "bytes": 132861,
-              "sha256": "6811984a5d35774d0f249b9a8a4692b206b18ccf35dda6f271496b1a83c16f3f",
+              "bytes": 133152,
+              "sha256": "dddcd7437f70865eaa200d3ef6e85399fadccf04b5c2108db6c57eaedcba855c",
               "pages": 17,
               "start": 106,
               "end": 122
@@ -5815,7 +5817,7 @@ export const resourceCatalog = {
             }
           },
           "pages": 17,
-          "bytes": 132861,
+          "bytes": 133152,
           "end": 122,
           "englishPath": "resources/premiere-assessments-eleve-en.pdf",
           "englishPages": 17,
@@ -5829,8 +5831,8 @@ export const resourceCatalog = {
           "editions": {
             "fr": {
               "path": "resources/premiere-assessments-prof.pdf",
-              "bytes": 301028,
-              "sha256": "c2e302bf1a247a172b2e3474106437ec33857310f4a836cd89a209efdc7e7497",
+              "bytes": 301311,
+              "sha256": "9d2528e1a26d67fd94bf59d560a7124bb47bf8eae990c7e19642aed6f8594225",
               "pages": 49,
               "start": 141,
               "end": 189
@@ -5845,7 +5847,7 @@ export const resourceCatalog = {
             }
           },
           "pages": 49,
-          "bytes": 301028,
+          "bytes": 301311,
           "end": 189,
           "englishPath": "resources/premiere-assessments-prof-en.pdf",
           "englishPages": 49,
@@ -6291,29 +6293,29 @@ export const resourceCatalog = {
         {
           "kind": "teacher",
           "source": "premiere-prof.pdf",
-          "start": 220,
+          "start": 235,
           "path": "resources/premiere-revision/matrix.pdf",
           "editions": {
             "fr": {
               "path": "resources/premiere-revision/matrix.pdf",
-              "bytes": 77947,
-              "sha256": "ec18e49ae52c9627e053aa5cc50780cfaf7f4d16a3b2ae4afa7e70312389c610",
+              "bytes": 78606,
+              "sha256": "c1eee024c955a54278de0701fe8e62fc30571bdc13e28adf6d4166b211c8bf99",
               "pages": 7,
-              "start": 220,
-              "end": 226
+              "start": 235,
+              "end": 241
             },
             "en": {
               "path": "resources/premiere-revision/matrix-en.pdf",
               "bytes": 94583,
               "sha256": "427efa79d8540f9279e01f3b39954a6ce54b8f573559afc5136d7780e3905d3e",
               "pages": 6,
-              "start": 220,
-              "end": 225
+              "start": 235,
+              "end": 240
             }
           },
           "pages": 7,
-          "bytes": 77947,
-          "end": 226,
+          "bytes": 78606,
+          "end": 241,
           "englishPath": "resources/premiere-revision/matrix-en.pdf",
           "englishPages": 6,
           "englishBytes": 94583
@@ -6332,29 +6334,29 @@ export const resourceCatalog = {
         {
           "kind": "teacher",
           "source": "premiere-prof.pdf",
-          "start": 227,
+          "start": 242,
           "path": "resources/premiere-revision/schedule.pdf",
           "editions": {
             "fr": {
               "path": "resources/premiere-revision/schedule.pdf",
-              "bytes": 112450,
-              "sha256": "3cff9c50db7c0a970171ca08c18d52089a3646d009775c94af2a18c8a919441d",
+              "bytes": 112468,
+              "sha256": "462280649397e6123b609b92b9681b1319977166d00bc2e1e4a5dac1be51531d",
               "pages": 18,
-              "start": 227,
-              "end": 244
+              "start": 242,
+              "end": 259
             },
             "en": {
               "path": "resources/premiere-revision/schedule-en.pdf",
               "bytes": 141425,
               "sha256": "24dcb05285b7b080e680940adf82a895255844e5b45ddb431708d158be4cf20f",
               "pages": 17,
-              "start": 227,
-              "end": 243
+              "start": 242,
+              "end": 258
             }
           },
           "pages": 18,
-          "bytes": 112450,
-          "end": 244,
+          "bytes": 112468,
+          "end": 259,
           "englishPath": "resources/premiere-revision/schedule-en.pdf",
           "englishPages": 17,
           "englishBytes": 141425

@@ -529,7 +529,7 @@
    "Dérivation : du taux à la tangente",
    "Differentiation: rates and tangents"
   ],
-  "slides": 20,
+  "slides": 55,
   "kind": "extracted",
   "languages": [
    "fr",
@@ -538,15 +538,15 @@
   "editions": {
    "fr": {
     "path": "slides/data/premiere-04.json",
-    "bytes": 9222,
-    "sha256": "60e559a38d76944b17eb42687d97ef90b73e1ecbb9cb67a483c434a46cbbfbf5",
-    "slides": 20
+    "bytes": 46877,
+    "sha256": "2de4515789d0bc84455a1e450fd362d46625c0aff046a81b7bb565b04bb1a190",
+    "slides": 55
    },
    "en": {
     "path": "slides/data/premiere-04.json",
-    "bytes": 9222,
-    "sha256": "60e559a38d76944b17eb42687d97ef90b73e1ecbb9cb67a483c434a46cbbfbf5",
-    "slides": 20
+    "bytes": 46877,
+    "sha256": "2de4515789d0bc84455a1e450fd362d46625c0aff046a81b7bb565b04bb1a190",
+    "slides": 22
    }
   }
  },
@@ -558,7 +558,7 @@
    "Probabilités conditionnelles et indépendance",
    "Conditional probability and independence"
   ],
-  "slides": 24,
+  "slides": 67,
   "kind": "extracted",
   "languages": [
    "fr",
@@ -567,15 +567,15 @@
   "editions": {
    "fr": {
     "path": "slides/data/premiere-05.json",
-    "bytes": 11991,
-    "sha256": "c29792ce4e90c84d7e7843d30e063d1cbce2e9413ff0a1053a4bc32554a75d36",
-    "slides": 24
+    "bytes": 56611,
+    "sha256": "39dcc51c8faa22a0f6d0040f1e6669ff92114b8d6b7e182fccf8a0bb7616fd3e",
+    "slides": 67
    },
    "en": {
     "path": "slides/data/premiere-05.json",
-    "bytes": 11991,
-    "sha256": "c29792ce4e90c84d7e7843d30e063d1cbce2e9413ff0a1053a4bc32554a75d36",
-    "slides": 24
+    "bytes": 56611,
+    "sha256": "39dcc51c8faa22a0f6d0040f1e6669ff92114b8d6b7e182fccf8a0bb7616fd3e",
+    "slides": 28
    }
   }
  },
@@ -674,7 +674,7 @@
    "Fonction exponentielle et modèles continus",
    "The exponential function and continuous models"
   ],
-  "slides": 24,
+  "slides": 68,
   "kind": "extracted",
   "languages": [
    "fr",
@@ -683,15 +683,15 @@
   "editions": {
    "fr": {
     "path": "slides/data/premiere-09.json",
-    "bytes": 10545,
-    "sha256": "ebf97832393ab69d01c52f0a59aad0da9d26a3aec30c58547fc389e282e1542c",
-    "slides": 24
+    "bytes": 56467,
+    "sha256": "71297f75a3683aa59af3c8ddd28c5ba9b5de898edeecea690c6014fa453d9be2",
+    "slides": 68
    },
    "en": {
     "path": "slides/data/premiere-09.json",
-    "bytes": 10545,
-    "sha256": "ebf97832393ab69d01c52f0a59aad0da9d26a3aec30c58547fc389e282e1542c",
-    "slides": 24
+    "bytes": 56467,
+    "sha256": "71297f75a3683aa59af3c8ddd28c5ba9b5de898edeecea690c6014fa453d9be2",
+    "slides": 29
    }
   }
  },

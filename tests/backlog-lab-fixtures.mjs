@@ -7,6 +7,10 @@ const midpoint=(f,a,b,n=400000)=>{let t=0;const h=(b-a)/n;for(let i=0;i<n;i++)t+
 const discFraction=()=>midpoint(x=>Math.sqrt(1-x*x),0,1)/1;   // area of a quarter disc = pi/4, fraction of the square [0,1]^2
 const ruin=(U,L)=>{const h=new Map();for(let i=-L;i<=U;i++)h.set(i,i===U?1:0);for(let k=0;k<20000;k++)for(let i=-L+1;i<U;i++)h.set(i,(h.get(i-1)+h.get(i+1))/2);return h.get(0);};
 export const BACKLOG_CHECKS={
+ // Euler: 1.1^10 by the binomial theorem (sum of C(10,k) 0.1^k), not by repeated multiplication
+ 'euler-exp/ten':()=>{let t=0;for(let k=0;k<=10;k++)t+=choose(10,k)*0.1**k;return t;},
+ // screening: count people in a population of 10 000 (integers), then divide
+ 'screening/total':({p,se,fp})=>{const sick=100*p,well=10000-sick;return (sick*se/100+well*fp/100)/10000;},
  'euclid/count':({a,b})=>cutSquares(a,b),
  // the u of the extended table is the one with |u| <= b/2 and a u = 1 modulo b (13 u = 1 mod 8)
  'bezout/read':({a,b})=>{for(let u=-Math.floor(b/2);u<=Math.floor(b/2);u++)if(((a*u-1)%b+b)%b===0)return u;return NaN;},
@@ -45,6 +49,7 @@ const subGcd=(a,b)=>{while(a!==b){if(a>b)a-=b;else b-=a;}return a;};
 const cutSquares=(w,h)=>{let n=0;while(w>0&&h>0){if(w>=h)w-=h;else h-=w;n++;}return n;};
 const searchInverse=(a,n)=>{for(let k=0;k<n;k++)if((a*k)%n===1)return k;return null;};
 export const BACKLOG_WITNESSES={
+ 'euler-exp/close':{n:27},'screening/common':{p:16},'screening/specific':{fp:1}, 'screening/useless':{se:40,fp:40},
  'euclid/six':{a:30,b:18},'bezout/find':{x:2,y:-3},'bezout/next':{x:-1,y:2},'modular/shuffle':{a:3},'modular/prime':{n:7},
  'monte-carlo-pi/run':{runs:1000},'monte-carlo-lake/run':{runs:1000},'monte-carlo-lake/shape':{shape:'ell',runs:200},
  'monte-carlo-integral/run':{runs:1000},'monte-carlo-integral/spike':{runs:100},'monte-carlo-walk/run':{runs:1000},'monte-carlo-walk/rare':{upper:8},
@@ -64,6 +69,10 @@ export const BACKLOG_WITNESSES={
  'banach-tarski-model/move':{owners:[1,1,0,0,0,0,0,0,0,0,0,0]},
 };
 export const BACKLOG_PREDICTIONS={
+ // (1 + 1/n)^n increases for n = 1 to 2000 and stays below the partial sums of the series of e, which reach 2.718 at 7 terms
+ 'euler-exp':{truth:()=>{let prev=0;for(let n=1;n<=2000;n++){const v=Math.exp(n*Math.log1p(1/n));if(!(v>prev))return 'other';prev=v;}let e=0,f=1;for(let k=0;k<20;k++){e+=1/f;f*=k+1;}return prev<e&&e-prev<0.001&&Math.abs(e-2.71828)<1e-5?'approaches e':'other';},expected:'approaches e',words:/se rapproche d’un nombre proche de 2,718/},
+ // 10 000 people: 100 ill, 99 of them positive; 9 900 healthy, 198 positive; 99/297 = 1/3
+ 'screening':{truth:()=>{const ill=100,pos=99,healthy=9900,fpos=healthy*2/100;return Math.abs(pos/(pos+fpos)-1/3)<1e-12&&fpos===198?'third':'other';},expected:'third',words:/^Environ 33 %/},
  // the last square of the greedy cutting has side gcd(a, b) for every rectangle up to 30 x 30 (gcd by subtraction)
  'euclid':{truth:()=>{for(let a=1;a<=30;a++)for(let b=1;b<=30;b++){let w=a,h=b,last=0;while(w>0&&h>0){if(w>=h){last=h;w-=h;}else{last=w;h-=w;}}if(last!==subGcd(a,b))return false;}return true;},expected:true,words:/plus grand diviseur commun/},
  // 6x + 4y = 3: no integer point in a large box (parity)
