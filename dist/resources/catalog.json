@@ -377,7 +377,8 @@
       "topic": "conditional",
       "labs": [
         "probability",
-        "bertrand"
+        "bertrand",
+        "screening"
       ],
       "guide": "shared-conditional"
     },
@@ -434,7 +435,8 @@
       ],
       "topic": "exponential",
       "labs": [
-        "exponential/sequence"
+        "exponential/sequence",
+        "euler-exp"
       ],
       "guide": "shared-exponential"
     },
@@ -3391,8 +3393,8 @@
       "editions": {
         "fr": {
           "path": "./resources/premiere-01/chapter.pdf",
-          "bytes": 109665,
-          "sha256": "94d1d66409ed144d856df46b62472ce5211e1dfc1e163d4b0d6b9c514a58634c",
+          "bytes": 110053,
+          "sha256": "fcf619128b467e778db881a3cbc78f84ea4d4cca9db9a5d49751356918cde321",
           "pages": 10
         },
         "en": {
@@ -3408,7 +3410,7 @@
       ],
       "language": "bilingual",
       "pages": 10,
-      "bytes": 109665,
+      "bytes": 110053,
       "englishPages": 10,
       "englishBytes": 200734,
       "translation": "tex-source"
@@ -3437,8 +3439,8 @@
       "editions": {
         "fr": {
           "path": "./resources/premiere-01/teacher.pdf",
-          "bytes": 130069,
-          "sha256": "5cac7d95be56dc1ec4cb80aaa05b5817ecdb127190fbdf286c93e91ae455fbe3",
+          "bytes": 130515,
+          "sha256": "454b2c0d5c89be3ffeb5b294866ace8c2686818e83c2ea9f0755b451b96e4c07",
           "pages": 13
         },
         "en": {
@@ -3454,7 +3456,7 @@
       ],
       "language": "bilingual",
       "pages": 13,
-      "bytes": 130069,
+      "bytes": 130515,
       "englishPages": 13,
       "englishBytes": 225523,
       "translation": "tex-source"
@@ -3493,8 +3495,8 @@
       "editions": {
         "fr": {
           "path": "./resources/premiere-01/activities.pdf",
-          "bytes": 57667,
-          "sha256": "f84180719e15e86359811609d00f0f8d3bfcf4e7d954236eb81e3c9d04e4b714",
+          "bytes": 58253,
+          "sha256": "4072607e352429504333a3440746d291ee5a73275a7368a38ff956f454865179",
           "pages": 2
         },
         "en": {
@@ -3510,7 +3512,7 @@
       ],
       "language": "bilingual",
       "pages": 2,
-      "bytes": 57667,
+      "bytes": 58253,
       "englishPages": 2,
       "englishBytes": 149198,
       "translation": "tex-source"
@@ -3549,8 +3551,8 @@
       "editions": {
         "fr": {
           "path": "./resources/premiere-01/notes.pdf",
-          "bytes": 66559,
-          "sha256": "378397d7a144c4eff7edbbb6f0d62e12dfc72a81d3c6cf0d41dcf3efffe1e09a",
+          "bytes": 67115,
+          "sha256": "73aeea2f0dbdfbe3b07235a4a64ff7d3bcd12ff6fa25f031126fb8185c50d499",
           "pages": 3
         },
         "en": {
@@ -3566,7 +3568,7 @@
       ],
       "language": "bilingual",
       "pages": 3,
-      "bytes": 66559,
+      "bytes": 67115,
       "englishPages": 3,
       "englishBytes": 158583,
       "translation": "tex-source"
@@ -3605,8 +3607,8 @@
       "editions": {
         "fr": {
           "path": "./resources/premiere-01/exercises.pdf",
-          "bytes": 68543,
-          "sha256": "b503bc92f9653b38aececffbd03531343063af48733b3054134f9b98e1b8a490",
+          "bytes": 69066,
+          "sha256": "ca1c7f1742bc05ea9ccc78bb1b20ef0de1ea065438124b69d183766bd2fbc4d8",
           "pages": 3
         },
         "en": {
@@ -3622,7 +3624,7 @@
       ],
       "language": "bilingual",
       "pages": 3,
-      "bytes": 68543,
+      "bytes": 69066,
       "englishPages": 3,
       "englishBytes": 165020,
       "translation": "tex-source"
@@ -3661,8 +3663,8 @@
       "editions": {
         "fr": {
           "path": "./resources/premiere-01/assessment.pdf",
-          "bytes": 52902,
-          "sha256": "5d61a01f265b3e8875b957b061b68591ba0ba5c5e68eeee676ac4c94edce142e",
+          "bytes": 53152,
+          "sha256": "1db70ffd261ec60d0f32a9a94305d7435c7d46dad06cd5008b24e72538e2b3a0",
           "pages": 2
         },
         "en": {
@@ -3678,7 +3680,7 @@
       ],
       "language": "bilingual",
       "pages": 2,
-      "bytes": 52902,
+      "bytes": 53152,
       "englishPages": 2,
       "englishBytes": 119326,
       "translation": "tex-source"
@@ -3717,8 +3719,8 @@
       "editions": {
         "fr": {
           "path": "./resources/premiere-01/corrections.pdf",
-          "bytes": 70392,
-          "sha256": "ba1f2a8730f7d6333b7d9674f5a1a3b185d03748f581bf5261d36a95f28eda18",
+          "bytes": 70743,
+          "sha256": "9d4d37fe0e9a059b0d915650284e50c41c5c49307edbb10fcbfa237576a538da",
           "pages": 3
         },
         "en": {
@@ -3734,7 +3736,7 @@
       ],
       "language": "bilingual",
       "pages": 3,
-      "bytes": 70392,
+      "bytes": 70743,
       "englishPages": 3,
       "englishBytes": 160183,
       "translation": "tex-source"
@@ -3763,8 +3765,8 @@
       "editions": {
         "fr": {
           "path": "./resources/premiere-02/chapter.pdf",
-          "bytes": 101335,
-          "sha256": "c5a059167ce28fc3d24d657014e1c471046fdde0b04be4c92460438c15b6f7b8",
+          "bytes": 101669,
+          "sha256": "de2a2bd7983a58ffb0eff85403f45d760f7638df05aa3f8a0aeb88d6443e544f",
           "pages": 10
         },
         "en": {
@@ -3780,7 +3782,7 @@
       ],
       "language": "bilingual",
       "pages": 10,
-      "bytes": 101335,
+      "bytes": 101669,
       "englishPages": 10,
       "englishBytes": 196509,
       "translation": "tex-source"
@@ -3809,8 +3811,8 @@
       "editions": {
         "fr": {
           "path": "./resources/premiere-02/teacher.pdf",
-          "bytes": 121723,
-          "sha256": "9ed7b770f1d679b87824da734aa79086a98ba20104fe065b0866cc9f14a3cf93",
+          "bytes": 122075,
+          "sha256": "5f2655ed04be1c119b532ed3a402c1bd770ed139e64d5a4aeb80b3eaaf37860a",
           "pages": 13
         },
         "en": {
@@ -3826,7 +3828,7 @@
       ],
       "language": "bilingual",
       "pages": 13,
-      "bytes": 121723,
+      "bytes": 122075,
       "englishPages": 13,
       "englishBytes": 214730,
       "translation": "tex-source"
@@ -3865,8 +3867,8 @@
       "editions": {
         "fr": {
           "path": "./resources/premiere-02/activities.pdf",
-          "bytes": 53295,
-          "sha256": "a34efe556219f283cc8b8ec4e1bc76b7c17aeb44de2f50aa4338aea61283e28f",
+          "bytes": 53854,
+          "sha256": "015f700ba0d346696a8d9911f7d8dc7794d42425f6074fc19339f2942fa338f6",
           "pages": 2
         },
         "en": {
@@ -3882,7 +3884,7 @@
       ],
       "language": "bilingual",
       "pages": 2,
-      "bytes": 53295,
+      "bytes": 53854,
       "englishPages": 2,
       "englishBytes": 139354,
       "translation": "tex-source"
@@ -3921,8 +3923,8 @@
       "editions": {
         "fr": {
           "path": "./resources/premiere-02/notes.pdf",
-          "bytes": 65113,
-          "sha256": "fd1fb69ac5bd2c32acb029f466e6d69eabedacce8526d08aeae8d28c20e15fe2",
+          "bytes": 65647,
+          "sha256": "864efa2896011a89b18bf326e74ff992295200e068b956ffb5eecae9b734a7c2",
           "pages": 3
         },
         "en": {
@@ -3938,7 +3940,7 @@
       ],
       "language": "bilingual",
       "pages": 3,
-      "bytes": 65113,
+      "bytes": 65647,
       "englishPages": 3,
       "englishBytes": 164686,
       "translation": "tex-source"
@@ -3977,8 +3979,8 @@
       "editions": {
         "fr": {
           "path": "./resources/premiere-02/exercises.pdf",
-          "bytes": 62055,
-          "sha256": "16a34b9c8c6243113a1d0574aa98b939beeab46834ea43b7808c6851830475fd",
+          "bytes": 62687,
+          "sha256": "88cd0cff72c1ddf7a3e86b47a9153fdb5df9cdf85f23c254c1f6bcdf7f643e1a",
           "pages": 3
         },
         "en": {
@@ -3994,7 +3996,7 @@
       ],
       "language": "bilingual",
       "pages": 3,
-      "bytes": 62055,
+      "bytes": 62687,
       "englishPages": 3,
       "englishBytes": 154366,
       "translation": "tex-source"
@@ -4033,8 +4035,8 @@
       "editions": {
         "fr": {
           "path": "./resources/premiere-02/assessment.pdf",
-          "bytes": 52418,
-          "sha256": "6dd7d3de2d6a7e2996d0423cd6dde4fadb1ca5b2d84608c3c7baa6a7bc5945bc",
+          "bytes": 52692,
+          "sha256": "be8fc6ca84d89ed225517dd8fda14c2f89d402d85c0f1f13c9c054c19a0506ae",
           "pages": 2
         },
         "en": {
@@ -4050,7 +4052,7 @@
       ],
       "language": "bilingual",
       "pages": 2,
-      "bytes": 52418,
+      "bytes": 52692,
       "englishPages": 2,
       "englishBytes": 125533,
       "translation": "tex-source"
@@ -4089,8 +4091,8 @@
       "editions": {
         "fr": {
           "path": "./resources/premiere-02/corrections.pdf",
-          "bytes": 69487,
-          "sha256": "a8bf2a0288a89cd5347958a1120abe3c2dfc52c96bb4747d764e879199faf101",
+          "bytes": 69848,
+          "sha256": "513c43d0f617d725544cd2bd9b2a46b3d28af4b0be8974b5def464df12cb1762",
           "pages": 3
         },
         "en": {
@@ -4106,7 +4108,7 @@
       ],
       "language": "bilingual",
       "pages": 3,
-      "bytes": 69487,
+      "bytes": 69848,
       "englishPages": 3,
       "englishBytes": 159712,
       "translation": "tex-source"
@@ -4135,8 +4137,8 @@
       "editions": {
         "fr": {
           "path": "./resources/premiere-03/chapter.pdf",
-          "bytes": 145427,
-          "sha256": "c04fc5067edac77687da02c50e3306eb4864a3ec62c65a294826ece2bd245fed",
+          "bytes": 145903,
+          "sha256": "2df21b6fbade88030c7c7634a40c4f9c4a7c160d119faa9cbc1a1d5d2c2d48d4",
           "pages": 17
         },
         "en": {
@@ -4152,7 +4154,7 @@
       ],
       "language": "bilingual",
       "pages": 17,
-      "bytes": 145427,
+      "bytes": 145903,
       "englishPages": 10,
       "englishBytes": 188055,
       "translation": "tex-source"
@@ -4181,8 +4183,8 @@
       "editions": {
         "fr": {
           "path": "./resources/premiere-03/teacher.pdf",
-          "bytes": 176089,
-          "sha256": "8b96c11cdac0d99a36e8443a971c9fbd49e2786e74ea364442dd2efd33aa8a9a",
+          "bytes": 176728,
+          "sha256": "6f62a3eddcb6a9bda2db8177d5a89290107e6e3ca100c7fa0d69a605ab7651d0",
           "pages": 21
         },
         "en": {
@@ -4198,7 +4200,7 @@
       ],
       "language": "bilingual",
       "pages": 21,
-      "bytes": 176089,
+      "bytes": 176728,
       "englishPages": 13,
       "englishBytes": 214901,
       "translation": "tex-source"
@@ -4237,8 +4239,8 @@
       "editions": {
         "fr": {
           "path": "./resources/premiere-03/activities.pdf",
-          "bytes": 55189,
-          "sha256": "5db580873cc4ced0b944f8ff17cb19935f066dfd7155cf9840ec2a2461cc1295",
+          "bytes": 55564,
+          "sha256": "9ec866e8b20ae3ccd028afc14c02343c8dfac4fe8c9486430a5d0d1907b81d2c",
           "pages": 2
         },
         "en": {
@@ -4254,7 +4256,7 @@
       ],
       "language": "bilingual",
       "pages": 2,
-      "bytes": 55189,
+      "bytes": 55564,
       "englishPages": 2,
       "englishBytes": 133740,
       "translation": "tex-source"
@@ -4293,8 +4295,8 @@
       "editions": {
         "fr": {
           "path": "./resources/premiere-03/notes.pdf",
-          "bytes": 92366,
-          "sha256": "7f43fdfc51c4935304d08cab27f44c2ecfb413adfd5055757c64fb6de82b091d",
+          "bytes": 92957,
+          "sha256": "e729209f09238f0ef31e21dda44d85472f251d587122fd0cab3d896d00b42661",
           "pages": 6
         },
         "en": {
@@ -4310,7 +4312,7 @@
       ],
       "language": "bilingual",
       "pages": 6,
-      "bytes": 92366,
+      "bytes": 92957,
       "englishPages": 3,
       "englishBytes": 162823,
       "translation": "tex-source"
@@ -4349,8 +4351,8 @@
       "editions": {
         "fr": {
           "path": "./resources/premiere-03/exercises.pdf",
-          "bytes": 79151,
-          "sha256": "603db241944ad6cfa25d940b7109c9b9f0a5bd58f0931123b7f5bdd90eaffb2e",
+          "bytes": 79452,
+          "sha256": "a814d74ee06f417574f2b400b8ca1f052eb93b32a167aee03312d5470bcebe0d",
           "pages": 5
         },
         "en": {
@@ -4366,7 +4368,7 @@
       ],
       "language": "bilingual",
       "pages": 5,
-      "bytes": 79151,
+      "bytes": 79452,
       "englishPages": 3,
       "englishBytes": 158316,
       "translation": "tex-source"
@@ -4405,8 +4407,8 @@
       "editions": {
         "fr": {
           "path": "./resources/premiere-03/assessment.pdf",
-          "bytes": 60830,
-          "sha256": "a495b9c32fdc8778dce7c470db33665f0c5d5f43f9447c4ecb21ad54cc7b8e9a",
+          "bytes": 61267,
+          "sha256": "8082514af957abdc08338dc851d38eed94e91a8d4fd01fd944b9ee9eb60963f4",
           "pages": 4
         },
         "en": {
@@ -4422,7 +4424,7 @@
       ],
       "language": "bilingual",
       "pages": 4,
-      "bytes": 60830,
+      "bytes": 61267,
       "englishPages": 2,
       "englishBytes": 111641,
       "translation": "tex-source"
@@ -4461,8 +4463,8 @@
       "editions": {
         "fr": {
           "path": "./resources/premiere-03/corrections.pdf",
-          "bytes": 86697,
-          "sha256": "4aae8112af5d75e6a962659100f83c238add618aa1c0685d05b235ad43743631",
+          "bytes": 86988,
+          "sha256": "44e0e65ac4d60f6a3a89b9a2611188dd2cca56b5b121a9603aca37697d69de28",
           "pages": 4
         },
         "en": {
@@ -4478,7 +4480,7 @@
       ],
       "language": "bilingual",
       "pages": 4,
-      "bytes": 86697,
+      "bytes": 86988,
       "englishPages": 3,
       "englishBytes": 173256,
       "translation": "tex-source"
@@ -4507,9 +4509,9 @@
       "editions": {
         "fr": {
           "path": "./resources/premiere-04/chapter.pdf",
-          "bytes": 99978,
-          "sha256": "a858c6a969b05c2e890bddc31f078a30d9310841244b360aef1ea7bd609db573",
-          "pages": 10
+          "bytes": 133020,
+          "sha256": "f1090f0f41b62268b50229c46f0cedccaeb975ad521990a9f47d64eed9d4c9ae",
+          "pages": 15
         },
         "en": {
           "path": "./resources/premiere-04/chapter-en.pdf",
@@ -4523,8 +4525,8 @@
         "en"
       ],
       "language": "bilingual",
-      "pages": 10,
-      "bytes": 99978,
+      "pages": 15,
+      "bytes": 133020,
       "englishPages": 9,
       "englishBytes": 186359,
       "translation": "tex-source"
@@ -4553,9 +4555,9 @@
       "editions": {
         "fr": {
           "path": "./resources/premiere-04/teacher.pdf",
-          "bytes": 119538,
-          "sha256": "a4e1224eb27cccc67edf1e4742dbad2d0f71e8a0f66ac433d2148e3191c77af3",
-          "pages": 13
+          "bytes": 152368,
+          "sha256": "c5b47b13c670d873fbd7e5b98d75e6cf8a3e4c4623a8951a8d598bb70511f15f",
+          "pages": 18
         },
         "en": {
           "path": "./resources/premiere-04/teacher-en.pdf",
@@ -4569,8 +4571,8 @@
         "en"
       ],
       "language": "bilingual",
-      "pages": 13,
-      "bytes": 119538,
+      "pages": 18,
+      "bytes": 152368,
       "englishPages": 12,
       "englishBytes": 203783,
       "translation": "tex-source"
@@ -4609,8 +4611,8 @@
       "editions": {
         "fr": {
           "path": "./resources/premiere-04/activities.pdf",
-          "bytes": 53816,
-          "sha256": "9f6fdfc92488070e949fbcf0876ef5417c9a19a8b03719d4ab20b8e6ca286a2a",
+          "bytes": 54114,
+          "sha256": "600f283a7b972a89c2b69ed56a8c9bb6534013dfbf6d84532dda73d2df908324",
           "pages": 2
         },
         "en": {
@@ -4626,7 +4628,7 @@
       ],
       "language": "bilingual",
       "pages": 2,
-      "bytes": 53816,
+      "bytes": 54114,
       "englishPages": 2,
       "englishBytes": 133955,
       "translation": "tex-source"
@@ -4665,9 +4667,9 @@
       "editions": {
         "fr": {
           "path": "./resources/premiere-04/notes.pdf",
-          "bytes": 63666,
-          "sha256": "78b92cc652a5f8010c4064987b8847d5dd2850630afff61aff5ddd0951343e01",
-          "pages": 3
+          "bytes": 90574,
+          "sha256": "81fbe8a00fbf2c5186831022c94d0a5a21db2028badd074221f9369addd5227a",
+          "pages": 6
         },
         "en": {
           "path": "./resources/premiere-04/notes-en.pdf",
@@ -4681,8 +4683,8 @@
         "en"
       ],
       "language": "bilingual",
-      "pages": 3,
-      "bytes": 63666,
+      "pages": 6,
+      "bytes": 90574,
       "englishPages": 2,
       "englishBytes": 160604,
       "translation": "tex-source"
@@ -4721,8 +4723,8 @@
       "editions": {
         "fr": {
           "path": "./resources/premiere-04/exercises.pdf",
-          "bytes": 62171,
-          "sha256": "76c924625af8f6b19212d1af96ae47bdb08afef317f4fa2fd6c03383f440a7b9",
+          "bytes": 62621,
+          "sha256": "26a842cc7b40157aaa985cd70e3009b4c7abaa086748bf4948a9dc09435ff0f6",
           "pages": 3
         },
         "en": {
@@ -4738,7 +4740,7 @@
       ],
       "language": "bilingual",
       "pages": 3,
-      "bytes": 62171,
+      "bytes": 62621,
       "englishPages": 3,
       "englishBytes": 146142,
       "translation": "tex-source"
@@ -4777,9 +4779,9 @@
       "editions": {
         "fr": {
           "path": "./resources/premiere-04/assessment.pdf",
-          "bytes": 52471,
-          "sha256": "308b11d40c9ccc66cc9f403d9d1502adb34622435df5b09cda2b0eb08afe1876",
-          "pages": 2
+          "bytes": 64886,
+          "sha256": "f4f50cbf1b224275d870aab5ef617a775aca48420b442179ebeadeeeacb25a86",
+          "pages": 4
         },
         "en": {
           "path": "./resources/premiere-04/assessment-en.pdf",
@@ -4793,8 +4795,8 @@
         "en"
       ],
       "language": "bilingual",
-      "pages": 2,
-      "bytes": 52471,
+      "pages": 4,
+      "bytes": 64886,
       "englishPages": 2,
       "englishBytes": 119932,
       "translation": "tex-source"
@@ -4833,8 +4835,8 @@
       "editions": {
         "fr": {
           "path": "./resources/premiere-04/corrections.pdf",
-          "bytes": 67663,
-          "sha256": "18318a80464353efcb639e24823633d037bff0ccb941ece80269f1af20ae66bc",
+          "bytes": 68073,
+          "sha256": "a183d64ebf7f86741e67b8e2e8f300798a4e027905c176c06a62d655b7bda1ee",
           "pages": 3
         },
         "en": {
@@ -4850,7 +4852,7 @@
       ],
       "language": "bilingual",
       "pages": 3,
-      "bytes": 67663,
+      "bytes": 68073,
       "englishPages": 3,
       "englishBytes": 153571,
       "translation": "tex-source"
@@ -4879,9 +4881,9 @@
       "editions": {
         "fr": {
           "path": "./resources/premiere-05/chapter.pdf",
-          "bytes": 107652,
-          "sha256": "4fcf68bd01a25ca1c138dee81c8873168a8887a4af73454f9f0dc1e7e37f83ac",
-          "pages": 12
+          "bytes": 139587,
+          "sha256": "23b31d6f3a094b4f1ff0ac0e14a3d8108b1e6a46673d6fd23028b9eb34206543",
+          "pages": 17
         },
         "en": {
           "path": "./resources/premiere-05/chapter-en.pdf",
@@ -4895,8 +4897,8 @@
         "en"
       ],
       "language": "bilingual",
-      "pages": 12,
-      "bytes": 107652,
+      "pages": 17,
+      "bytes": 139587,
       "englishPages": 10,
       "englishBytes": 191829,
       "translation": "tex-source"
@@ -4925,9 +4927,9 @@
       "editions": {
         "fr": {
           "path": "./resources/premiere-05/teacher.pdf",
-          "bytes": 128566,
-          "sha256": "2644c7e9d2e95ea2b9d65199de679fed6a07aeb582632b2f1eb1529769081a4a",
-          "pages": 15
+          "bytes": 160517,
+          "sha256": "58e115251e6c83ae3957f661f2d0d8fe06d111fdfd88e3c97fde58ddae06a483",
+          "pages": 20
         },
         "en": {
           "path": "./resources/premiere-05/teacher-en.pdf",
@@ -4941,8 +4943,8 @@
         "en"
       ],
       "language": "bilingual",
-      "pages": 15,
-      "bytes": 128566,
+      "pages": 20,
+      "bytes": 160517,
       "englishPages": 13,
       "englishBytes": 209562,
       "translation": "tex-source"
@@ -4981,8 +4983,8 @@
       "editions": {
         "fr": {
           "path": "./resources/premiere-05/activities.pdf",
-          "bytes": 54328,
-          "sha256": "31ec7c966cdb89997587836137e9d55b8df166e406497ae028f15fd05a311234",
+          "bytes": 54647,
+          "sha256": "d4fb0b7b8bc4cfe468676101bd64f7ef78cb44eb686c63ef6daeeb071c7b9edf",
           "pages": 2
         },
         "en": {
@@ -4998,7 +5000,7 @@
       ],
       "language": "bilingual",
       "pages": 2,
-      "bytes": 54328,
+      "bytes": 54647,
       "englishPages": 2,
       "englishBytes": 133654,
       "translation": "tex-source"
@@ -5037,9 +5039,9 @@
       "editions": {
         "fr": {
           "path": "./resources/premiere-05/notes.pdf",
-          "bytes": 69995,
-          "sha256": "ff1543d857d621b5165541a136aeed0b4756b224686f23053e99c6f66cb29d6a",
-          "pages": 4
+          "bytes": 94003,
+          "sha256": "ac5ce9805937a0d24cfe77420498fce4d8cd6273abdb0b25d4b8a8a4fd992f2f",
+          "pages": 7
         },
         "en": {
           "path": "./resources/premiere-05/notes-en.pdf",
@@ -5053,8 +5055,8 @@
         "en"
       ],
       "language": "bilingual",
-      "pages": 4,
-      "bytes": 69995,
+      "pages": 7,
+      "bytes": 94003,
       "englishPages": 3,
       "englishBytes": 166839,
       "translation": "tex-source"
@@ -5093,8 +5095,8 @@
       "editions": {
         "fr": {
           "path": "./resources/premiere-05/exercises.pdf",
-          "bytes": 62632,
-          "sha256": "87bb8a5b2c6f8c99c5d7e7050efea943b6ee3e5215d2fc1afdb3a1b2a3ba46c0",
+          "bytes": 63081,
+          "sha256": "095d414779ca190a585c982eed3929e462a980772a6567f3adb03d87810484f5",
           "pages": 3
         },
         "en": {
@@ -5110,7 +5112,7 @@
       ],
       "language": "bilingual",
       "pages": 3,
-      "bytes": 62632,
+      "bytes": 63081,
       "englishPages": 3,
       "englishBytes": 139388,
       "translation": "tex-source"
@@ -5149,9 +5151,9 @@
       "editions": {
         "fr": {
           "path": "./resources/premiere-05/assessment.pdf",
-          "bytes": 55769,
-          "sha256": "7dad90f6f44bffc909721f0747a135d818d2b00599cae2f4cddd6c108cd64c54",
-          "pages": 3
+          "bytes": 69628,
+          "sha256": "83fc83dd1a1ea561398d95328220e1d4063a2ceaaebbfa70dc313a009cf3c2c5",
+          "pages": 5
         },
         "en": {
           "path": "./resources/premiere-05/assessment-en.pdf",
@@ -5165,8 +5167,8 @@
         "en"
       ],
       "language": "bilingual",
-      "pages": 3,
-      "bytes": 55769,
+      "pages": 5,
+      "bytes": 69628,
       "englishPages": 2,
       "englishBytes": 111715,
       "translation": "tex-source"
@@ -5205,8 +5207,8 @@
       "editions": {
         "fr": {
           "path": "./resources/premiere-05/corrections.pdf",
-          "bytes": 70154,
-          "sha256": "5fe7ef2ce426c1b0fd2455539c3ad0a082e748d50af24778c319d55bde230545",
+          "bytes": 70606,
+          "sha256": "1243116af979e20922ea23f55b065ea2ec78dbd3f4ee852d41e605ad25f9cd3f",
           "pages": 3
         },
         "en": {
@@ -5222,7 +5224,7 @@
       ],
       "language": "bilingual",
       "pages": 3,
-      "bytes": 70154,
+      "bytes": 70606,
       "englishPages": 3,
       "englishBytes": 145401,
       "translation": "tex-source"
@@ -5251,8 +5253,8 @@
       "editions": {
         "fr": {
           "path": "./resources/premiere-06/chapter.pdf",
-          "bytes": 109427,
-          "sha256": "18f4d30055d4ba02238ced84662d6b4f0adb1dec339396782bc0a3e6e6ae5369",
+          "bytes": 109751,
+          "sha256": "0437f48022614bc86fb30f4d98627891378523228f8dc1b55ad3779f8d585a35",
           "pages": 12
         },
         "en": {
@@ -5268,7 +5270,7 @@
       ],
       "language": "bilingual",
       "pages": 12,
-      "bytes": 109427,
+      "bytes": 109751,
       "englishPages": 10,
       "englishBytes": 199777,
       "translation": "tex-source"
@@ -5297,8 +5299,8 @@
       "editions": {
         "fr": {
           "path": "./resources/premiere-06/teacher.pdf",
-          "bytes": 129915,
-          "sha256": "580b644228dd3e0d21d2b2e4300d9a54af2ee2a80e202cbf457ef6944cd7f909",
+          "bytes": 130398,
+          "sha256": "8aec3338c31dc10b58d788cb5162dd8ed6acbd16d4e5892b32e1337ad7074bc9",
           "pages": 15
         },
         "en": {
@@ -5314,7 +5316,7 @@
       ],
       "language": "bilingual",
       "pages": 15,
-      "bytes": 129915,
+      "bytes": 130398,
       "englishPages": 13,
       "englishBytes": 218169,
       "translation": "tex-source"
@@ -5353,8 +5355,8 @@
       "editions": {
         "fr": {
           "path": "./resources/premiere-06/activities.pdf",
-          "bytes": 53319,
-          "sha256": "35bbcf3297d05deacb79a0b0fa4f90444bd0a2eab51cb0b6809f398ef5029bd4",
+          "bytes": 53490,
+          "sha256": "10cd71fbc7d076ed6370e6ab031b4177c7ec685726994bc77eb509ac9ea4de40",
           "pages": 2
         },
         "en": {
@@ -5370,7 +5372,7 @@
       ],
       "language": "bilingual",
       "pages": 2,
-      "bytes": 53319,
+      "bytes": 53490,
       "englishPages": 2,
       "englishBytes": 133578,
       "translation": "tex-source"
@@ -5409,8 +5411,8 @@
       "editions": {
         "fr": {
           "path": "./resources/premiere-06/notes.pdf",
-          "bytes": 71559,
-          "sha256": "2e982ceaa39b9133560ff62c4955226bab1bebf3495e833353cf1bd910d6d7c6",
+          "bytes": 71885,
+          "sha256": "f4121c6e2cb0a41db4d56788a456968c7528e049074fd05d7a82edceac724d86",
           "pages": 4
         },
         "en": {
@@ -5426,7 +5428,7 @@
       ],
       "language": "bilingual",
       "pages": 4,
-      "bytes": 71559,
+      "bytes": 71885,
       "englishPages": 3,
       "englishBytes": 173145,
       "translation": "tex-source"
@@ -5465,8 +5467,8 @@
       "editions": {
         "fr": {
           "path": "./resources/premiere-06/exercises.pdf",
-          "bytes": 63693,
-          "sha256": "a3be798c9d6d6641892ade66e2f7f5708f1f515c9b774ef53403280f96ed6b49",
+          "bytes": 63993,
+          "sha256": "4b52f2582c726e555e7e0a7c05caf9e16f2d189e57f17a8781d58cb65bbefcdb",
           "pages": 3
         },
         "en": {
@@ -5482,7 +5484,7 @@
       ],
       "language": "bilingual",
       "pages": 3,
-      "bytes": 63693,
+      "bytes": 63993,
       "englishPages": 3,
       "englishBytes": 160503,
       "translation": "tex-source"
@@ -5521,8 +5523,8 @@
       "editions": {
         "fr": {
           "path": "./resources/premiere-06/assessment.pdf",
-          "bytes": 55570,
-          "sha256": "58f9b58bad322b5d1bb1d69857ce6fd0bc414ac5993998ce8c856a5bbd67eb3a",
+          "bytes": 55907,
+          "sha256": "c71a19e1b3bec842ae792abd94203068f3121ff7117d54db3a1890b98f34d0fd",
           "pages": 3
         },
         "en": {
@@ -5538,7 +5540,7 @@
       ],
       "language": "bilingual",
       "pages": 3,
-      "bytes": 55570,
+      "bytes": 55907,
       "englishPages": 2,
       "englishBytes": 125944,
       "translation": "tex-source"
@@ -5577,8 +5579,8 @@
       "editions": {
         "fr": {
           "path": "./resources/premiere-06/corrections.pdf",
-          "bytes": 69594,
-          "sha256": "f6806a849b19088ca886a85f553d1b40ffaf87ca0dd39db21fdfca5de4e73b3d",
+          "bytes": 70164,
+          "sha256": "d60b0e711049c0da89eb153cf5b8b899dfd791c1465ec6d1e1fb5fb08ed31504",
           "pages": 3
         },
         "en": {
@@ -5594,7 +5596,7 @@
       ],
       "language": "bilingual",
       "pages": 3,
-      "bytes": 69594,
+      "bytes": 70164,
       "englishPages": 3,
       "englishBytes": 165948,
       "translation": "tex-source"
@@ -5623,8 +5625,8 @@
       "editions": {
         "fr": {
           "path": "./resources/premiere-07/chapter.pdf",
-          "bytes": 100286,
-          "sha256": "35aa45dd4ab03a2e20fee33d6f121d734df01f57774704d6a80c233facc3711b",
+          "bytes": 100766,
+          "sha256": "445fcc18733e076dac5477c4e7d53449ff21e5905cf2126593cf1b650ac2a0b7",
           "pages": 10
         },
         "en": {
@@ -5640,7 +5642,7 @@
       ],
       "language": "bilingual",
       "pages": 10,
-      "bytes": 100286,
+      "bytes": 100766,
       "englishPages": 9,
       "englishBytes": 186735,
       "translation": "tex-source"
@@ -5669,8 +5671,8 @@
       "editions": {
         "fr": {
           "path": "./resources/premiere-07/teacher.pdf",
-          "bytes": 119799,
-          "sha256": "c00433acc00c0a2372e406b6775f068086f4c913b976d2d7177dd7ce2fa295f7",
+          "bytes": 120267,
+          "sha256": "43812d705b7277dd1144244da5c8687f2905e817fbad2f13480af018d8a73497",
           "pages": 13
         },
         "en": {
@@ -5686,7 +5688,7 @@
       ],
       "language": "bilingual",
       "pages": 13,
-      "bytes": 119799,
+      "bytes": 120267,
       "englishPages": 11,
       "englishBytes": 201556,
       "translation": "tex-source"
@@ -5725,8 +5727,8 @@
       "editions": {
         "fr": {
           "path": "./resources/premiere-07/activities.pdf",
-          "bytes": 53877,
-          "sha256": "f44af52d9a039186e1a795f24d94ad2d63939928567042759bf9cf77ec08135e",
+          "bytes": 54641,
+          "sha256": "0a5193d574dba48c0c34dd8915e32c0155324aed6d5350848f82440f6ab8d016",
           "pages": 2
         },
         "en": {
@@ -5742,7 +5744,7 @@
       ],
       "language": "bilingual",
       "pages": 2,
-      "bytes": 53877,
+      "bytes": 54641,
       "englishPages": 2,
       "englishBytes": 139751,
       "translation": "tex-source"
@@ -5781,8 +5783,8 @@
       "editions": {
         "fr": {
           "path": "./resources/premiere-07/notes.pdf",
-          "bytes": 64168,
-          "sha256": "5c3a380cdce0e972d3384cf0b3fc92937205e9775fbe7f342fd07cfd32bfce2d",
+          "bytes": 64732,
+          "sha256": "84939e2a2166321810438d836ccd9318387d7d1628c2ad32efa794f8b818361a",
           "pages": 3
         },
         "en": {
@@ -5798,7 +5800,7 @@
       ],
       "language": "bilingual",
       "pages": 3,
-      "bytes": 64168,
+      "bytes": 64732,
       "englishPages": 2,
       "englishBytes": 155801,
       "translation": "tex-source"
@@ -5837,8 +5839,8 @@
       "editions": {
         "fr": {
           "path": "./resources/premiere-07/exercises.pdf",
-          "bytes": 62062,
-          "sha256": "ffc14d3a3b26528df4950fc5d7b457bbbc6d992bc282b666c3b8f5328e0be1bf",
+          "bytes": 62570,
+          "sha256": "a84b4459d60be7548cc8265dcfe032a0b34f729acd3eb83d3eba6bc4eb3a5e9a",
           "pages": 3
         },
         "en": {
@@ -5854,7 +5856,7 @@
       ],
       "language": "bilingual",
       "pages": 3,
-      "bytes": 62062,
+      "bytes": 62570,
       "englishPages": 3,
       "englishBytes": 147893,
       "translation": "tex-source"
@@ -5893,8 +5895,8 @@
       "editions": {
         "fr": {
           "path": "./resources/premiere-07/assessment.pdf",
-          "bytes": 52230,
-          "sha256": "a9041f69e31c4f385f177bab3414f36ff527344e9339fbe25a3d4450f4f7740a",
+          "bytes": 52632,
+          "sha256": "3a9e0d44c07ef519dbbf63bcfba2a95adf57be14ba676b16fe6397436824b9c7",
           "pages": 2
         },
         "en": {
@@ -5910,7 +5912,7 @@
       ],
       "language": "bilingual",
       "pages": 2,
-      "bytes": 52230,
+      "bytes": 52632,
       "englishPages": 2,
       "englishBytes": 111451,
       "translation": "tex-source"
@@ -5949,8 +5951,8 @@
       "editions": {
         "fr": {
           "path": "./resources/premiere-07/corrections.pdf",
-          "bytes": 68592,
-          "sha256": "fd4f5a1c0df3070e30de0108fea78a7b162aa09a604d09528b9e33a48ba6a2a0",
+          "bytes": 68863,
+          "sha256": "ad9adb19202efa08b0b47512c5b75f45effe80b5c2087763a99cb41e50183ed0",
           "pages": 3
         },
         "en": {
@@ -5966,7 +5968,7 @@
       ],
       "language": "bilingual",
       "pages": 3,
-      "bytes": 68592,
+      "bytes": 68863,
       "englishPages": 2,
       "englishBytes": 157517,
       "translation": "tex-source"
@@ -5995,8 +5997,8 @@
       "editions": {
         "fr": {
           "path": "./resources/premiere-08/chapter.pdf",
-          "bytes": 107331,
-          "sha256": "17c7c04067731f457f27190ab2cd73d07c790a44975a0d5999653382549da86c",
+          "bytes": 107699,
+          "sha256": "eaff6edbe774d03fb799b3cda6fac15067066fd477f1f4eecf8bc4f0287ead0e",
           "pages": 10
         },
         "en": {
@@ -6012,7 +6014,7 @@
       ],
       "language": "bilingual",
       "pages": 10,
-      "bytes": 107331,
+      "bytes": 107699,
       "englishPages": 10,
       "englishBytes": 215446,
       "translation": "tex-source"
@@ -6041,8 +6043,8 @@
       "editions": {
         "fr": {
           "path": "./resources/premiere-08/teacher.pdf",
-          "bytes": 129442,
-          "sha256": "df57667d7777c83956daf2c014d27ec0184abf8f13b37ee85a18a51b0eb131d2",
+          "bytes": 129857,
+          "sha256": "0bfc2d9e87819c060abc3dd8eb999d2d8bc475a4367526369dafe94def4ebdaf",
           "pages": 13
         },
         "en": {
@@ -6058,7 +6060,7 @@
       ],
       "language": "bilingual",
       "pages": 13,
-      "bytes": 129442,
+      "bytes": 129857,
       "englishPages": 13,
       "englishBytes": 234019,
       "translation": "tex-source"
@@ -6097,8 +6099,8 @@
       "editions": {
         "fr": {
           "path": "./resources/premiere-08/activities.pdf",
-          "bytes": 53370,
-          "sha256": "39e050938c245775e8a8652b05e65fd3bc4ffdab93837ced95897c9bae47f3d1",
+          "bytes": 53959,
+          "sha256": "a4ed25bf4daf6b17ae87271d5e600ef87ec6b716651c48c7868d7ab8b6dc3b00",
           "pages": 2
         },
         "en": {
@@ -6114,7 +6116,7 @@
       ],
       "language": "bilingual",
       "pages": 2,
-      "bytes": 53370,
+      "bytes": 53959,
       "englishPages": 2,
       "englishBytes": 133709,
       "translation": "tex-source"
@@ -6153,8 +6155,8 @@
       "editions": {
         "fr": {
           "path": "./resources/premiere-08/notes.pdf",
-          "bytes": 67639,
-          "sha256": "ce0f747af4a67613dc95e45991fcfa13849737393257119378d7a693b377b885",
+          "bytes": 67958,
+          "sha256": "449e639ed6a56a95c8b4987b921e74e810f2ebbfc0ca2fdc97949a19e02b689c",
           "pages": 3
         },
         "en": {
@@ -6170,7 +6172,7 @@
       ],
       "language": "bilingual",
       "pages": 3,
-      "bytes": 67639,
+      "bytes": 67958,
       "englishPages": 3,
       "englishBytes": 165082,
       "translation": "tex-source"
@@ -6209,8 +6211,8 @@
       "editions": {
         "fr": {
           "path": "./resources/premiere-08/exercises.pdf",
-          "bytes": 66995,
-          "sha256": "5ab4b534e881f40cf3331e6f46e06564a2deb66b68b8bc0138262bae64b32272",
+          "bytes": 67280,
+          "sha256": "ec7f2534eb2f86c8c6cf927761dfa1289e590e699f838c22d1d3359a8beb6140",
           "pages": 3
         },
         "en": {
@@ -6226,7 +6228,7 @@
       ],
       "language": "bilingual",
       "pages": 3,
-      "bytes": 66995,
+      "bytes": 67280,
       "englishPages": 3,
       "englishBytes": 171334,
       "translation": "tex-source"
@@ -6265,8 +6267,8 @@
       "editions": {
         "fr": {
           "path": "./resources/premiere-08/assessment.pdf",
-          "bytes": 52296,
-          "sha256": "8339adffe302c2ed4dc1973779abc1511c9b7170dca920090d8fc408b1eaabbb",
+          "bytes": 52767,
+          "sha256": "bc897f91dc43462025ea7a8ea24b9d18357677ef7a652506e280e1b998658040",
           "pages": 2
         },
         "en": {
@@ -6282,7 +6284,7 @@
       ],
       "language": "bilingual",
       "pages": 2,
-      "bytes": 52296,
+      "bytes": 52767,
       "englishPages": 2,
       "englishBytes": 117822,
       "translation": "tex-source"
@@ -6321,8 +6323,8 @@
       "editions": {
         "fr": {
           "path": "./resources/premiere-08/corrections.pdf",
-          "bytes": 74936,
-          "sha256": "162a4c8964ac10e275160a648fed0ad9887a49c977fa982b02fb1870d14bc6b8",
+          "bytes": 75455,
+          "sha256": "38ed2ceff1a200b0c27ebaf03fb06e7cdbff41fb04e71ff758a3cbd1879b2e05",
           "pages": 3
         },
         "en": {
@@ -6338,7 +6340,7 @@
       ],
       "language": "bilingual",
       "pages": 3,
-      "bytes": 74936,
+      "bytes": 75455,
       "englishPages": 3,
       "englishBytes": 177007,
       "translation": "tex-source"
@@ -6367,9 +6369,9 @@
       "editions": {
         "fr": {
           "path": "./resources/premiere-09/chapter.pdf",
-          "bytes": 111245,
-          "sha256": "23882896bdbe177b8a5ab9794714f7322da2b5c83a240c9a5317e71881cd68a3",
-          "pages": 11
+          "bytes": 145994,
+          "sha256": "6077d7aff02c4cecb62c4b6efb73fc2ff6c322930edc8cb5144f32f0c5034076",
+          "pages": 16
         },
         "en": {
           "path": "./resources/premiere-09/chapter-en.pdf",
@@ -6383,8 +6385,8 @@
         "en"
       ],
       "language": "bilingual",
-      "pages": 11,
-      "bytes": 111245,
+      "pages": 16,
+      "bytes": 145994,
       "englishPages": 11,
       "englishBytes": 200239,
       "translation": "tex-source"
@@ -6413,9 +6415,9 @@
       "editions": {
         "fr": {
           "path": "./resources/premiere-09/teacher.pdf",
-          "bytes": 131246,
-          "sha256": "f859c579385f308c23ac626ebb9cf182b1861e4da922de4804ae7293a53f651e",
-          "pages": 14
+          "bytes": 165368,
+          "sha256": "727749715b6e6a1066791aede8998216536f3a4531ceb15df946ebf2369c02ca",
+          "pages": 19
         },
         "en": {
           "path": "./resources/premiere-09/teacher-en.pdf",
@@ -6429,8 +6431,8 @@
         "en"
       ],
       "language": "bilingual",
-      "pages": 14,
-      "bytes": 131246,
+      "pages": 19,
+      "bytes": 165368,
       "englishPages": 14,
       "englishBytes": 222372,
       "translation": "tex-source"
@@ -6469,8 +6471,8 @@
       "editions": {
         "fr": {
           "path": "./resources/premiere-09/activities.pdf",
-          "bytes": 53859,
-          "sha256": "677a22bdd14cd0a63873475a4055eb502a6c6efe8ed8cb5366811871b6579082",
+          "bytes": 54571,
+          "sha256": "5e5c9b5e362e92e2e66a3725e9589d3c57fdc705b15bd89ee18bab475ac539db",
           "pages": 2
         },
         "en": {
@@ -6486,7 +6488,7 @@
       ],
       "language": "bilingual",
       "pages": 2,
-      "bytes": 53859,
+      "bytes": 54571,
       "englishPages": 2,
       "englishBytes": 133577,
       "translation": "tex-source"
@@ -6525,9 +6527,9 @@
       "editions": {
         "fr": {
           "path": "./resources/premiere-09/notes.pdf",
-          "bytes": 75784,
-          "sha256": "b1291cdf9210d321da2c8a026bb06db2cdeb6cb9f35b980fccc4dbc5e0edb0d6",
-          "pages": 4
+          "bytes": 101501,
+          "sha256": "c1e19ec40cb110f5d546eb2833d7435cba99ed3213faf0a88609fcdfb623e3be",
+          "pages": 7
         },
         "en": {
           "path": "./resources/premiere-09/notes-en.pdf",
@@ -6541,8 +6543,8 @@
         "en"
       ],
       "language": "bilingual",
-      "pages": 4,
-      "bytes": 75784,
+      "pages": 7,
+      "bytes": 101501,
       "englishPages": 4,
       "englishBytes": 174646,
       "translation": "tex-source"
@@ -6581,8 +6583,8 @@
       "editions": {
         "fr": {
           "path": "./resources/premiere-09/exercises.pdf",
-          "bytes": 64035,
-          "sha256": "122417e9885c632ac184df4b5da5ab7c257506cb3f9ce1bbd4348d0b9fef6cb9",
+          "bytes": 64400,
+          "sha256": "3dc325d54d7deeeee3b028c6e4c1337a48d7b910080ce80284bc815bce16217b",
           "pages": 3
         },
         "en": {
@@ -6598,7 +6600,7 @@
       ],
       "language": "bilingual",
       "pages": 3,
-      "bytes": 64035,
+      "bytes": 64400,
       "englishPages": 3,
       "englishBytes": 145970,
       "translation": "tex-source"
@@ -6637,9 +6639,9 @@
       "editions": {
         "fr": {
           "path": "./resources/premiere-09/assessment.pdf",
-          "bytes": 52766,
-          "sha256": "6390d5107c07eaf630ebd07cddb71909d586bef5c6248ac28b9d742ced91873d",
-          "pages": 2
+          "bytes": 68926,
+          "sha256": "08a6eb6077ebabad7eb7ab73ad3ed67c28d1b44637506e09656912281e818ddc",
+          "pages": 4
         },
         "en": {
           "path": "./resources/premiere-09/assessment-en.pdf",
@@ -6653,8 +6655,8 @@
         "en"
       ],
       "language": "bilingual",
-      "pages": 2,
-      "bytes": 52766,
+      "pages": 4,
+      "bytes": 68926,
       "englishPages": 2,
       "englishBytes": 119997,
       "translation": "tex-source"
@@ -6693,8 +6695,8 @@
       "editions": {
         "fr": {
           "path": "./resources/premiere-09/corrections.pdf",
-          "bytes": 69801,
-          "sha256": "5a72c16287c7e78cd0812b58035240f402155567ed05c79ba89120e54a2df02a",
+          "bytes": 70162,
+          "sha256": "57566429bf0a1dbf5fd036ba639f5d04a60820c99c67530c3ab2199df2ce3ac1",
           "pages": 3
         },
         "en": {
@@ -6710,7 +6712,7 @@
       ],
       "language": "bilingual",
       "pages": 3,
-      "bytes": 69801,
+      "bytes": 70162,
       "englishPages": 3,
       "englishBytes": 164181,
       "translation": "tex-source"
@@ -6739,8 +6741,8 @@
       "editions": {
         "fr": {
           "path": "./resources/premiere-10/chapter.pdf",
-          "bytes": 104527,
-          "sha256": "1040313032d6cbaf3ccb08bbfed925a0ca79375ee46b42d99dd3bb1fbeb6c72e",
+          "bytes": 104897,
+          "sha256": "34eee3afda2b421bb3c6cbae92abbdef4910477b51a0030912cbcb8c5b7068fa",
           "pages": 12
         },
         "en": {
@@ -6756,7 +6758,7 @@
       ],
       "language": "bilingual",
       "pages": 12,
-      "bytes": 104527,
+      "bytes": 104897,
       "englishPages": 11,
       "englishBytes": 185654,
       "translation": "tex-source"
@@ -6785,8 +6787,8 @@
       "editions": {
         "fr": {
           "path": "./resources/premiere-10/teacher.pdf",
-          "bytes": 125135,
-          "sha256": "75b1d3ac4b17dd9a4265eb837e23c0a09dba2d294d0bd42e31ca7c827513a276",
+          "bytes": 125489,
+          "sha256": "4b83fc66083d085c0a1eec053e94e080d0efc1ba36a02b1f272ec365ff4de312",
           "pages": 15
         },
         "en": {
@@ -6802,7 +6804,7 @@
       ],
       "language": "bilingual",
       "pages": 15,
-      "bytes": 125135,
+      "bytes": 125489,
       "englishPages": 14,
       "englishBytes": 203022,
       "translation": "tex-source"
@@ -6841,8 +6843,8 @@
       "editions": {
         "fr": {
           "path": "./resources/premiere-10/activities.pdf",
-          "bytes": 53154,
-          "sha256": "098b6355b39baeeafc26b5e1d2d28b3862bac116b528c515fda9331a6e99c8c1",
+          "bytes": 53852,
+          "sha256": "5d56377c84016c67c5fbeb33a6b70fa553f3784524e609bd089abb5748764e02",
           "pages": 2
         },
         "en": {
@@ -6858,7 +6860,7 @@
       ],
       "language": "bilingual",
       "pages": 2,
-      "bytes": 53154,
+      "bytes": 53852,
       "englishPages": 2,
       "englishBytes": 148852,
       "translation": "tex-source"
@@ -6897,8 +6899,8 @@
       "editions": {
         "fr": {
           "path": "./resources/premiere-10/notes.pdf",
-          "bytes": 68380,
-          "sha256": "ccc209a88c9a5913c66c668f24ab1a2e7cecd80cbe0c036bd829f432fb17e3c5",
+          "bytes": 68864,
+          "sha256": "1780f4b36ab963967120f9320bc6518729f02ffe3a99aae3847396333496b741",
           "pages": 4
         },
         "en": {
@@ -6914,7 +6916,7 @@
       ],
       "language": "bilingual",
       "pages": 4,
-      "bytes": 68380,
+      "bytes": 68864,
       "englishPages": 3,
       "englishBytes": 159322,
       "translation": "tex-source"
@@ -6953,8 +6955,8 @@
       "editions": {
         "fr": {
           "path": "./resources/premiere-10/exercises.pdf",
-          "bytes": 60637,
-          "sha256": "a1567dc9313274178d88c3f522ef062d5a710b6adb8ab1603cef617556614e54",
+          "bytes": 60794,
+          "sha256": "23ff336428f9be7047c08e244ad92b8f8fd1d88fe0748b95359d8f36e8304b2e",
           "pages": 3
         },
         "en": {
@@ -6970,7 +6972,7 @@
       ],
       "language": "bilingual",
       "pages": 3,
-      "bytes": 60637,
+      "bytes": 60794,
       "englishPages": 3,
       "englishBytes": 144922,
       "translation": "tex-source"
@@ -7009,8 +7011,8 @@
       "editions": {
         "fr": {
           "path": "./resources/premiere-10/assessment.pdf",
-          "bytes": 54510,
-          "sha256": "8eb883e281b45248a212c310a399d01f0c9fffd3d3b104d3120af8fd5063525b",
+          "bytes": 55121,
+          "sha256": "f20fe746888a976c7bb6fa34b39aa43582001970e5e8d06c99960238f81376ee",
           "pages": 3
         },
         "en": {
@@ -7026,7 +7028,7 @@
       ],
       "language": "bilingual",
       "pages": 3,
-      "bytes": 54510,
+      "bytes": 55121,
       "englishPages": 3,
       "englishBytes": 120231,
       "translation": "tex-source"
@@ -7065,8 +7067,8 @@
       "editions": {
         "fr": {
           "path": "./resources/premiere-10/corrections.pdf",
-          "bytes": 68827,
-          "sha256": "6aea5fa63978406aea2e50cbc608a16354b6e15d67afafdcb054a0aef09e704c",
+          "bytes": 69170,
+          "sha256": "5ac498498353f5de27b117533bdb0c9f8859ddd60b644acc6db9a42bdf2901fe",
           "pages": 3
         },
         "en": {
@@ -7082,7 +7084,7 @@
       ],
       "language": "bilingual",
       "pages": 3,
-      "bytes": 68827,
+      "bytes": 69170,
       "englishPages": 3,
       "englishBytes": 160485,
       "translation": "tex-source"
@@ -18186,8 +18188,8 @@
       "editions": {
         "fr": {
           "path": "./resources/premiere-revision/bank-0.pdf",
-          "bytes": 81841,
-          "sha256": "9a5f68086428127412fa555dc8fdc5436e85ce09328c1221bae032f48242f80f",
+          "bytes": 82453,
+          "sha256": "9b7ae7a7fb2f0698e0a502b024b1586d3022db0d71bffe8f1d7ec18591bbd943",
           "pages": 4
         },
         "en": {
@@ -18203,7 +18205,7 @@
       ],
       "language": "bilingual",
       "pages": 4,
-      "bytes": 81841,
+      "bytes": 82453,
       "englishPages": 4,
       "englishBytes": 187860,
       "translation": "tex-source"
@@ -18232,8 +18234,8 @@
       "editions": {
         "fr": {
           "path": "./resources/premiere-revision/bank-1.pdf",
-          "bytes": 91939,
-          "sha256": "dd670515fd3916e3a2ba886362c5ef38bf739391903823168f8a4003e99ffe23",
+          "bytes": 92312,
+          "sha256": "12ebff0b07c1e2212ac290e3ae6fc358cabd387de2b5dd6b9ae51689620ceeb6",
           "pages": 9
         },
         "en": {
@@ -18249,7 +18251,7 @@
       ],
       "language": "bilingual",
       "pages": 9,
-      "bytes": 91939,
+      "bytes": 92312,
       "englishPages": 8,
       "englishBytes": 162911,
       "translation": "tex-source"
@@ -18278,8 +18280,8 @@
       "editions": {
         "fr": {
           "path": "./resources/premiere-revision/bank-2.pdf",
-          "bytes": 132870,
-          "sha256": "acd7b957858fdfa418d3f52e8e631b63082f9ae56c4e4fef5ed74b8109ee184f",
+          "bytes": 133161,
+          "sha256": "b5465099ae53fcacbc59b8b74b0f24e05d9ec507bc290cfaaea9e962772be0f4",
           "pages": 17
         },
         "en": {
@@ -18295,7 +18297,7 @@
       ],
       "language": "bilingual",
       "pages": 17,
-      "bytes": 132870,
+      "bytes": 133161,
       "englishPages": 17,
       "englishBytes": 223270,
       "translation": "tex-source"
@@ -28791,14 +28793,14 @@
         "Curriculum coverage matrix · teacher"
       ],
       "sourcePages": [
-        220,
-        226
+        235,
+        241
       ],
       "editions": {
         "fr": {
           "path": "./resources/premiere-revision/matrix.pdf",
-          "bytes": 77947,
-          "sha256": "ec18e49ae52c9627e053aa5cc50780cfaf7f4d16a3b2ae4afa7e70312389c610",
+          "bytes": 78606,
+          "sha256": "c1eee024c955a54278de0701fe8e62fc30571bdc13e28adf6d4166b211c8bf99",
           "pages": 7
         },
         "en": {
@@ -28814,7 +28816,7 @@
       ],
       "language": "bilingual",
       "pages": 7,
-      "bytes": 77947,
+      "bytes": 78606,
       "englishPages": 6,
       "englishBytes": 94583,
       "translation": "tex-source"
@@ -28837,14 +28839,14 @@
         "Annual schedule and time slots · teacher"
       ],
       "sourcePages": [
-        227,
-        244
+        242,
+        259
       ],
       "editions": {
         "fr": {
           "path": "./resources/premiere-revision/schedule.pdf",
-          "bytes": 112450,
-          "sha256": "3cff9c50db7c0a970171ca08c18d52089a3646d009775c94af2a18c8a919441d",
+          "bytes": 112468,
+          "sha256": "462280649397e6123b609b92b9681b1319977166d00bc2e1e4a5dac1be51531d",
           "pages": 18
         },
         "en": {
@@ -28860,7 +28862,7 @@
       ],
       "language": "bilingual",
       "pages": 18,
-      "bytes": 112450,
+      "bytes": 112468,
       "englishPages": 17,
       "englishBytes": 141425,
       "translation": "tex-source"
