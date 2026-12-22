@@ -91,7 +91,8 @@
   .topbar ~ .subnav .subnav-inner>a{flex:none;white-space:nowrap}
   .chapter-page nav.chapter-tabs{display:block;overflow:visible}
   .chapter-page nav.chapter-tabs ul{display:flex;flex-wrap:wrap;width:100%;overflow:visible;gap:0 4px}
-  .chapter-page nav.chapter-tabs ul a{padding-inline:8px;white-space:nowrap}
-  .pw-rail .pw-family ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .chapter-page nav.chapter-tabs ul li{max-width:100%}
+  .chapter-page nav.chapter-tabs ul a{padding-inline:8px;flex:0 1 auto;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+  .pw-rail .pw-family ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,8.5rem),1fr));gap:8px;overflow-wrap:anywhere}
   .pw-rail .pw-family ul li,.pw-rail .pw-family ul button,.pw-rail .pw-family ul a{width:100%;min-width:0;margin:0}
 }
