@@ -7,6 +7,7 @@
 Run alone: MATHS_EXPLORER_URL=http://localhost:4173 python tests/basics_browser.py (needs a running server and Playwright)."""
 import os
 import re
+import ready  # noqa: F401  (goto waits until the page is drawn)
 from playwright.sync_api import sync_playwright
 
 BASE = os.environ.get('MATHS_EXPLORER_URL', 'http://localhost:4173')

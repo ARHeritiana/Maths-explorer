@@ -1,5 +1,6 @@
 """Site-wide practical navigation, native disclosures and responsive page families."""
 import os,shutil
+import ready  # noqa: F401  (goto waits until the page is drawn)
 from playwright.sync_api import sync_playwright
 # The home is the visitor home by default (docs/AUDIENCE_MODES.md); these checks are about the student home.
 STUDENT = "try{if(!localStorage.getItem('mx-teacher-entry'))localStorage.setItem('mx-teacher-entry','student')}catch(e){}"
@@ -11,7 +12,7 @@ with sync_playwright() as p:
  page.on('pageerror',lambda e:errors.append(str(e)))
  def go(route):
   page.goto(BASE+'/#'+route);page.locator('main').wait_for();page.wait_for_timeout(120)
- go('home');page.locator('.class-pick[data-course-pick="stmg"]').click();page.wait_for_url('**/#resources/stmg')
+ go('home');page.locator('.class-pick[data-course-pick="stmg"]').click();page.wait_for_url('**/#resources/stmg'); page.locator('#app:not([aria-busy])').wait_for()
  assert page.locator('.mainnav [data-section="learn"]').get_attribute('href')=='#resources/stmg'  # the class chosen on the home follows in the bar
  page.locator('.mainnav [data-section="teach"]').click();page.wait_for_url('**/#teach')
  for tab in ['sheets','slides/stmg']:assert page.locator(f'main a[href="#{tab}"]').count()==1  # Fiches and Diaporamas live in Enseigner (hub card, class kept for slides)

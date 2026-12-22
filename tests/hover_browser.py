@@ -5,6 +5,7 @@ state fails. Elements whose own background is transparent and drawn by a child (
 Run through tests/run_browser.py, or alone: MATHS_EXPLORER_URL=http://localhost:4173 python tests/hover_browser.py
 """
 import os
+import ready  # noqa: F401  (goto waits until the page is drawn)
 from playwright.sync_api import sync_playwright
 
 BASE = os.environ.get('MATHS_EXPLORER_URL', 'http://localhost:4173')

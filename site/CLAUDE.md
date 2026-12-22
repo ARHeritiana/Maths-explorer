@@ -11,7 +11,7 @@ Pick the row of your feature and open only its files. One-line descriptions are 
 | File | Holds |
 |---|---|
 | `index.html` | page skeleton, theme bootstrap, generated import map (do not edit the map) |
-| `js/app.js` | router and page shell: `route()`, `link()`, `header()` (nav), `footer()`, `render()` (route validity and dispatch), `bindCommon()`; experiment pages mount `js/lab/` (`render()` dispatch, `mountExperiment`); the gallery page of one exhibit (`galleryDetail`, `bindGallery`), challenge and pathway pages |
+| `js/app.js` | router and page shell; each page imports its own code on first use (`LOADERS`, `needs`: add a new page there, never as a static import; `#app[aria-busy]` while downloading): `route()`, `link()`, `header()` (nav), `footer()`, `render()` (route validity and dispatch), `bindCommon()`; experiment pages mount `js/lab/` (`render()` dispatch, `mountExperiment`); the gallery page of one exhibit (`galleryDetail`, `bindGallery`), challenge and pathway pages |
 | `js/site-map.js` | pure: the one map of the navigation: `SECTIONS` (Cours, Exercices, Explorer, Lire, Enseigner; each tab once, with one sentence in both languages), `TAB_OF`, `sectionOfPage`, `isHubPage`; read by `header()` and the hub pages, tested by `tests/site-map.test.mjs`; to move a page between sections edit it here only |
 | `js/hubs.js` | `hubPage`: the hub page of a section (`#practice`, `#explore`, `#read`, `#teach`), one card per tab with its sentence |
 | `styles/browse.css` | browsing layer loaded last: hub cards, the home with two doors, class picker, footer site map |

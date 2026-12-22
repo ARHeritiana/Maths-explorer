@@ -6,6 +6,7 @@
  - no horizontal overflow and no page error at 390 px and 1440 px, in both themes.
 Run through tests/run_browser.py, or alone: MATHS_EXPLORER_URL=http://localhost:4173 python tests/room_browser.py"""
 import os, re
+import ready  # noqa: F401  (goto waits until the page is drawn)
 from playwright.sync_api import sync_playwright
 
 BASE = os.environ.get('MATHS_EXPLORER_URL', 'http://localhost:4173')

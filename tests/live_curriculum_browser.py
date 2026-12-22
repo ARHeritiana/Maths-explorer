@@ -3,6 +3,7 @@ courses, even with old stored selections. Also general collections, downloads an
 npm start with system Chromium or Playwright."""
 import os
 import shutil
+import ready  # noqa: F401  (goto waits until the page is drawn)
 from playwright.sync_api import sync_playwright
 # The home is the visitor home by default (docs/AUDIENCE_MODES.md); these checks are about the student home.
 STUDENT = "try{if(!localStorage.getItem('mx-teacher-entry'))localStorage.setItem('mx-teacher-entry','student')}catch(e){}"
