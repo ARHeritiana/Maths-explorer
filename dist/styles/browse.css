@@ -74,3 +74,24 @@
 .save-class-pdf{display:inline-flex;align-items:center;gap:8px;min-height:44px}
 .save-class-status{margin:0;flex-basis:100%}
 .save-class-status:empty{display:none}
+/* One séance at a time (js/seance-paging.js). Printing always gives the whole lesson. */
+.sequence-seance[hidden]{display:none}
+.seance-toggle{min-height:44px}
+.seance-toggle[aria-pressed="true"]{background:var(--ink);color:var(--surface)}
+.seance-pager{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:16px 0 0}
+.seance-pager[hidden]{display:none}
+.seance-pager button{min-height:44px;min-width:0;padding-inline:10px;font-size:.9rem}
+.seance-pager button:disabled{opacity:.45}
+.seance-where{font:700 1rem var(--ui);white-space:nowrap}
+@media print{.sequence-seance[hidden]{display:block}.seance-pager,.seance-toggle{display:none}}
+/* Phones: the tabs of a section stay on one row that slides (they wrapped onto three), the tabs of a chapter are all
+   visible (they ran off the screen), and the classes sit two by two (five full rows pushed the chapters down). */
+@media (max-width:700px){
+  .topbar ~ .subnav .subnav-inner{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;overscroll-behavior-x:contain}
+  .topbar ~ .subnav .subnav-inner>a{flex:none;white-space:nowrap}
+  .chapter-page nav.chapter-tabs{display:block;overflow:visible}
+  .chapter-page nav.chapter-tabs ul{display:flex;flex-wrap:wrap;width:100%;overflow:visible;gap:0 4px}
+  .chapter-page nav.chapter-tabs ul a{padding-inline:8px;white-space:nowrap}
+  .pw-rail .pw-family ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .pw-rail .pw-family ul li,.pw-rail .pw-family ul button,.pw-rail .pw-family ul a{width:100%;min-width:0;margin:0}
+}
