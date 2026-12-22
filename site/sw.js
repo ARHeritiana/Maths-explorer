@@ -1,6 +1,7 @@
 /* Maths Explorer service worker: the application shell always starts, and what was opened stays available offline.
    Contract and limits: docs/OFFLINE.md. The build (build/mxbuild/offline.py) replaces the next line by the manifest of
-   the shell: { version, bytes, files: [[path, sha1 of the content cut to 10 characters], ...] }. */
+   the shell: { version, bytes, files: [[path, sha1 of the content cut to 10 characters], ...], known: [[path, sha1], ...] }.
+   `files` is precached; `known` (every other module) is cached when a page first uses it, after its content is checked. */
 self.__MX_SHELL = null;
 
 const SHELL = self.__MX_SHELL;
@@ -10,10 +11,12 @@ const PREFIX = 'mx|' + SCOPE_PATH + '|';                         // two editions
 const SHELL_PREFIX = PREFIX + 'shell|';
 const SHELL_CACHE = SHELL_PREFIX + (SHELL ? SHELL.version : 'none');
 const RUNTIME = PREFIX + 'runtime|1';
+const SAVED = PREFIX + 'saved';                             // the classes saved by the reader (js/offline-pack.js), never trimmed
 const META = SCOPE + '__mx-offline-index__';                     // sizes and dates of the runtime entries
-const LIMITS = { entries: 400, bytes: 150 * 1024 * 1024, item: 40 * 1024 * 1024 };
+const LIMITS = { entries: 1500, bytes: 150 * 1024 * 1024, item: 40 * 1024 * 1024 };
 const NETWORK_WAIT = 4000;                                       // ms before a cached copy answers a slow network
 const FILES = new Map(SHELL ? SHELL.files : []);
+const KNOWN = new Map(SHELL && SHELL.known ? SHELL.known : []);
 const HASH10 = /^[0-9a-f]{10}$/;
 const FRESH = /\.(html?|json|js|mjs|css)$/i;                     // network first; anything else: stale-while-revalidate
 
@@ -132,8 +135,14 @@ const keep = (event, url, response, version) => event.waitUntil(save(url, respon
 
 async function cached(url) {
   const hit = await (await caches.open(RUNTIME)).match(url);
-  if (hit) touch(url);
-  return hit;
+  if (hit) { touch(url); return hit; }
+  return saved(url);
+}
+// A saved class. A page's own parameters (player.html?v=…&deck=…) are not part of the file's address.
+async function saved(url) {
+  const address = new URL(url);
+  if (/\.html$/.test(address.pathname)) for (const name of [...address.searchParams.keys()]) if (name !== 'v') address.searchParams.delete(name);
+  return caches.match(address.href, { cacheName: SAVED });
 }
 
 /* ---------------------------------------------------------------- answers */
@@ -223,7 +232,14 @@ async function respond(event, request, url) {
       const hit = await cached(url.href);
       if (hit) return hit;
       const response = await fetch(request);
-      if (response.status === 200) keep(event, url.href, response, version);
+      if (response.status !== 200) return response;
+      // A module of this version: the server may already hold the next version (a deployment happened since this
+      // worker installed). Such a copy is never kept, and the worker looks for the new version, whose notice follows.
+      if (KNOWN.get(path) === version && HASH10.test(version)) {
+        const actual = await sha10(await response.clone().arrayBuffer());
+        if (actual && actual !== version) { event.waitUntil(self.registration.update().catch(() => {})); return response; }
+      }
+      keep(event, url.href, response, version);
       return response;
     }
     const copy = await cached(url.href);
@@ -246,6 +262,7 @@ async function respond(event, request, url) {
 function onFetch(event) {
   const request = event.request;
   if (request.method !== 'GET') return;                          // never a form post, never a write
+  if (request.headers.has('x-mx-pack')) return;                  // a class being saved: the page keeps that copy itself
   const url = new URL(request.url);
   if (url.origin !== self.location.origin || !url.href.startsWith(SCOPE)) return;   // never another origin
   if (url.pathname === SCOPE_PATH + 'sw.js') return;

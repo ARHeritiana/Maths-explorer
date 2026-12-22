@@ -1,4 +1,5 @@
 import {editionFor} from './resource-editions.js';
+import {mountSeancePaging} from './seance-paging.js';
 import {assetHref} from "./data-loader.js";
 import {courses} from "./catalogue-data.js";
 import { sequenceModel, goalFields } from './sequence-model.js';
@@ -123,7 +124,8 @@ export function mountChapterSequence(c,t){
    if(step==='documents')html=chapterDocuments(c,L);
    root.innerHTML=html;root.setAttribute('aria-busy','false');
    const announcement=document.createElement('p');announcement.className='sr-only';announcement.setAttribute('role','status');root.append(announcement);queueMicrotask(()=>{if(!cancelled)announcement.textContent=P('Chapitre chargé','Chapter loaded')[L]+': '+c.title[L];});
-   root.querySelectorAll('[data-scroll]').forEach(a=>a.onclick=e=>{e.preventDefault();root.querySelector('#'+a.dataset.scroll)?.scrollIntoView({behavior:'instant',block:'start'});});
+   const paging=mountSeancePaging(root,{L});
+   root.querySelectorAll('[data-scroll]').forEach(a=>a.onclick=e=>{e.preventDefault();const el=root.querySelector('#'+a.dataset.scroll);if(!el)return;paging.reveal(el);el.scrollIntoView({behavior:'instant',block:'start'});});
    root.querySelectorAll('.chapter-lab-host').forEach(el=>live.push(lazyLab(el,L)));
    root.querySelectorAll('[data-widget]').forEach(el=>{const s=model.activities[+el.dataset.widget];live.push(mount({...s.w,showDelta:false},{host:el.querySelector('.canvas-wrap'),controls:el.querySelector('.wctl'),readout:el.querySelector('.readout'),hint:el.querySelector('.hint-line'),lang:L}));});
    const checkHost=root.querySelector('[data-chapter-check]');
@@ -136,7 +138,7 @@ export function mountChapterSequence(c,t){
    await math(root);
    // #chapter/<id>/cours/<n> opens the lesson at idea n, #chapter/<id>/exercices/<n> at exercise n (old stage names work too).
    const [,,raw,sub]=location.hash.split('/'),target=sub==='errors'&&document.getElementById('chapter-errors-title')?'chapter-errors-title':step==='cours'&&/^\d+$/.test(sub||'')?'notion-'+sub:step==='exercices'&&/^\d+$/.test(sub||'')?'exo-'+sub:step==='exercices'&&raw==='review'?'bilan':'';
-   if(!cancelled&&target)root.querySelector('#'+CSS.escape(target))?.scrollIntoView({behavior:'instant',block:'start'});
+   const at=!cancelled&&target?root.querySelector('#'+CSS.escape(target)):null;if(at){paging.reveal(at);at.scrollIntoView({behavior:'instant',block:'start'});}
   }catch(e){if(cancelled)return;root.setAttribute('aria-busy','false');root.innerHTML=`<p>${hasDeck(c)?P('Le contenu du chapitre ne peut pas être chargé. Les livrets restent disponibles.','The chapter content could not be loaded. The booklets remain available.')[L]:P('Le cours web de ce chapitre n’est pas encore en ligne : travaille avec le livret, complet et corrigé.','The web lesson of this chapter is not online yet: work with the booklet, complete and with solutions.')[L]}</p>${c.files.map(f=>fileLink(f,L,(kinds[f.kind]||P('Document','Document'))[L])).join('')}`;}
  })();
  return()=>{cancelled=true;controller.abort();live.forEach(x=>x.destroy());};

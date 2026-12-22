@@ -438,6 +438,9 @@ function bindCommon() {
  window.addEventListener('mx-course-change',syncCourseLinks);
  stopViews.push(()=>window.removeEventListener('mx-course-change',syncCourseLinks));
  const navButton=$(".nav-toggle"), nav=$("#primary-nav");
+ // on a phone the tabs of a section slide on one row: bring the current one into view
+ const row=$(".subnav-inner"), here=row?.querySelector('[aria-current="page"]');
+ if(here&&row.scrollWidth>row.clientWidth) row.scrollLeft=here.offsetLeft-(row.clientWidth-here.offsetWidth)/2;
  stopViews.push(installHoverDetails());
  const closeMenu=()=>{navButton.setAttribute("aria-expanded","false");nav.classList.remove("is-open");};
  navButton.addEventListener("click",()=>{const open=navButton.getAttribute("aria-expanded")!=="true";navButton.setAttribute("aria-expanded",String(open));nav.classList.toggle("is-open",open);});

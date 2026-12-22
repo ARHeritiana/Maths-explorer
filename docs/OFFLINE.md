@@ -4,14 +4,24 @@ Contract of `site/sw.js` (service worker), `site/js/offline.js` (page side) and 
 
 ## What works offline
 
-- **The application shell**, precached on the first visit: `index.html`, every stylesheet, font and JavaScript module,
-  and MathJax (`vendor/mathjax-tex-svg.js`), plus the small slide indexes. A page built from shell code alone works
-  offline even if it was never opened (checked by the browser test on the worksheet generator `#sheets`). Shell size:
-  about 9 MB, 480 files at the time of writing; `npm run test:offline` prints the current size).
-- **What was opened online**: chapter data, slide decks, foundation lessons, PDFs (whole and by `Range`) are copied in a
-  runtime cache when first opened, then served offline. Limits: 400 entries, 150 MB, 40 MB per item.
-- **What was never opened** (a chapter page's data, a PDF) is not available offline. A PDF answers with a page
-  "Hors connexion"; a failed fetch shows the notice "not available offline" in the status bar.
+- **The application shell**, precached on the first visit: `index.html`, stylesheets, the current fonts, the modules that
+  `js/app.js` imports statically and the small slide indexes (about 1.6 MB; `npm run test:offline` prints the size).
+  Every other module is in the manifest's `known` list and is cached when a page first uses it, after its content is
+  checked.
+- **What was opened online**: page code, chapter data, slide decks, foundation lessons, PDFs (whole and by `Range`) are
+  copied in a runtime cache. Limits: 1500 entries, 150 MB, 40 MB per item.
+- **What was never opened** is not available offline: a page says it could not load and offers « Recharger », a PDF
+  answers with a page "Hors connexion".
+
+## A saved class
+
+On a class (`#resources/<class>`), « Enregistrer la classe pour le hors connexion » copies its lessons, exercises, slides
+and the code they need (about 3 MB transferred; the PDF booklets are a separate choice, 9 to 23 MB) into the cache
+`mx|<path>|saved`. The list of each class is `dist/offline/<class>.json`, written by `build/mxbuild/offline.py` with the
+addresses the pages request; `site/js/offline-pack.js` downloads it and checks every file against its hash. The worker
+reads this cache after the runtime cache and never trims it. After a new version of the site the saved classes are
+brought up to date (only the changed files). Not included: curiosities, challenges, history and the laboratory's own
+pages, which stay available only once opened.
 
 ## Strategies
 

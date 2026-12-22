@@ -1,7 +1,7 @@
 // Offline support in a real browser (npm run test:offline; needs a built dist/ and Playwright's Chromium).
 // Serves dist/ under a sub-path, as GitHub Pages does, then: the worker installs and controls the page, routes are
-// opened online, the network is cut (browser offline and server refusing), every route still renders, a formula is
-// typeset, the slide player and a foundation lesson opened before still work, a cached PDF answers Range requests, an
+// opened online, the network is cut (browser offline and server refusing), every route still renders, a class saved
+// on the page opens chapters never visited, the slide player and a foundation lesson opened before still work, a cached PDF answers Range requests, an
 // unopened PDF gives the offline page; then a new version is published: the notice appears, nothing changes until
 // "Recharger", after which the new version controls the page and the old shell cache is gone.
 import http from 'node:http';
@@ -34,8 +34,7 @@ const small = pdfs.filter(f => sizeOf(f) < 600e3);
 assert.ok(small.length >= 2, 'two small PDFs exist');
 const [openedPdf, unopenedPdf] = small.map(f => 'resources/' + f.split(path.sep).join('/'));
 const ROUTES = ['#home', '#automatismes', '#bank', '#lab', '#chapter/' + chapter.id];
-// Never opened online: only the shell can draw it, formulas included: the worksheet generator (shell code only, formulas).
-// A chapter page never opened online is not a candidate: its data is copied only when it is first opened.
+// Never opened online: its code is not part of the shell.
 const UNOPENED = '#sheets';
 
 /* ---------------------------------------------------------------- the server: sub-path, Range, a switch, overrides */
@@ -73,7 +72,7 @@ const require = createRequire(import.meta.url);
 let chromium;
 try { ({ chromium } = require('playwright')); }
 catch { ({ chromium } = createRequire('/opt/node-tools/node_modules/')('playwright')); }
-const browser = await chromium.launch();
+const browser = await chromium.launch(process.env.PLAYWRIGHT_CHROMIUM_PATH ? { executablePath: process.env.PLAYWRIGHT_CHROMIUM_PATH } : {});
 const context = await browser.newContext({ viewport: { width: 1280, height: 800 } });
 const page = await context.newPage();
 const problems = [];
@@ -94,7 +93,7 @@ const runtimeHas = suffix => page.evaluate(async suffix => {
 }, suffix);
 async function open(hash) {
   await page.evaluate(h => { location.hash = h; }, hash);
-  await page.waitForFunction(h => location.hash === h && document.querySelector('#main h1')?.textContent.trim().length > 0, hash, { timeout: 15000 });
+  await page.waitForFunction(h => location.hash === h && !document.querySelector('#app[aria-busy]') && document.querySelector('#main h1')?.textContent.trim().length > 0, hash, { timeout: 15000 });
   const title = (await page.textContent('#main h1')).trim();
   assert.ok(!/introuvable|not found/i.test(title), `${hash} renders a real page, got "${title}"`);
   return title;
@@ -133,6 +132,9 @@ try {
     const player = await context.newPage();
     await player.goto(base + 'slides/player.html?deck=' + encodeURIComponent(deck.id));
     await player.waitForFunction(() => document.body.innerText.trim().length > 20, null, { timeout: 20000 });
+    // the player's modules and deck are copied as they arrive, after its toolbar is already there
+    for (let i = 0; i < 200 && !(await runtimeHas(`/slides/data/${deck.id}.json`)); i++) await new Promise(r => setTimeout(r, 100));
+    await player.waitForLoadState('networkidle');
     await player.close();
     await openLesson();
     assert.equal(await page.evaluate(u => fetch(u).then(r => r.status), base + openedPdf), 200);
@@ -160,10 +162,14 @@ try {
     assert.match(await badge.textContent(), /Hors connexion|Offline/);
   });
 
-  await step('offline: a page never opened online renders and MathJax typesets its formulas', async () => {
-    await open(UNOPENED);
-    await page.waitForFunction(() => document.querySelectorAll('#main mjx-container svg').length > 0, null, { timeout: 20000 });
-    assert.equal(await page.locator('#main mjx-container [data-mjx-error]').count(), 0);
+  // Only the shell is precached (a smaller first download), so a page never opened online says it could not load.
+  await step('offline: a page never opened online says it is unavailable, without a page error', async () => {
+    problems.length = 0;
+    await page.evaluate(h => { location.hash = h; }, UNOPENED);
+    await page.waitForFunction(() => /indisponible|unavailable/i.test(document.querySelector('#main h1')?.textContent || ''), null, { timeout: 15000 });
+    assert.deepEqual(problems.filter(p => p.startsWith('pageerror')), []);   // its modules cannot be fetched (expected)
+    problems.length = 0;
+    for (const hash of ROUTES.slice(0, 2)) await open(hash);
     assert.deepEqual(problems, []);
   });
 
@@ -177,6 +183,31 @@ try {
     assert.deepEqual(errors, []);
     await player.close();
     await openLesson();
+  });
+
+  await step('a saved class opens offline, chapters never visited included', async () => {
+    down = false; await context.setOffline(false);
+    await page.reload();
+    await open('#resources/seconde');
+    await page.click('[data-offline-pack="seconde"] button');
+    const status = page.locator('[data-offline-pack="seconde"] .save-class-status');
+    await status.filter({ hasText: /enregistrée|saved|pas complet|not complete/ }).waitFor({ timeout: 120000 });
+    assert.match(await status.textContent(), /enregistrée|Class saved/);
+    down = true; await context.setOffline(true);
+    problems.length = 0;
+    await page.reload();
+    await open('#chapter/seconde-09');
+    await page.waitForSelector('#chapter-sequence[aria-busy="false"] mjx-container', { timeout: 30000 });
+    await open('#bank/seconde');
+    await open('#automatismes');
+    const player = await context.newPage();
+    await player.goto(base + 'slides/player.html?deck=seconde-09');
+    await player.waitForFunction(() => document.body.innerText.trim().length > 20, null, { timeout: 30000 });
+    for (let i = 0; i < 12; i++) await player.keyboard.press('ArrowRight');
+    await player.waitForSelector('mjx-container', { state: 'attached', timeout: 30000 });
+    await player.close();
+    assert.deepEqual(problems.filter(p => p.startsWith('pageerror')), []);
+    problems.length = 0;
   });
 
   await step('offline: cached PDF (whole and by Range), unopened PDF, missing data', async () => {
