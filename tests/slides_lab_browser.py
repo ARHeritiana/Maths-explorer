@@ -9,6 +9,7 @@ Run through tests/run_browser.py, or alone against a running server: MATHS_EXPLO
 import json
 import os
 from pathlib import Path
+import ready  # noqa: F401  (goto waits until the page is drawn)
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -126,7 +127,7 @@ with sync_playwright() as p:
     assert page.locator('.chapter-lab-host .lab2-formula').inner_text() != before, 'a drag works in the inline mount'
     # navigating destroys it: another tab, then the home page
     page.goto(f'{BASE}/#chapter/seconde-02/cours')
-    page.wait_for_function("() => !document.querySelector('.chapter-lab-host')")
+    page.wait_for_function("() => !document.querySelector('.lab2-canvas')")   # the lesson has its own host, mounted only when scrolled to
     assert page.locator('.lab2-canvas').count() == 0, 'destroyed with its tab'
     page.goto(f'{BASE}/#chapter/seconde-02/manipuler'); page.locator('.chapter-lab-host').scroll_into_view_if_needed(); page.wait_for_selector('.chapter-lab-host .lab2-canvas')
     page.goto(f'{BASE}/#home')

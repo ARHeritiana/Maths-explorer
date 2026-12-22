@@ -1,47 +1,22 @@
 import {currentCourse,rememberCourse} from './navigation-state.js';
 import {organizePage} from './page-ergonomics.js';
-import {isLiveRoute, isLiveHash, liveDiscovery} from './live-curriculum.js';
+import {isLiveRoute, isLiveHash, liveDiscovery, liveChapterCourse} from './live-curriculum.js';
+import {discoveryChapters} from './catalogue-data.js';
 import { installHoverDetails } from "./nav-flyout.js";
-import { articleOf, articleHtml } from "./gallery/article.js";
-import {galleryContext} from './gallery/gallery-context.js';
 import {installControlPolicy} from "./control-policy.js";
 import {preferredLanguage,routeLanguage} from "./content-language.js";
-import {workshopMarkup,bindWorkshop} from './quadratic-workshop.js';
-import { errorsPage, bindErrors } from "./errors.js";
-import { intuitionPage } from "./intuition-page.js";
-import { fractalsPage } from "./fractals-page.js";
 import { rememberScrolls, restoreScrolls } from "./scroll-memory.js";
 import { withEntryNav } from "./entry-nav.js";
 import { isErrorRoute } from "./errors-model.js";
-import { libraryPage, bindLibrary, chapterPage, bindChapter, relatedChapters, resourceCatalog } from "./resource-library.js";
-import { packPage, bindPack, sourcesPage, bindSources } from "./pack-builder.js";
-import { automatismesPage, bindAutomatismes } from "./automatismes.js";
-import { sheetsPage, bindSheets } from "./worksheets.js";
-import { bankPage, bindBank, isBankRoute } from "./bank-page.js";
-import { slidesPage, bindSlides } from "./slides-page.js";
 import { observeSvgNavigation } from "./canvas-navigation.js";
-import { labs, challenges } from "./content.js";
-import { mountObject } from "./lab-objects.js";
 import { homePage, mountHomeFigure, galleryPage as galleryIndex } from "./welcome.js";
 // The name of this edition (Maths Explorer or Matematika), written into index.html by the build (build/mxbuild/site.py).
 const SITE_NAME = document.querySelector('meta[name="application-name"]')?.content || "Maths Explorer";
-import { isReading, readingPage, readAlso } from "./reading.js";
-import { mountArt } from "./home-art.js";
-import { mountLibrary } from "./library.js";
 import { icon } from "./icons.js";
-import { VARIANTS, hasVariants, defaults as variantDefaults, randomParams, normalise as normaliseVariant, mountActivity, hasActivity, challengeIcon, originalOf, mountSolution, hasSolution } from "./challenges/registry.js";
-import { fullscreenButton } from "./visual-lessons.js";
-import { basicsPage, bindBasics, isBasicsRoute } from "./basics-page.js";
 import { currentTheme, toggleTheme, installPresenting } from "./ui.js";
 import { assetHref } from "./data-loader.js";
 import { illuminateFeedback } from "./motion.js";
-import { mountExperiment } from "./lab/mount.js";
-import { resolveRef, labRef } from "./lab/registry.js";
-import { indexPage as labIndexPage, experimentPage, bindLabIndex } from "./lab/page.js";
 import { isAnswer, formatNumber } from "./math.js";
-import { cartoonPress } from "./challenges/common/cartoon.js";
-import {discoveryIndex,discoveryPage,bindDiscovery,discoveryContext,isTopicRoute} from './discovery.js';
-import {historyPage,bindHistory,isHistoryRoute,mathematiciansTimelineUrl} from './history.js';
 import * as teacherState from './teacher-state.js';
 import {noteOpen,recentFor,contextStripHtml,mountContextStrip,recentItems,recentListHtml} from './classroom-context.js';
 import {landingHash,homeHash,effectiveEntry,installEntrySwitch} from './teacher-entry.js';
@@ -67,14 +42,9 @@ if (!saved || typeof saved !== "object" || Array.isArray(saved)) saved = {};
 let preferredLang = preferredLanguage(saved.lang);
 let lang = preferredLang;
 installControlPolicy(document.getElementById("app"));
-const completed = new Set(
-  Array.isArray(saved.completed)
-    ? saved.completed.filter((id) =>
-        [...labs, ...challenges].some((x) => x.id === id),
-      )
-    : [],
-);
-const chapterIds = new Set(resourceCatalog.chapters.map((c) => c.id));
+const completed = new Set(Array.isArray(saved.completed) ? saved.completed.filter((id) => typeof id === "string") : []);
+const chapters = discoveryChapters.filter((c) => c.number > 0 && liveChapterCourse(c.id));   // number 0: cross-chapter resources, no page
+const chapterIds = new Set(chapters.map((c) => c.id));
 const seen = new Set(Array.isArray(saved.seen) ? saved.seen.filter((id) => chapterIds.has(id)) : []);
 let last = chapterIds.has(saved.last) ? saved.last : "";
 const states = {};
@@ -141,9 +111,97 @@ function footer() {
   return `<footer><span class="foot-brand">${SITE_NAME}</span><span>${storageWorks ? pair("Progression enregistrée sur cet appareil.", "Progress saved on this device.") : pair("Stockage indisponible : progression conservée pour cette session.", "Storage unavailable: progress kept for this session.")}</span><nav class="foot-links foot-map" aria-label="${pair("Plan du site", "Site map")}">${SECTIONS.map(s => `<a href="${s.hub ? link(s.id) : link(s.tabs[0][0])}">${pair(...s.label)}</a>`).join("")}</nav><nav class="foot-links" aria-label="${pair("Autres pages", "More pages")}">${effectiveEntry(teacherState.getEntry()) !== "teacher" ? `<a class="foot-switch" href="#teacher" data-set-entry="teacher">${pair("Espace professeur", "Teacher area")}</a>` : ""}<a href="#pack">${pair("Dossier sur mesure", "Custom pack")}</a><a href="#sources">${pair("Sources LaTeX", "LaTeX sources")}</a><a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.${lang}" rel="license noopener" target="_blank">${pair("Licence CC BY-NC-SA 4.0", "CC BY-NC-SA 4.0 licence")}</a></nav></footer>`;
 }
 // French title of a chapter, for the generators (their content is French)
-const chapterTitleFr = (id) => resourceCatalog.chapters.find((c) => c.id === id)?.title?.[0] || id;
+const chapterTitleFr = (id) => chapters.find((c) => c.id === id)?.title?.[0] || id;
 let lastPage = null;
+/* Each page downloads only its own code (phones with costly data): the shell above is what the home page needs, and the
+   rest is imported the first time a page needs it. The names are filled in by the loaders below. */
+let labs = [], challenges = [];
+let libraryPage, bindLibrary, chapterPage, bindChapter, relatedChapters;
+let discoveryIndex, discoveryPage, bindDiscovery, discoveryContext, isTopicRoute;
+let resolveRef, labRef, mountExperiment, labIndexPage, experimentPage, bindLabIndex;
+let mountObject, articleOf, articleHtml, galleryContext, fullscreenButton, mountArt;
+let VARIANTS, hasVariants, variantDefaults, randomParams, normaliseVariant, mountActivity, hasActivity, challengeIcon, originalOf, mountSolution, hasSolution, cartoonPress;
+let isReading, readingPage, readAlso, historyPage, bindHistory, isHistoryRoute, mathematiciansTimelineUrl;
+let basicsPage, bindBasics, isBasicsRoute, errorsPage, bindErrors, intuitionPage, fractalsPage, packPage, bindPack, sourcesPage, bindSources;
+let automatismesPage, bindAutomatismes, sheetsPage, bindSheets, bankPage, bindBank, isBankRoute, slidesPage, bindSlides, mountLibrary, workshopMarkup, bindWorkshop;
+const LOADERS = {
+  content: async () => ({ labs, challenges } = await import("./content.js")),
+  library: async () => ({ libraryPage, bindLibrary, chapterPage, bindChapter, relatedChapters } = await import("./resource-library.js")),
+  discovery: async () => ({ discoveryIndex, discoveryPage, bindDiscovery, discoveryContext, isTopicRoute } = await import("./discovery.js")),
+  lab: async () => {
+    const [registry, mount, page] = await Promise.all([import("./lab/registry.js"), import("./lab/mount.js"), import("./lab/page.js")]);
+    ({ resolveRef, labRef } = registry); ({ mountExperiment } = mount); ({ indexPage: labIndexPage, experimentPage, bindLabIndex } = page);
+  },
+  art: async () => ({ mountArt } = await import("./home-art.js")),
+  gallery: async () => {
+    const [objects, article, context, visual] = await Promise.all([import("./lab-objects.js"), import("./gallery/article.js"), import("./gallery/gallery-context.js"), import("./visual-lessons.js")]);
+    ({ mountObject } = objects); ({ articleOf, articleHtml } = article); ({ galleryContext } = context); ({ fullscreenButton } = visual);
+  },
+  challenges: async () => {
+    const [registry, cartoon] = await Promise.all([import("./challenges/registry.js"), import("./challenges/common/cartoon.js")]);
+    ({ VARIANTS, hasVariants, defaults: variantDefaults, randomParams, normalise: normaliseVariant, mountActivity, hasActivity, challengeIcon, originalOf, mountSolution, hasSolution } = registry);
+    ({ cartoonPress } = cartoon);
+  },
+  reading: async () => ({ isReading, readingPage, readAlso } = await import("./reading.js")),
+  history: async () => ({ historyPage, bindHistory, isHistoryRoute, mathematiciansTimelineUrl } = await import("./history.js")),
+  basics: async () => ({ basicsPage, bindBasics, isBasicsRoute } = await import("./basics-page.js")),
+  errors: async () => ({ errorsPage, bindErrors } = await import("./errors.js")),
+  intuition: async () => ({ intuitionPage } = await import("./intuition-page.js")),
+  fractals: async () => ({ fractalsPage } = await import("./fractals-page.js")),
+  pack: async () => ({ packPage, bindPack, sourcesPage, bindSources } = await import("./pack-builder.js")),
+  automatismes: async () => ({ automatismesPage, bindAutomatismes } = await import("./automatismes.js")),
+  sheets: async () => ({ sheetsPage, bindSheets } = await import("./worksheets.js")),
+  bank: async () => ({ bankPage, bindBank, isBankRoute } = await import("./bank-page.js")),
+  slides: async () => ({ slidesPage, bindSlides } = await import("./slides-page.js")),
+  reader: async () => ({ mountLibrary } = await import("./library.js")),
+  workshop: async () => ({ workshopMarkup, bindWorkshop } = await import("./quadratic-workshop.js")),
+};
+// The groups a page needs before it can be drawn; a page not listed needs only the shell.
+function needs({ page, id }) {
+  switch (page) {
+    case "resources": case "chapter": return ["library"];
+    case "lab": return ["content", "lab"];
+    case "gallery": return id ? ["content", "gallery", "library", "reading"] : ["content", "art"];
+    case "challenges": return ["content", "challenges", "reading"];
+    case "biographies": case "stories": return ["reading"];
+    case "topics": return ["content", "discovery"];
+    case "history": return ["content", "discovery", "history"];
+    case "basics": return ["basics"];
+    case "errors": return ["errors"];
+    case "intuition": return ["intuition"];
+    case "fractals": return ["fractals"];
+    case "pack": case "sources": return ["pack"];
+    case "automatismes": return ["automatismes"];
+    case "sheets": return ["sheets"];
+    case "bank": return ["bank"];
+    case "slides": return ["slides"];
+    case "library": return ["reader"];
+    case "workshop": return ["workshop"];
+    default: return [];
+  }
+}
+const loaded = new Set(), loading = new Map();
+function load(name) {
+  if (!loading.has(name)) loading.set(name, LOADERS[name]().then(() => { loaded.add(name); }, (error) => { loading.delete(name); throw error; }));
+  return loading.get(name);
+}
+let drawing = 0;
+// Draws the current address: at once when its code is already there, else after downloading it (returns a promise then).
 function render() {
+  const turn = ++drawing, app = $("#app");
+  const missing = needs(route()).filter((name) => !loaded.has(name));
+  if (!missing.length) { app.removeAttribute("aria-busy"); return draw(); }
+  app.setAttribute("aria-busy", "true");
+  if (!app.childElementCount) app.innerHTML = `<div id="main" class="page" tabindex="-1"><p role="status">${pair("Chargement…", "Loading…")}</p></div>`;
+  return Promise.all(missing.map(load)).then(() => { if (turn === drawing) { app.removeAttribute("aria-busy"); return draw(); } }, () => {
+    if (turn !== drawing) return;
+    app.removeAttribute("aria-busy");
+    app.innerHTML = `${inChosenLanguage(() => header(route().page))}<main id="main" class="page" tabindex="-1"><h1>${pair("Page indisponible", "Page unavailable")}</h1><p role="alert">${pair("La page n’a pas pu se charger. Vérifie la connexion, puis recharge.", "The page could not load. Check the connection, then reload.")}</p><p><button type="button" class="secondary" data-reload>${pair("Recharger", "Reload")}</button></p></main>`;
+    $("[data-reload]").addEventListener("click", () => location.reload());
+    bindCommon();
+  });
+}
+function draw() {
   const keptScrolls = rememberScrolls($("#app")), cameFrom = lastPage;
   stopViews.forEach(stop=>stop()); stopViews=[];
   stopLab();
@@ -160,7 +218,7 @@ function render() {
     history.replaceState(null, '', '#resources');
     r = route();
   }
-  lang=routeLanguage(r,resourceCatalog.chapters,preferredLang);
+  lang=routeLanguage(r,chapters,preferredLang);
   // The mathematicians' chronology owns its viewport and its own navigation.
   if (r.page === 'history' && (!r.id || r.id === 'people') && !r.tab) {
     window.location.replace(mathematiciansTimelineUrl(lang));
@@ -168,28 +226,30 @@ function render() {
   }
   // the curiosities live in the gallery, whatever link points at them
   if (r.page === "lab" && labs.some((l) => l.id === r.id && l.custom)) { history.replaceState(null, "", link("gallery", r.id)); r = route(); }
+  // A redirect may lead to a page whose code is not here yet: download it first.
+  if (needs(r).some((name) => !loaded.has(name))) return render();
   document.documentElement.lang = lang;
   document.title = pair(
     `${SITE_NAME} · Laboratoire de mathématiques`,
     `${SITE_NAME} · Mathematics laboratory`,
   );
   const experiment = r.page === "lab" && r.id ? (resolveRef(labRef(r.id, r.tab)) || resolveRef(r.id))?.experiment || null : null;
-  const discovery=liveDiscovery(discoveryIndex({labs,challenges,chapters:resourceCatalog.chapters}));
+  const discovery = r.page === 'topics' || r.page === 'history' ? liveDiscovery(discoveryIndex({labs,challenges,chapters})) : null;
   const valid = (r.page === "lab" && (!r.id || !!experiment)) || (r.page === "gallery" && (!r.id || labs.some(l => l.id === r.id && l.custom))) ||
     (r.page === 'history' && isHistoryRoute(r.id,r.tab)) ||
     (r.page === 'topics' && isTopicRoute(r.id,r.tab)) ||
     (r.page === "errors" && isErrorRoute(r.id)) || (r.page === "intuition" && !r.id) || (r.page === "fractals" && !r.id) ||
     (r.page === "challenges" && (!r.id || challenges.some(c => c.id === r.id))) ||
-    (r.page === "home" && !r.id) || (isHubPage(r.page) && !r.id) || (r.page === "teacher" && !r.id) || (r.page === "prepare" && !r.id) || (r.page === "quick" && !r.id) || (r.page === "relax" && !r.id) || (r.page === "review" && !r.id) || r.page === "search" || (r.page === "basics" && isBasicsRoute(r.id)) || isReading(r.page, r.id) || r.page === "library" || r.page === "pack" || r.page === "sources" || r.page === "slides" || r.page === "automatismes" || r.page === "sheets" || (r.page === "bank" && isBankRoute(r.id, r.tab, r.sub)) ||
+    (r.page === "home" && !r.id) || (isHubPage(r.page) && !r.id) || (r.page === "teacher" && !r.id) || (r.page === "prepare" && !r.id) || (r.page === "quick" && !r.id) || (r.page === "relax" && !r.id) || (r.page === "review" && !r.id) || r.page === "search" || (r.page === "basics" && isBasicsRoute(r.id)) || ((r.page === "biographies" || r.page === "stories") && isReading(r.page, r.id)) || r.page === "library" || r.page === "pack" || r.page === "sources" || r.page === "slides" || r.page === "automatismes" || r.page === "sheets" || (r.page === "bank" && isBankRoute(r.id, r.tab, r.sub)) ||
     (r.page === "resources" && isLiveRoute(r)) || (r.page === "workshop" && r.id === "quadratic") ||
-    (r.page === "chapter" && resourceCatalog.chapters.some(c => c.id === r.id));
+    (r.page === "chapter" && chapters.some(c => c.id === r.id));
   const page = valid ? r.page : "missing";
   if(['resources','slides','bank'].includes(page))rememberCourse(r.id);
-  if(page==='chapter')rememberCourse(resourceCatalog.chapters.find(c=>c.id===r.id)?.course);
+  if(page==='chapter')rememberCourse(chapters.find(c=>c.id===r.id)?.course);
   document.body.dataset.page=page;
   $("#app").innerHTML =
     inChosenLanguage(() => header(page)) +
-    (page === "search" ? searchLoading() : page === "teacher" ? teacherLoading() : page === "prepare" ? modeLoading(pair("Préparer", "Prepare")) : page === "quick" ? modeLoading(pair("Séance rapide", "Quick lesson")) : page === "relax" ? modeLoading(pair("Détente", "Relax")) : page === "review" ? modeLoading(pair("Réviser", "Review")) : page === "basics" ? basicsPage(r.id, { t, pair, lang, assetHref }) : isHubPage(page) ? hubPage({ section: sectionOfPage(page), pair, link, course: currentCourse(), recent: recentListHtml(recentItems({ pages: [...new Set(sectionOfPage(page).tabs.map(([id]) => id.split('/')[0]).flatMap(id => id === 'resources' ? [id, 'chapter'] : [id]))], limit: 4, deep: true }), t, { title: ['Repris récemment dans cette section', 'Recently opened in this section'] }) }) : page === "home" ? homePage({ pair, t, link, index:discovery, last }) : page === "workshop" ? workshopMarkup(t) : page === "pack" ? packPage(t, r.id) : page === "bank" ? bankPage(t, r.id, r.tab) : page === "sources" ? sourcesPage(t) : page === "slides" ? slidesPage(t) : page === "automatismes" ? automatismesPage(t, pair) : page === "sheets" ? sheetsPage(t) : page === "resources" ? libraryPage(t, { challenges, completed, seen, last, labs })
+    (page === "search" ? searchLoading() : page === "teacher" ? teacherLoading() : page === "prepare" ? modeLoading(pair("Préparer", "Prepare")) : page === "quick" ? modeLoading(pair("Séance rapide", "Quick lesson")) : page === "relax" ? modeLoading(pair("Détente", "Relax")) : page === "review" ? modeLoading(pair("Réviser", "Review")) : page === "basics" ? basicsPage(r.id, { t, pair, lang, assetHref }) : isHubPage(page) ? hubPage({ section: sectionOfPage(page), pair, link, course: currentCourse(), recent: recentListHtml(recentItems({ pages: [...new Set(sectionOfPage(page).tabs.map(([id]) => id.split('/')[0]).flatMap(id => id === 'resources' ? [id, 'chapter'] : [id]))], limit: 4, deep: true }), t, { title: ['Repris récemment dans cette section', 'Recently opened in this section'] }) }) : page === "home" ? homePage({ pair, t, link, index: chapters.map((c) => ({ route: "#chapter/" + c.id })), last }) : page === "workshop" ? workshopMarkup(t) : page === "pack" ? packPage(t, r.id) : page === "bank" ? bankPage(t, r.id, r.tab) : page === "sources" ? sourcesPage(t) : page === "slides" ? slidesPage(t) : page === "automatismes" ? automatismesPage(t, pair) : page === "sheets" ? sheetsPage(t) : page === "resources" ? libraryPage(t, { challenges, completed, seen, last, labs })
       : page === "topics" ? discoveryPage(discovery,r.id,r.tab,t)
       : page === "history" ? historyPage(r.id,r.tab,t,discovery)
       : page === "chapter" ? chapterPage(r.id, r.tab, t, labs)
@@ -208,10 +268,8 @@ function render() {
           ? `<main id="main" tabindex="-1" class="library-page"></main>`
           : `<main id="main" tabindex="-1" class="page"><h1>${pair("Page introuvable", "Page not found")}</h1><a href="#lab">${pair("Ouvrir le laboratoire", "Open the laboratory")}</a></main>`) +
     inChosenLanguage(footer);
-  if(r.id && page!=='topics') {
-    const context=discoveryContext(discovery,`#${page}/${r.id}${page==='history'&&r.tab?'/'+r.tab:''}`,t);
-    if(context) $('#main')?.insertAdjacentHTML('beforeend',context);
-  }
+  // "Ressources liées" by topic under a detail page, added once its index has arrived.
+  if (r.id && page !== 'topics' && valid) stopViews.push(mountContext($('#main'), `#${page}/${r.id}${page === 'history' && r.tab ? '/' + r.tab : ''}`));
   if (experiment) {
     // The mission is part of the address (#lab/<experiment>/<mission>); replaceState keeps the history clean.
     stopLab = mountExperiment($("#lab2-host"), labRef(experiment.id, r.tab), {
@@ -273,6 +331,21 @@ function render() {
   // the lists of the previous page of the same kind keep their scroll position (gallery sidebar, timelines, strips)
   restoreScrolls($("#app"), cameFrom === page ? keptScrolls : null);
   lastPage = page;
+}
+function mountContext(main, hash) {
+  if (!main) return () => {};
+  const slot = document.createElement("div");
+  main.appendChild(slot);
+  let gone = false;
+  Promise.all([load("content"), load("discovery")]).then(() => {
+    if (gone || !slot.isConnected) return;
+    const context = discoveryContext(liveDiscovery(discoveryIndex({ labs, challenges, chapters })), hash, t);
+    const box = document.createElement("template");
+    box.innerHTML = context || "";
+    box.content.querySelectorAll('a[href^="#"]').forEach(a => { if (!isLiveHash(a.getAttribute("href"))) a.remove(); });
+    slot.replaceWith(box.content);
+  }).catch(() => { slot.remove(); });
+  return () => { gone = true; };
 }
 // The in-class dock (dock.js) is loaded only once the device remembers the En classe mode: students never download it.
 let dockApi = null;
@@ -640,9 +713,9 @@ $(".skip").addEventListener("click", e => {
   $("#main")?.scrollIntoView({ block: "start" });
 });
 window.addEventListener("hashchange", () => {
-  render();
-  $("#main")?.focus({ preventScroll: true });
-  window.scrollTo(0, 0);
+  const settle = () => { $("#main")?.focus({ preventScroll: true }); window.scrollTo(0, 0); };
+  const drawn = render();
+  if (drawn) drawn.then(settle); else settle();
 });
 installEntrySwitch($("#app"), teacherState);
 // A change of audience redraws the home at once (the link may point to the page already open); elsewhere the header
@@ -675,7 +748,7 @@ document.addEventListener("keydown", e => { const m = e.key === "Escape" && $(".
 $("#app").addEventListener("click", e => { const a = e.target.closest?.("[data-teacher-mode]"); if (a) teacherState.setMode(a.dataset.teacherMode); });
 // A teacher who chose the dashboard lands on it when opening the site without a destination.
 { const landing = landingHash(location.hash, teacherState.getEntry()); if (landing) history.replaceState(null, "", landing); }
-render();
+await render();
 installOffline();
 
 // Optional browser-standard agent access; ordinary browsers need no polyfill or service.
@@ -697,7 +770,7 @@ if (document.modelContext?.registerTool) {
       additionalProperties: false,
     },
     annotations: { readOnlyHint: true },
-    execute: () => labs.map((l) => ({ id: l.id, title: t(l.title) })),
+    execute: async () => { await load("content"); return labs.map((l) => ({ id: l.id, title: t(l.title) })); },
   });
   register({
     name: "configure_math_experiment",
@@ -706,14 +779,15 @@ if (document.modelContext?.registerTool) {
     inputSchema: {
       type: "object",
       properties: {
-        id: { type: "string", enum: labs.map((l) => l.id) },
+        id: { type: "string" },
         values: { type: "array", items: { type: "number" } },
       },
       required: ["id"],
       additionalProperties: false,
     },
     annotations: { readOnlyHint: false },
-    execute: (input) => {
+    execute: async (input) => {
+      await load("content");
       const l = labs.find((x) => x.id === input?.id);
       if (!l) throw new Error("Unknown experiment");
       if (input.values !== undefined) {
@@ -737,7 +811,7 @@ if (document.modelContext?.registerTool) {
         state(l).trials = 0;
       }
       history.replaceState(null, "", link("lab", l.id));
-      render();
+      await render();
       $("#main")?.focus({ preventScroll: true });
       return { id: l.id, values: state(l).values };
     },

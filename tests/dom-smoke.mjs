@@ -32,8 +32,12 @@ await import('../dist/js/app.js');
 // handle and control works in every mission; `gated: true` (kept for the future tests) locks them to the mission.
 const flush=()=>{for(let i=0;i<8&&frames.size;i++)for(const [id,fn] of [...frames]){frames.delete(id);fn(performance.now());}};
 const settle=async()=>{for(let i=0;i<6;i++){await new Promise(r=>setTimeout(r,15));flush();}};
-const go=async hash=>{window.location.hash=hash;window.dispatchEvent(new window.Event('hashchange'));await settle();};
+// A page seen for the first time downloads its code first (aria-busy on #app until it is drawn).
+const drawn=async()=>{for(let i=0;i<600&&document.querySelector('#app').getAttribute('aria-busy');i++)await new Promise(r=>setTimeout(r,25));};
+const go=async hash=>{window.location.hash=hash;window.dispatchEvent(new window.Event('hashchange'));await drawn();await settle();};
 const press=(el,type,x,y)=>el.dispatchEvent(new window.MouseEvent(type,{clientX:x,clientY:y,bubbles:true,cancelable:true,button:0}));
+// The pages a visitor meets first are drawn with their own code only, with no page before them.
+for(const [hash,selector] of [['#home','.class-pick'],['#resources/seconde','.resource-page'],['#challenges','.challenge-card'],['#basics','#main']]){await go(hash);assert.ok(document.querySelector(selector),hash+' is drawn');}
 await go('#lab/quadratic/vertex');
 let lab=document.querySelector('.lab2');assert.ok(lab,'the experiment page mounts');
 assert.equal(lab.querySelectorAll('canvas').length,1);assert.equal(window.location.hash,'#lab/quadratic/vertex');

@@ -8,6 +8,7 @@ They stay outside site/ until the publication gate; these checks keep the audit 
 Run alone: python tests/future_work_browser.py (needs Playwright; PLAYWRIGHT_CHROMIUM_PATH optional)."""
 import os
 from pathlib import Path
+import ready  # noqa: F401  (goto waits until the page is drawn)
 from playwright.sync_api import sync_playwright
 
 DIR = Path(__file__).resolve().parents[1] / 'docs' / 'future-work'
