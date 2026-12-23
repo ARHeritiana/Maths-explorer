@@ -337,7 +337,9 @@ function mountContext(main, hash) {
   const slot = document.createElement("div");
   main.appendChild(slot);
   let gone = false;
-  Promise.all([load("content"), load("discovery")]).then(() => {
+  let filled = null;
+  // the related box leaves out what the page already links, so it asks for these links first (mountRelated)
+  const fill = main.fillContext = () => filled ||= Promise.all([load("content"), load("discovery")]).then(() => {
     if (gone || !slot.isConnected) return;
     const context = discoveryContext(liveDiscovery(discoveryIndex({ labs, challenges, chapters })), hash, t);
     const box = document.createElement("template");
@@ -345,7 +347,8 @@ function mountContext(main, hash) {
     box.content.querySelectorAll('a[href^="#"]').forEach(a => { if (!isLiveHash(a.getAttribute("href"))) a.remove(); });
     slot.replaceWith(box.content);
   }).catch(() => { slot.remove(); });
-  return () => { gone = true; };
+  const stop = whenNear(main, slot, fill);
+  return () => { gone = true; stop(); };
 }
 // The in-class dock (dock.js) is loaded only once the device remembers the En classe mode: students never download it.
 let dockApi = null;
@@ -391,15 +394,20 @@ function mountRelated(main, hash) {
   if (!main) return () => {};
   main.insertAdjacentHTML("beforeend", '<div class="related-slot" data-related-slot></div>');
   const slot = main.querySelector("[data-related-slot]");
+  let gone = false;
+  const stop = whenNear(main, slot, () => {
+    Promise.resolve(main.fillContext?.()).then(() => import("./related-box.js")).then((m) => { if (!gone && slot.isConnected) m.fillRelatedBox(slot, { main, hash, t }); }).catch(() => { slot.remove(); });
+  });
+  return () => { gone = true; stop(); };
+}
+// Calls `load` once, when `slot` (at the end of a page) comes near the viewport. A chapter waits for its content first,
+// so the page is not short when the boxes decide. Returns what stops watching.
+function whenNear(main, slot, load) {
   let gone = false, observer = null, mutations = null, timer = 0;
-  const load = () => {
-    observer?.disconnect(); observer = null;
-    import("./related-box.js").then((m) => { if (!gone && slot.isConnected) m.fillRelatedBox(slot, { main, hash, t }); }).catch(() => { slot.remove(); });
-  };
   const watch = () => {
     if (gone) return;
     if (typeof IntersectionObserver !== "function") { timer = setTimeout(load, 1500); return; }
-    observer = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) load(); }, { rootMargin: "400px 0px" });
+    observer = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { observer.disconnect(); load(); } }, { rootMargin: "400px 0px" });
     observer.observe(slot);
   };
   const seq = main.querySelector("#chapter-sequence");

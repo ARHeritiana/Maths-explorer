@@ -71,7 +71,7 @@ def manifest(root=None):
 # really request (the versioned ones of the import maps and of asset-versions.js), so the worker finds them again.
 PACK_ENTRIES = ['js/resource-library.js', 'js/content.js', 'js/discovery.js', 'js/related-box.js', 'js/bank-page.js',
                 'js/automatismes.js', 'js/worksheets.js', 'js/quick-seance-page.js', 'js/dock.js', 'js/teacher-dashboard.js',
-                'js/offline-pack.js']
+                'js/offline-pack.js', 'js/slides-page.js']
 PACK_PLAYER = 'slides/player.js'
 MATHJAX = 'vendor/mathjax-tex-svg.js'
 ANY_IMPORT = re.compile(IMPORT.pattern + r'|\bimport\(\s*["\']([^"\']+)["\']', re.M)

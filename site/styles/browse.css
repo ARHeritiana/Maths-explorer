@@ -78,7 +78,7 @@
 .sequence-seance[hidden]{display:none}
 .seance-toggle{min-height:44px}
 .seance-toggle[aria-pressed="true"]{background:var(--ink);color:var(--surface)}
-.seance-pager{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:16px 0 0}
+.seance-pager{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin:16px 0 0;overflow-wrap:anywhere}
 .seance-pager[hidden]{display:none}
 .seance-pager button{min-height:44px;min-width:0;padding-inline:10px;font-size:.9rem}
 .seance-pager button:disabled{opacity:.45}

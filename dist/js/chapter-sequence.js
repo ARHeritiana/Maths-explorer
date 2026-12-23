@@ -3,12 +3,8 @@ import {mountSeancePaging} from './seance-paging.js';
 import {assetHref} from "./data-loader.js";
 import {courses} from "./catalogue-data.js";
 import { sequenceModel, goalFields } from './sequence-model.js';
-import { mount } from '../slides/widgets.js';
-import { mountExperiment } from './lab/mount.js';
-import { resolveRef } from './lab/registry.js';
-import { labs } from './content.js';
 import { errorsFor } from './errors-model.js';
-import { typeset } from './exercises/ui-kit.js';
+import { typeset } from './math-typeset.js';
 import { chapterPrerequisites } from './prerequisite-paths.js';
 import { chapterSplit, lessonBySeance, KIND_LABEL } from './sequence-split.js';
 import { getTools } from './teacher-state.js';
@@ -45,17 +41,27 @@ function slideBody(s,id,L){if(s.k==='code')return `<pre class="sequence-code"><c
 function taskHelp(s,L){return (s.hints||[]).map((hint,i)=>`<details><summary>${P('Aide','Hint')[L]} ${i+1}</summary><div class="sequence-maths">${hint[L]}</div></details>`).join('');}
 function questionCards(items,c,L){return items.map(s=>`<article class="sequence-card"><h3>${E(s.t[L])}</h3>${slideBody(s,c.id,L)}${taskHelp(s,L)}${s.a?`<details><summary>${P('Correction : après une réponse rédigée','Solution: after writing your answer')[L]}</summary><div class="sequence-maths">${s.a[L]}</div></details>`:''}</article>`).join('');}
 function chapterDocuments(c,L){return `<h2>${P('Les supports du chapitre','Chapter resources')[L]}</h2><p>${P('Le cours web, le livret complet et le diaporama ont des usages complémentaires. Choisis le support selon la tâche.','The web lesson, complete booklet and slide deck serve complementary purposes. Choose the resource for your task.')[L]}</p><div class="sequence-documents">${c.files.map(f=>{const label=(kinds[f.kind]||P('Document','Document'))[L]+(f.title?' · '+f.title[L]:'');const link=fileLink(f,L,label);return ['teacher','fluency-solutions'].includes(f.kind)?`<details class="sequence-card"><summary>${E(label)}</summary>${link}</details>`:`<article class="sequence-card">${link}</article>`;}).join('')}<article class="sequence-card"><h3>${P('Présenter et manipuler','Present and explore')[L]}</h3><a href="${E(assetHref("./slides/player.html"))}&amp;deck=${c.id}">${P('Ouvrir le diaporama interactif','Open the interactive slide deck')[L]} ↗</a> <a href="${E(assetHref(`./slides/export/${c.id}.html`))}" download>${P("Télécharger HTML","Download HTML")[L]}</a></article></div>`;}
-// The laboratory references of a chapter (manifest `labs`): the first one is mounted inline, lazily; each has its link.
+// The laboratory references of a chapter (manifest `labs`): the first one is mounted inline; each has its link. The
+// laboratory (every experiment) and the slide canvases are heavy, so their code is fetched only when a figure nears
+// the screen: a chapter read without reaching one downloads none of it.
 function labBlock(c,L){
- const refs=(c.labs||[]).map(ref=>({ref,r:resolveRef(ref)})).filter(x=>x.r);if(!refs.length)return '';
- const title=({ref,r})=>{const l=labs.find(x=>x.id===r.experiment.id);return (l?.short||r.experiment.short)[L]+(r.explicit?' · '+(r.index+1)+'/'+r.experiment.missions.length:'');};
- return `<section class="chapter-lab" aria-labelledby="chapter-lab-title"><h3 id="chapter-lab-title">${P('Dans le laboratoire','In the laboratory')[L]}</h3><div class="chapter-lab-host lab2-host" data-lab-ref="${E(refs[0].ref)}"></div><ul class="chapter-lab-links">${refs.map(x=>`<li><a class="secondary" href="#lab/${E(x.ref)}">${P('Ouvrir dans le laboratoire','Open in the laboratory')[L]} · ${E(title(x))}</a></li>`).join('')}</ul></section>`;
+ const refs=c.labs||[];if(!refs.length)return '';
+ return `<section class="chapter-lab" aria-labelledby="chapter-lab-title"><h3 id="chapter-lab-title">${P('Dans le laboratoire','In the laboratory')[L]}</h3><div class="chapter-lab-host lab2-host" data-lab-ref="${E(refs[0])}"></div><ul class="chapter-lab-links">${refs.map(ref=>`<li><a class="secondary" href="#lab/${E(ref)}" data-lab-link="${E(ref)}">${P('Ouvrir dans le laboratoire','Open in the laboratory')[L]}</a></li>`).join('')}</ul></section>`;
 }
-// Mounts the host when it scrolls into view (at once without IntersectionObserver); returns what destroys it.
+// Mounts the host when it scrolls near (at once without IntersectionObserver), then names the laboratory links of its
+// block; returns what destroys it.
 function lazyLab(host,L){
- let api=null,observer=null,gone=false;
- const start=()=>{if(gone||api)return;api=mountExperiment(host,host.dataset.labRef,{mode:'inline',lang:L?'en':'fr'});};
- if(typeof IntersectionObserver==='function'){observer=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){observer.disconnect();start();}});observer.observe(host);}else start();
+ let api=null,observer=null,gone=false,started=false;
+ const start=async()=>{
+  if(gone||started)return;started=true;
+  try{
+   const [{mountExperiment},{resolveRef}]=await Promise.all([import('./lab/mount.js'),import('./lab/registry.js')]);
+   if(gone)return;
+   host.closest('.chapter-lab')?.querySelectorAll('[data-lab-link]').forEach(a=>{const r=resolveRef(a.dataset.labLink);if(r)a.textContent+=' · '+r.experiment.short[L]+(r.explicit?' · '+(r.index+1)+'/'+r.experiment.missions.length:'');});
+   api=mountExperiment(host,host.dataset.labRef,{mode:'inline',lang:L?'en':'fr'});
+  }catch{host.textContent=P('La figure n’a pas pu se charger.','The figure could not load.')[L];}
+ };
+ if(typeof IntersectionObserver==='function'){observer=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){observer.disconnect();start();}},{rootMargin:'200px 0px'});observer.observe(host);}else start();
  return{destroy(){gone=true;observer?.disconnect();api?.destroy();api=null;}};
 }
 // The lesson as the chapter is taught: grouped by séance, with the split of Séance rapide (sequence-split.js). The count
@@ -127,7 +133,9 @@ export function mountChapterSequence(c,t){
    const paging=mountSeancePaging(root,{L});
    root.querySelectorAll('[data-scroll]').forEach(a=>a.onclick=e=>{e.preventDefault();const el=root.querySelector('#'+a.dataset.scroll);if(!el)return;paging.reveal(el);el.scrollIntoView({behavior:'instant',block:'start'});});
    root.querySelectorAll('.chapter-lab-host').forEach(el=>live.push(lazyLab(el,L)));
-   root.querySelectorAll('[data-widget]').forEach(el=>{const s=model.activities[+el.dataset.widget];live.push(mount({...s.w,showDelta:false},{host:el.querySelector('.canvas-wrap'),controls:el.querySelector('.wctl'),readout:el.querySelector('.readout'),hint:el.querySelector('.hint-line'),lang:L}));});
+   const canvases=root.querySelectorAll('[data-widget]'),widgets=canvases.length?await import('../slides/widgets.js'):null;
+   if(cancelled)return;
+   canvases.forEach(el=>{const s=model.activities[+el.dataset.widget];live.push(widgets.mount({...s.w,showDelta:false},{host:el.querySelector('.canvas-wrap'),controls:el.querySelector('.wctl'),readout:el.querySelector('.readout'),hint:el.querySelector('.hint-line'),lang:L}));});
    const checkHost=root.querySelector('[data-chapter-check]');
    if(checkHost){
     try{

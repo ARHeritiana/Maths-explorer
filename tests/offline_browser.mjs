@@ -200,6 +200,8 @@ try {
     await page.waitForSelector('#chapter-sequence[aria-busy="false"] mjx-container', { timeout: 30000 });
     await open('#bank/seconde');
     await open('#automatismes');
+    await open('#slides/seconde');
+    await page.waitForSelector('.deck-title', { timeout: 30000 });
     const player = await context.newPage();
     await player.goto(base + 'slides/player.html?deck=seconde-09');
     await player.waitForFunction(() => document.body.innerText.trim().length > 20, null, { timeout: 30000 });
