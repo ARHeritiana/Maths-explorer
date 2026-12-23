@@ -33,7 +33,7 @@ const sha10 = async (env, buffer) => [...new Uint8Array(await env.crypto.subtle.
 
 // Downloads what the cache does not already hold. A file that does not match its hash (a deployment in progress) is not
 // kept and counts as failed, so the class is never marked saved with mixed versions.
-export async function download(entries, { env = globalThis, onProgress = () => {}, parallel = 4 } = {}) {
+export async function download(entries, { env = globalThis, onProgress = () => {}, parallel = 8 } = {}) {
   const cache = await env.caches.open(cacheName(env)), base = scopeOf(env), total = sizeOf(entries);
   let next = 0, done = 0, failed = 0;
   const one = async (entry) => {

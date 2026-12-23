@@ -30,20 +30,9 @@ export function bindContextNote(form,getSettings){
 export const loadSettings = (key, fallback) => { let saved={};try{saved=JSON.parse(localStorage.getItem(key)||'{}')||{};}catch{}const settings={...fallback,...saved};if('cls' in settings){settings.cls=currentCourse(settings.cls)||settings.cls;if(!CLASSES.some(c=>c.id===settings.cls))settings.cls=CLASSES[0]?.id||'';if('chapters' in settings)applyClassroomChapter(settings);}return settings; };
 export const saveSettings = (key, value) => { if(value.cls)rememberCourse(value.cls); try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* storage may be blocked */ } };
 
-// ---- maths ----
-let mathPromise = null;
-export function loadMath() {
-  if (window.MathJax?.typesetPromise) return window.MathJax.startup?.promise || Promise.resolve();
-  return (mathPromise ||= new Promise((ok, fail) => {
-    if (!window.MathJax) window.MathJax = { startup: { typeset: false }, svg: { fontCache: 'none' }, options: { enableAssistiveMml: true }, tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']], macros: {pgcd:'\\operatorname{PGCD}',ppcm:'\\operatorname{PPCM}',/*mx-math*/"N":"\\mathbb{N}","Z":"\\mathbb{Z}","D":"\\mathbb{D}","Q":"\\mathbb{Q}","R":"\\mathbb{R}","C":"\\mathbb{C}","vect":["\\overrightarrow{#1}",1],"vi":"\\vec{\\imath}","vj":"\\vec{\\jmath}","vk":"\\vec{k}","norm":["\\left\\lVert #1\\right\\rVert",1],"vc":["\\begin{pmatrix}#1\\\\#2\\end{pmatrix}",2],"deter":["\\det\\left(#1,#2\\right)",2],"abs":["\\left\\lvert #1\\right\\rvert",1],"dd":"\\,\\mathrm{d}","e":"\\mathrm{e}","Card":"\\operatorname{Card}","E":"\\operatorname{E}","V":"\\operatorname{V}","degre":"^{\\circ}","un":["\\,\\mathrm{#1}",1],"sci":["#1\\times10^{#2}",2],"llbracket":"\\mathopen{[\\mkern-3mu[}","rrbracket":"\\mathclose{]\\mkern-3mu]}"/*end mx-math*/} } };
-    const s = document.createElement('script');
-    s.src = './vendor/mathjax-tex-svg.js?v=3.2.2-full'; s.onload = () => (window.MathJax.startup?.promise || Promise.resolve()).then(ok, ok); s.onerror = () => { mathPromise = null; fail(new Error('MathJax')); };
-    document.head.append(s);
-  }));
-}
-export async function typeset(root) {
-  try { await loadMath(); if (root && root.isConnected === false) return; await window.MathJax.typesetPromise([root]); } catch { /* the text stays readable as plain LaTeX */ }
-}
+// ---- maths ---- (math-typeset.js)
+import { loadMath, typeset } from '../math-typeset.js';
+export { loadMath, typeset };
 
 // ---- files and printing ----
 export function download(name, text, type = 'text/plain;charset=utf-8') {

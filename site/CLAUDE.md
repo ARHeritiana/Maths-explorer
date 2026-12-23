@@ -155,7 +155,8 @@ Seeded and limitless: any text is a seed, the same seed gives the same series. F
 | `js/exercises/bank-select.js` | pure, no DOM: `exercisesOf(chapter)` (the one rule of which worked exercises the bank page shows under a chapter: a seeded twin replaces its fixed twin of the same title), `shownExercises(chapterIds)`, `LEVEL` labels; imported by `bank-page.js` and `resource-sources.js` so page and search index cannot disagree |
 | `js/exercises/bank.js` | registry, `instance`, `buildStarter`, `buildSheet`, marking scheme (`scalePoints`) |
 | `js/exercises/export.js` | HTML, LaTeX and projection-page builders (one source string serves all three) |
-| `js/exercises/ui-kit.js` | form chips, settings kept on the device, MathJax loading, download, print, `stepSeed` |
+| `js/math-typeset.js` | the one MathJax loader (`loadMath`, `typeset`), apart so that a page that only typesets downloads no exercise generator |
+| `js/exercises/ui-kit.js` | form chips, settings kept on the device, download, print, `stepSeed` |
 | `styles/generator.css` | forms, projection stage, paper preview and print rules |
 
 To add a generator: write `make` in the class file, give it a manifest chapter, a domain and an `ok()`; `tests/exercise-bank.test.mjs` then checks it (answers, formatting, variety of at least 20 questions).
